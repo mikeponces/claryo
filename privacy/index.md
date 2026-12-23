@@ -2,7 +2,7 @@
 
 # Privacy Policy
 
-Effective 23 December 2026
+Effective 24 December 2026
 
 Claryo is operated by Michael Lorenzo Ponce Sanchez, an individual developer. This policy states what Claryo stores, where, who receives it, and how deletion works.
 
@@ -26,7 +26,7 @@ You can create an account with email and password, Sign in with Apple, or Sign i
 
 ## What we store on our servers
 
-Our servers run on Supabase (database, login and hosting). The servers are in Seoul, South Korea (Supabase's ap-northeast-2 region).
+Our servers run on Supabase (database, login and hosting). The version you buy on the App Store or Google Play keeps your data in Singapore (Supabase's ap-southeast-1 region). Beta builds from TestFlight and Play testing use a separate server in Seoul, South Korea (ap-northeast-2).
 
 - **Profile settings.** Home currency, time zone, onboarding progress dates, and your answers to the first-run questions: how you're paid, how long your savings would last, the kinds of debt you pay, who depends on your income, and whether you invest. These are ranges and categories, never amounts. The profile holds no name and no email.
 - **What you enter to plan money.** Income plans and their allocations (amounts, categories, due dates, and any names you type). Tracked accounts (provider name, optional account name, type, values and value history). Debts (name, balance, rate). Earmarks (names and targets). Insurance policies (insurer, cover amounts, premium, billing date). Coverage goals. The colours and initials you pick for providers, and for yourself and your partner.
@@ -90,4 +90,4 @@ Claryo is not directed at children. You must be at least 18 to use it.
 
 ## Changes to this policy
 
-When this policy changes, the new version replaces this one in the app, with a new effective date at the top.
+When this policy changes, the new version replaces this one in the app and at claryoapp.com/privacy, with a new effective date at the top.
