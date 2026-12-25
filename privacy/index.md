@@ -2,7 +2,7 @@
 
 # Privacy Policy
 
-Effective 24 December 2026
+Effective 25 December 2026
 
 Claryo is operated by Michael Lorenzo Ponce Sanchez, an individual developer. This policy states what Claryo stores, where, who receives it, and how deletion works.
 
@@ -11,8 +11,8 @@ Claryo is operated by Michael Lorenzo Ponce Sanchez, an individual developer. Th
 - Claryo is a paid download. There are no in-app purchases, no ads, and no analytics or tracking SDKs.
 - Your data is never sold and never shared for advertising.
 - You sign in with email and password, Sign in with Apple, or Sign in with Google.
-- The money plans you enter are stored on our servers. The display name in your greeting, your household's names and pictures, and your layout preferences stay on your phone.
-- Claryo does not collect bank logins, account or card numbers, government ID numbers, location, contacts or microphone input. Claryo never uploads a photo you add for someone in your household.
+- The money plans you enter are stored on our servers. The display name in your greeting, your household's names and figures, and your layout preferences stay on your phone.
+- Claryo does not collect bank logins, account or card numbers, government ID numbers, location, contacts or microphone input. Claryo doesn't open your camera or read your photos.
 - Crash reports go to Sentry. They exclude your email, IP address and amounts.
 - Settings › Delete Account removes your login and all your data at once.
 
@@ -29,7 +29,7 @@ You can create an account with email and password, Sign in with Apple, or Sign i
 Our servers run on Supabase (database, login and hosting). The version you buy on the App Store or Google Play keeps your data in Singapore (Supabase's ap-southeast-1 region). Beta builds from TestFlight and Play testing use a separate server in Seoul, South Korea (ap-northeast-2).
 
 - **Profile settings.** Home currency, time zone, onboarding progress dates, and your answers to the first-run questions: how you're paid, how long your savings would last, the kinds of debt you pay, who depends on your income, and whether you invest. These are ranges and categories, never amounts. The profile holds no name and no email.
-- **What you enter to plan money.** Income plans and their allocations (amounts, categories, due dates, and any names you type). Tracked accounts (provider name, optional account name, type, values and value history). Debts (name, balance, rate). Earmarks (names and targets). Insurance policies (insurer, cover amounts, premium, billing date). Coverage goals. The colours and initials you pick for providers, and for yourself and your partner.
+- **What you enter to plan money.** Income plans and their allocations (amounts, categories, due dates, and any names you type). Tracked accounts (provider name, optional account name, type, values and value history). Debts (name, balance, rate). Earmarks (names and targets). Insurance policies (insurer, cover amounts, premium, billing date). Coverage goals. The colours and initials you pick for providers, and the colour you pick for yourself and your partner. Older versions also saved initials for the two of you.
 - **Reminders.** Your notification preferences and a log of which reminders fired.
 - **Portfolio check-ins.** The dates of your check-ins. No amounts.
 - **Feedback board.** Your posts and votes. Every other user can see a post without the author's name or account. You can delete your own posts.
@@ -37,14 +37,14 @@ Our servers run on Supabase (database, login and hosting). The version you buy o
 ## What stays on your phone
 
 - The display name shown in your greeting
-- The household you edit on Home: each person's name, role, and photo or emoji. For anyone other than you and your partner, also their initials and colour
+- The household you edit on Home: each person's name, role and drawn figure. For anyone other than you and your partner, also their colour
 - Hide Amounts
 - Theme and layout preferences
 - Planning settings such as projection assumptions
 
-Deleting the app removes this data from the phone. Deleting your account also removes your household list, names and pictures from the phone you delete it on.
+Deleting the app removes this data from the phone. Deleting your account also removes your household list and names from the phone you delete it on.
 
-Claryo opens the camera or your photos only when you ask to add a picture for someone in your household. It keeps a small copy without the location, date or camera details, and leaves that copy out of your phone's backups. The rest of the list above can be part of your phone's own backup.
+The list above can be part of your phone's own backup.
 
 ## What we do not collect
 
