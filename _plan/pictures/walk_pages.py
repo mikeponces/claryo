@@ -36,7 +36,7 @@ PAGES = [
     steps=[
       # Each stop is headed by the step the card has open, the one it draws large (founder, 2026-12-29).
       ('0', 'Give every peso a job', 'Nothing is planned yet, so the first step is open at the foot of the card. It reads 0 paychecks planned, with Plan your first paycheck under it.'),
-      ('1', 'Clear consumer debt', 'Marco has planned his paychecks, so the first step reads Planned and this one opens. The debt is 1.2 months of income.'),
+      ('1', 'Clear consumer debt', 'Mike has planned his paychecks, so the first step reads Planned and this one opens. The debt is 1.2 months of income.'),
       ('2', 'Hold a 3 to 6 month emergency fund', 'The debt is paid off and reads Debt-free, so this step opens. The fund holds 0.4 months of expenses.'),
       ('3', 'Protect your household', 'The fund now holds 4.2 months of expenses, so this step opens. Savings alone would fund 2.4 of the 15 years.'),
       ('4', 'Invest 15% of your income', 'Life coverage now funds all 15 years, so this step opens. 0% of income is invested.'),
@@ -48,21 +48,21 @@ PAGES = [
   dict(
     slug='paycheck', order=3, pillar='budget', pill='Budget', title='One Paycheck, Plan to Done',
     description='You plan a paycheck before it arrives and tick each entry done after. Step through one of ₱60,000.',
-    lead='You plan a paycheck before it arrives and tick each entry done after. Step through one of Marco\'s.',
+    lead='You plan a paycheck before it arrives and tick each entry done after. Step through one of Mike\'s.',
     closing='In Claryo, every paycheck you plan has a page like this one.',
     # From the paycheck's own tag down, so the entries ticked at each stop are in the picture.
     src=('learn', 'paycheck-{}'), crop=(0, 336, 780, 1688), keys=['g'],
     states={str(i): (f'A paycheck\'s page: {s}', s[0].upper() + s[1:]) for i, s in enumerate(['planned, two days before payday', 'payday, with 0 of 8 entries done', '1 of 8 entries done', '4 of 8 entries done', '5 of 8 entries done', '6 of 8 entries done', '7 of 8 entries done', 'all 8 entries done'])},
     # The order is the founder's (2026-12-29): the debt, the essentials, the fund, the earmark, investing, then personal spending.
     steps=[
-      ('0', 'Plan it before payday', 'Two days before payday, Marco has given the ₱60,000 five jobs: Save, Repay, Spend, Earmark and Invest. The gate is shut and nothing has moved.'),
+      ('0', 'Plan it before payday', 'Two days before payday, Mike has given the ₱60,000 five jobs: Save, Repay, Spend, Earmark and Invest. The gate is shut and nothing has moved.'),
       ('1', 'Payday arrives', 'The gate opens, because payday has come. Nothing has run down yet, and the page counts 0 of 8 done.'),
-      ('2', 'Pay the debt first', 'Marco ticks the ₱5,000 debt payment first, because the household is clearing its debt. Water runs down the Repay channel, and the count reads 1 of 8 done.'),
-      ('3', 'Pay the essentials', 'Marco ticks housing, transportation and food next. Water runs down the Spend channel, and the count reads 4 of 8 done.'),
+      ('2', 'Pay the debt first', 'Mike ticks the ₱5,000 debt payment first, because the household is clearing its debt. Water runs down the Repay channel, and the count reads 1 of 8 done.'),
+      ('3', 'Pay the essentials', 'Mike ticks housing, transportation and food next. Water runs down the Spend channel, and the count reads 4 of 8 done.'),
       ('4', 'Add to the emergency fund', 'The ₱4,000 for the emergency fund is ticked, and the Save channel fills. The count reads 5 of 8 done.'),
       ('5', 'Set the earmark aside', 'The ₱4,720 for tuition is ticked. It waits in its earmark until the bill is due. The count reads 6 of 8 done.'),
       ('6', 'Invest', 'The ₱11,280 for investing is ticked. The count reads 7 of 8 done, and only personal spending is left.'),
-      ('7', 'Leave personal spending for last', 'Personal spending, ₱2,500, is ticked last, and the paycheck shows a green check. All ₱60,000 went where Marco planned it.'),
+      ('7', 'Leave personal spending for last', 'Personal spending, ₱2,500, is ticked last, and the paycheck shows a green check. All ₱60,000 went where Mike planned it.'),
     ],
     over='Jump to a moment', levers=[('g', 'Entries done', ['Planned', 'Payday', '1', '4', '5', '6', '7', 'All 8'])],
   ),
@@ -90,7 +90,7 @@ PAGES = [
         [('The paycheck with its Invest entry done', 'Invest, on the paycheck'), ('The Growth tab, with 15.8% of income invested', 'Invest, on Growth')],
       ]) for v, (alt, own) in enumerate(pair)},
     steps=[
-      ('0-0', 'Give every peso one of five jobs', 'Marco has split his ₱60,000 paycheck among five jobs: Save, Repay, Spend, Earmark and Invest. Each job has a channel on the page, and every entry belongs to one job.'),
+      ('0-0', 'Give every peso one of five jobs', 'Mike has split his ₱60,000 paycheck among five jobs: Save, Repay, Spend, Earmark and Invest. Each job has a channel on the page, and every entry belongs to one job.'),
       ('1-1', 'Repay goes to a debt', 'Repay is money that pays down what the household owes. It owes ₱164,000 on two debts, and this paycheck puts ₱5,000 toward them.'),
       ('2-1', 'Spend pays the month\'s costs', 'Spend is what the month costs: housing, food, transportation and personal spending. In a usual month it is ₱70,000, or 51% of what comes in.'),
       ('3-1', 'Save goes to the emergency fund', 'Save is cash kept for an emergency. This paycheck adds ₱4,000 to a fund that holds ₱336,000, which is 4.2 months of expenses.'),
@@ -122,11 +122,11 @@ PAGES = [
     ])},
     steps=[
       ('0', 'Start with the month', 'December has five days when money comes in. The office blocks on the 14th and 29th are paychecks, and the crates on the 5th, 10th and 20th are payments from the portfolio.'),
-      ('1', 'A paycheck is income', 'Employment is money from work. Marco plans its ₱60,000 across the five jobs before it arrives.'),
-      ('2', 'Portfolio income is income too', 'Portfolio income is what investments pay: interest, dividends and rent. On the 5th it pays ₱8,000, marked with a crate of oranges, and Marco plans all of it to Save.'),
-      ('3', 'A withdrawal is not income', 'On the 22nd Marco adds a withdrawal of ₱40,000 for housing, marked with a bucket of water. A withdrawal can go only to Spend or Repay, and this one goes to Spend.'),
+      ('1', 'A paycheck is income', 'Employment is money from work. Mike plans its ₱60,000 across the five jobs before it arrives.'),
+      ('2', 'Portfolio income is income too', 'Portfolio income is what investments pay: interest, dividends and rent. On the 5th it pays ₱8,000, marked with a crate of oranges, and Mike plans all of it to Save.'),
+      ('3', 'A withdrawal is not income', 'On the 22nd Mike adds a withdrawal of ₱40,000 for housing, marked with a bucket of water. A withdrawal can go only to Spend or Repay, and this one goes to Spend.'),
       ('4', 'The month\'s income leaves it out', 'The summary still reads ₱136,800 of income, from 2 paychecks and 3 payments. The ₱40,000 is money the household already had, so it is not counted again.'),
-      ('5', 'Withdraw from investments', 'Marco took the ₱40,000 out of his investments, so the app sets it against what he invested. Growth reads Invested 13.4%, red under its 15% target. It read 15.8% before.'),
+      ('5', 'Withdraw from investments', 'Mike took the ₱40,000 out of his investments, so the app sets it against what he invested. Growth reads Invested 13.4%, red under its 15% target. It read 15.8% before.'),
       ('6', 'Withdraw from the emergency fund', 'A withdrawal of ₱30,000 from the emergency fund leaves Growth at Invested 15.8%. The app sets that one against what was saved, and what was invested is untouched.'),
     ],
     over='Jump to a step',
@@ -174,8 +174,8 @@ PAGES = [
     states={str(i): (f'The Earmarks page with {s}', s[0].upper() + s[1:]) for i, s in enumerate(['nothing set aside yet', 'a tuition earmark just named, ₱0 of ₱56,640', '₱18,880 of ₱56,640 set aside for tuition', '₱37,760 of ₱56,640 set aside for tuition', 'the tuition earmark full at ₱56,640', '₱122,640 set aside for four things'])},
     steps=[
       ('0', 'Start with nothing set aside', 'The page reads Nothing set aside yet over an empty plot. Tuition of ₱56,640 is due in six months, and no money is kept for it so far.'),
-      ('1', 'Name the earmark', 'Marco names an earmark, Tuition, with ₱56,640 due in June. The page draws it a tank with a flag and works out the pace: ₱9,440 a month for 6 months.'),
-      ('2', 'Add to it each paycheck', 'Two months on, ₱18,880 is set aside. Each of Marco\'s two paychecks a month puts in ₱4,720, and the pace stays ₱9,440 a month.'),
+      ('1', 'Name the earmark', 'Mike names an earmark, Tuition, with ₱56,640 due in June. The page draws it a tank with a flag and works out the pace: ₱9,440 a month for 6 months.'),
+      ('2', 'Add to it each paycheck', 'Two months on, ₱18,880 is set aside. Each of Mike\'s two paychecks a month puts in ₱4,720, and the pace stays ₱9,440 a month.'),
       ('3', 'Watch it fill', 'After four months the tank holds ₱37,760. The page reads 67% covered, with 2 months to go.'),
       ('4', 'Fill it before the bill is due', 'The tank is full at ₱56,640 and the page reads Fully covered. When the bill comes in June, the money for it is already there.'),
       ('5', 'Keep one for each expense', 'The household now holds four earmarks and ₱122,640: three recurring expenses and a family holiday. Car upkeep has no target, so the page draws it as a pool with no wall.'),
@@ -206,16 +206,16 @@ PAGES = [
     closing='In Claryo, this drawing is built from your own household\'s policies.',
     src=('protect', 'protection-L{}-H{}-M{}'), crop=(0, 285, 780, 1425), keys=['l', 'h', 'm'],
     states={f'{l}-{h}-{m}': (
-        'The Protection tab for Marco with ' + ('no life coverage', 'life coverage short of the goal', 'life coverage that meets the goal')[l]
+        'The Protection tab for Mike with ' + ('no life coverage', 'life coverage short of the goal', 'life coverage that meets the goal')[l]
         + f', critical illness coverage {"held" if h else "not held"} and medical coverage {"held" if m else "not held"}',
         'Nothing gets through' if n == 0 else f'{n} risks get through')
       for (l, h, m), n in {(0,0,0):7,(0,0,1):5,(0,1,0):6,(0,1,1):3,(1,0,0):7,(1,0,1):5,(1,1,0):6,(1,1,1):3,(2,0,0):4,(2,0,1):2,(2,1,0):3,(2,1,1):0}.items()},
     steps=[
-      ('0-0-0', 'Start with no coverage', 'Seven risks stand round the house, awake, and an awake risk gets through. Savings alone would fund 2.4 of the 15 years Marco wants funded.'),
+      ('0-0-0', 'Start with no coverage', 'Seven risks stand round the house, awake, and an awake risk gets through. Savings alone would fund 2.4 of the 15 years Mike wants funded.'),
       ('0-0-1', 'Add medical coverage', 'The fence goes up. It pays hospital bills up to ₱1,000,000 a year, so Flu and Accident fall asleep. Five risks still get through.'),
       ('0-1-1', 'Add critical illness coverage', 'The hedge grows, labelled Health. Its lump sum funds 6.1 months off work once the hospital bill is paid, so Critical illness and Long recovery fall asleep.'),
       ('1-1-1', 'Add life coverage', 'The stone wall goes up, but 12 of the 15 years are funded, so the wall has a gap. Lost income, Debts and Estate costs all get through it.'),
-      ('2-1-1', 'Raise life coverage to the goal', 'The wall closes and every risk is asleep. The app now says: Marco has secured 16.4 years for the family, and 6.1 months if seriously ill.'),
+      ('2-1-1', 'Raise life coverage to the goal', 'The wall closes and every risk is asleep. The app now says: Mike has secured 16.4 years for the family, and 6.1 months if seriously ill.'),
     ],
     over='Change the coverage yourself',
     levers=[('m', 'Medical coverage', ['None', 'Held']), ('h', 'Critical illness coverage', ['None', 'Held']), ('l', 'Life coverage', ['None', 'Short of the goal', 'Meets the goal'])],
@@ -224,7 +224,7 @@ PAGES = [
   dict(
     slug='life-coverage', order=8, pillar='protect', pill='Protection', title='How Many Years Are Funded',
     description='Life coverage is counted in the years it would fund for the family. Raise it and watch the stone wall close round 15 years.',
-    lead='Life coverage is counted in the years it would fund for the family. Raise Marco\'s and watch the stone wall close round his 15 years.',
+    lead='Life coverage is counted in the years it would fund for the family. Raise Mike\'s and watch the stone wall close round his 15 years.',
     closing='In Claryo, the years are worked out from your own income, savings and policies.',
 # v: the wall (0) or the page scrolled to its year by year table (1).
     src=('learn', lambda k: ('life-years-{}' if k.endswith('-1') else 'life-{}').format(k.split('-')[0])), crop=(0, 160, 780, 1290), keys=['g', 'v'],
@@ -240,7 +240,7 @@ PAGES = [
       ('4-0', 'Meet the goal at ₱13.0M', 'All 15 years are funded. The wall is whole, and the three risks beside it are asleep.'),
     ],
     over='Jump to an amount',
-    levers=[('g', 'Marco\'s life coverage', ['None', '₱3.0M', '₱6.0M', '₱9.7M', '₱13.0M']), ('v', 'Show', ['The wall', 'Year by year'])],
+    levers=[('g', 'Mike\'s life coverage', ['None', '₱3.0M', '₱6.0M', '₱9.7M', '₱13.0M']), ('v', 'Show', ['The wall', 'Year by year'])],
     note='This household asks for 15 years at 75% of its income. Both are settings on the page, and the years change with them.',
   ),
   # Health Coverage, from run 10's mockup of it (item 26; the app's page is still the older design).

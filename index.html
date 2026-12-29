@@ -262,7 +262,9 @@
                 mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 16%, #000 90%, transparent);
                 mask-composite: intersect; }
   .scene img, .scene video { display: block; width: 100%; height: auto; }
-  .scene video { position: absolute; inset: 0; height: 100%; object-fit: cover; opacity: 0; }
+  /* fill, never cover: the film has the still's shape, and when the theme turns a playing film Safari keeps
+     cover's box for a video of no known size (2:1), which draws the film 43px to the right (2026-12-30). */
+  .scene video { position: absolute; inset: 0; height: 100%; object-fit: fill; opacity: 0; }
   .scene video.on { opacity: 1; }
   @media (prefers-reduced-motion: no-preference) { .motion .scene video { transition: opacity 300ms var(--inout); } }
   /* A member's tag, as Home draws it, placed by a share of the picture's width. */
@@ -457,7 +459,7 @@
         <p class="eyebrow">The breadwinner's paycheck system</p>
         <h1>Plan your paycheck. Secure your future.</h1>
         <p class="lead">Have a plan before payday arrives. Then build these pillars in order: cash flow, protection, growth.</p>
-        <a class="notify" href="mailto:hello@claryoapp.com?subject=Tell%20me%20when%20Claryo%20launches"><span class="nchip"><svg aria-hidden="true"><use href="#g-envelope"/></svg></span><span class="nw"><b>Email me when Claryo launches</b><span>One email on launch day, nothing else.</span></span><svg class="ncar" aria-hidden="true"><use href="#g-right"/></svg></a>
+        <a class="notify" data-launch href="mailto:hello@claryoapp.com?subject=Tell%20me%20when%20Claryo%20launches&amp;body=My%20phone%3A%20iPhone%20%2F%20Android%20(delete%20one)"><span class="nchip"><svg aria-hidden="true"><use href="#g-envelope"/></svg></span><span class="nw"><b>Email me when Claryo launches</b><span>One email on launch day, nothing else.</span></span><svg class="ncar" aria-hidden="true"><use href="#g-right"/></svg></a>
         <!-- Store badges hidden until both listings are in production (founder, 2026-11-15).
              Uncomment to restore; each badge becomes an <a> once its listing is live.
         <div class="stores">
@@ -512,10 +514,10 @@
       </div>
       <figure class="scene">
         <div class="pic">
-          <img src="assets/scene/walking.webp" width="780" height="474" loading="lazy" alt="The Sanchez family walking together along a path over green hills: Marco, Leo, Mia and Maria">
+          <img src="assets/scene/walking.webp" width="780" height="474" loading="lazy" alt="The Sanchez family walking together along a path over green hills: Mike, Tim, May and Rose">
           <video muted loop playsinline preload="none" width="780" height="474" data-src="assets/scene/walking.mp4" aria-hidden="true" tabindex="-1"></video>
         </div>
-        <div class="names" aria-hidden="true"><span style="left:15.500%">Marco</span><span style="left:29.700%">Leo</span><span style="left:42.800%">Mia</span><span style="left:57.600%">Maria</span></div>
+        <div class="names" aria-hidden="true"><span style="left:15.500%">Mike</span><span style="left:29.700%">Tim</span><span style="left:42.800%">May</span><span style="left:57.600%">Rose</span></div>
       </figure>
       <div class="steps panel">
         <div class="head"><h3>Foundation first</h3><span class="dots" aria-hidden="true"><i class="f" style="color:var(--purple)"></i><i style="color:var(--teal)"></i><i class="f" style="color:var(--teal)"></i><i style="color:var(--peri)"></i><i class="f" style="color:var(--amber)"></i><i style="color:var(--amber)"></i></span></div>
@@ -580,15 +582,15 @@
       <div class="band panel">
         <figure class="scene cast">
           <div class="pic">
-            <img src="assets/scene/at-home.webp" width="780" height="400" loading="lazy" alt="The household at home on the couch with a book: Nana, Mia, Marco, Leo, Maria and their dog Biscuit">
+            <img src="assets/scene/at-home.webp" width="780" height="400" loading="lazy" alt="The household at home on the couch with a book: Nana, May, Mike, Tim, Rose and their dog Biscuit">
             <video muted loop playsinline preload="none" width="780" height="400" data-src="assets/scene/at-home.mp4" aria-hidden="true" tabindex="-1"></video>
           </div>
-          <div class="names" aria-hidden="true"><span style="left:18%">Nana</span><span style="left:30.300%">Mia</span><span style="left:42.600%">Marco</span><span style="left:55%">Leo</span><span style="left:67.400%">Maria</span><span style="left:83.500%">Biscuit</span></div>
+          <div class="names" aria-hidden="true"><span style="left:18%">Nana</span><span style="left:30.300%">May</span><span style="left:42.600%">Mike</span><span style="left:55%">Tim</span><span style="left:67.400%">Rose</span><span style="left:83.500%">Biscuit</span></div>
         </figure>
         <div class="dl">
           <h3>Start with your next paycheck</h3>
           <p><b>₱999, paid once.</b> No subscription, no in-app purchases, every feature open.</p>
-          <a class="notify" href="mailto:hello@claryoapp.com?subject=Tell%20me%20when%20Claryo%20launches"><span class="nchip"><svg aria-hidden="true"><use href="#g-envelope"/></svg></span><span class="nw"><b>Email me when Claryo launches</b><span>One email on launch day, nothing else.</span></span><svg class="ncar" aria-hidden="true"><use href="#g-right"/></svg></a>
+          <a class="notify" data-launch href="mailto:hello@claryoapp.com?subject=Tell%20me%20when%20Claryo%20launches&amp;body=My%20phone%3A%20iPhone%20%2F%20Android%20(delete%20one)"><span class="nchip"><svg aria-hidden="true"><use href="#g-envelope"/></svg></span><span class="nw"><b>Email me when Claryo launches</b><span>One email on launch day, nothing else.</span></span><svg class="ncar" aria-hidden="true"><use href="#g-right"/></svg></a>
           <!-- Store badges hidden until both listings are in production (founder, 2026-11-15).
                Uncomment to restore in place of the door above; each badge becomes an <a> once its listing is live.
           <div class="stores">
@@ -697,7 +699,7 @@
         <h2>Contact</h2>
         <ul>
           <li><a href="mailto:hello@claryoapp.com">hello@claryoapp.com</a></li>
-          <li><a href="mailto:hello@claryoapp.com?subject=Tell%20me%20when%20Claryo%20launches">Email me when Claryo launches</a></li>
+          <li><a data-launch href="mailto:hello@claryoapp.com?subject=Tell%20me%20when%20Claryo%20launches&amp;body=My%20phone%3A%20iPhone%20%2F%20Android%20(delete%20one)">Email me when Claryo launches</a></li>
         </ul>
       </div>
     </div>
@@ -819,5 +821,6 @@
 })();
 </script>
 <script defer src="assets/js/theme.js"></script>
+<script defer src="assets/js/launch-mail.js"></script>
 </body>
 </html>

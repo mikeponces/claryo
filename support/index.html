@@ -3,26 +3,51 @@ layout: default
 title: Support
 description: Contact Claryo, delete your account, or post on the feedback board.
 doc: false
+style: |
+  /* Laid out as the landing page's Questions (founder, 2026-12-30): the name and the address on the
+     left, the topics on the right as hairline rows. The rows stand open: a store's reviewer has to
+     find the delete steps without a tap. */
+  main { max-width: none; }
+  .help { display: grid; grid-template-columns: 1fr; row-gap: 26px; align-items: start; }
+  .help h1 { margin-bottom: 0; }
+  .ask p { margin: 14px 0 18px; font-size: 1.0625rem; color: var(--body); max-width: 26em; text-wrap: pretty; }
+  .mail { display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 22px; background: var(--tag); color: var(--on-tag); font-weight: 700; font-size: 0.9375rem; text-decoration: none; }
+  .mail:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+  .topics section { padding: 17px 0 20px; border-top: 1px solid var(--line); }
+  .topics section:last-child { border-bottom: 1px solid var(--line); }
+  .topics h2 { margin: 0 0 8px; font-weight: 700; font-size: 1.125rem; line-height: 1.35; letter-spacing: -0.01em; }
+  .topics p { margin: 0; color: var(--body); text-wrap: pretty; }
+  .topics p + p { margin-top: 10px; }
+  .topics .more { margin-top: 12px; font-weight: 600; color: var(--ink); }
+  .topics .more + .more { margin-top: 8px; }
+  .topics .more a { text-underline-offset: 3px; }
+  @media (min-width: 721px) {
+    .help { grid-template-columns: 300px 1fr; column-gap: 72px; row-gap: 0; }
+    .topics section:first-child { border-top: 0; padding-top: 10px; }
+    .topics p { padding-right: 46px; }
+  }
 ---
-<h1>Support</h1>
+<div class="help">
+  <div class="side">
+    <h1>Support</h1>
+    <div class="ask" id="contact">
+      <p>Email us. It reaches the founder, and replies come from the same address.</p>
+      <a class="mail" href="mailto:hello@claryoapp.com">hello@claryoapp.com</a>
+    </div>
+  </div>
 
-<div class="card">
-  <section aria-labelledby="contact">
-    <h2 id="contact">Contact us</h2>
-    <p>Email us. It reaches the founder, and replies come from the same address.</p>
-    <a class="address" href="mailto:hello@claryoapp.com">hello@claryoapp.com</a>
-  </section>
+  <div class="topics">
+    <section aria-labelledby="delete">
+      <h2 id="delete">Delete your account</h2>
+      <p>In the app, go to Settings › Delete Account. It deletes your login and every row of your data at once.</p>
+      <p>Without the app, email hello@claryoapp.com from the address you sign in with, with the subject “Delete my account”. We delete the account within 30 days and reply when it is done. If you use Hide My Email, write from any address and include your relay address.</p>
+      <p class="more"><a href="mailto:hello@claryoapp.com?subject=Delete%20my%20account">Email to delete my account</a></p>
+      <p class="more"><a href="{{ '/privacy/#deleting-your-data' | relative_url }}">Read the full text in the Privacy Policy</a></p>
+    </section>
 
-  <section aria-labelledby="delete">
-    <h2 id="delete">Delete your account</h2>
-    <p>In the app, go to Settings › Delete Account. It deletes your login and every row of your data at once.</p>
-    <p>Without the app, email hello@claryoapp.com from the address you sign in with, with the subject “Delete my account”. We delete the account within 30 days and reply when it is done. If you use Hide My Email, write from any address and include your relay address.</p>
-    <p class="more"><a href="mailto:hello@claryoapp.com?subject=Delete%20my%20account">Email to delete my account</a></p>
-    <p class="more"><a href="{{ '/privacy/#deleting-your-data' | relative_url }}">Read the full text in the Privacy Policy</a></p>
-  </section>
-
-  <section aria-labelledby="feedback">
-    <h2 id="feedback">Feedback board</h2>
-    <p>Post problems and ideas on the feedback board in Settings › Support › Feedback board, and vote on other people’s posts. Other users can see board posts, but not who wrote them.</p>
-  </section>
+    <section aria-labelledby="feedback">
+      <h2 id="feedback">Feedback board</h2>
+      <p>Post problems and ideas on the feedback board in Settings › Support › Feedback board, and vote on other people’s posts. Other users can see board posts, but not who wrote them.</p>
+    </section>
+  </div>
 </div>
