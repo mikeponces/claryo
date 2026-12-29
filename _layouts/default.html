@@ -26,7 +26,6 @@
 <meta property="og:image:alt" content="Claryo: Plan your paycheck. Secure your future.">
 <meta name="twitter:card" content="summary_large_image">
 {%- if page.feed %}
-<link rel="alternate" type="application/atom+xml" title="Claryo guides" href="{{ '/learn/feed.xml' | relative_url }}">
 {%- endif %}
 <link rel="icon" type="image/png" href="{{ '/assets/favicon.png' | relative_url }}">
 <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
@@ -171,9 +170,6 @@
   footer .legal { margin: 32px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
   @media (max-width: 879px) { footer ul { gap: 0; } footer ul a { display: inline-block; padding: 10px 0; } }
 </style>
-{%- if page.layout == 'guide' or page.layout == 'tool' %}
-{% include steps-style.html %}
-{%- endif %}
 {%- if page.layout == 'walk' %}
 {% include walk-style.html %}
 {%- endif %}
@@ -203,11 +199,12 @@
       <nav aria-labelledby="f-learn">
         <h2 id="f-learn">Learn</h2>
         <ul>
-          <li><a href="{{ '/learn/paycheck-plan/' | relative_url }}">One paycheck, five actions</a></li>
-          <li><a href="{{ '/learn/emergency-fund/' | relative_url }}">Four purposes for your cash</a></li>
-          <li><a href="{{ '/learn/paying-debt-down/' | relative_url }}">Four kinds of debt, paid in order</a></li>
-          <li><a href="{{ '/learn/life-insurance/' | relative_url }}">How much life coverage you need</a></li>
-          <li><a href="{{ '/learn/critical-illness/' | relative_url }}">How critical illness coverage is used</a></li>
+          <li><a href="{{ '/learn/foundation/' | relative_url }}">Foundation First</a></li>
+          <li><a href="{{ '/learn/paycheck/' | relative_url }}">One Paycheck, Plan to Done</a></li>
+          <li><a href="{{ '/learn/emergency-fund/' | relative_url }}">How Long the Fund Lasts</a></li>
+          <li><a href="{{ '/learn/protection/' | relative_url }}">Which Risks Get Through</a></li>
+          <li><a href="{{ '/learn/projected-wealth/' | relative_url }}">What Investing Could Grow To</a></li>
+          <li><a href="{{ '/learn/' | relative_url }}">All lessons</a></li>
         </ul>
       </nav>
       <nav aria-labelledby="f-claryo">

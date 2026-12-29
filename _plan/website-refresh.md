@@ -495,7 +495,7 @@ The founder's ask: *"can you keep building all the tools we agreed on, the 5 you
 | `debt` | Which Debt to Clear First | 5 | four debts, cleared in the app's order | run 10's mockup |
 | `protection` | Which Risks Get Through | 12 | medical, critical illness and life coverage | the app |
 | `life-coverage` | How Many Years Are Funded | 10 | Marco's life coverage, from none to the goal; the wall or the year by year table | the app |
-| `health-coverage` | How Many Months Off Work | 16 | critical illness coverage, medical coverage; the drawing or the month by month table | run 10's mockup |
+| `critical-illness` | How Many Months Off Work | 16 | critical illness coverage, medical coverage; the drawing or the month by month table | run 10's mockup |
 | `portfolio-income` | Days Your Portfolio Pays For | 7 | what the portfolio pays, from 0 to all 30 days | the app |
 | `projected-wealth` | What Investing Could Grow To | 15 | the share of income invested and the years, or every year as a table | run 10's mockup |
 | `investment-portfolio` | A Core and Its Satellites | 3 | which island is picked | run 10's mockup |
@@ -557,6 +557,20 @@ Copying the app again overwrites all four; they are listed here so they can be p
 **"Gets past" is explained (founder, 2026-12-29):** he asked what the *Gets past* drawing on the Health Coverage page means. It is the part of the hospital bill that medical coverage, the fence, does not pay. The critical illness lesson's first step now says so.
 
 **The satellite is *Valuables*, not *Collectibles* (founder, 2026-12-29):** *"do gold bars really belong in collectibles?"* He tried *Store of value*, then settled: *"valuables was better"*. It is the app's own word for that kind of holding. The name was the mockup sample's; it is renamed in the copy's sample (`run10_b4_portfolio_page.dart`, a fourth thing the copy runs ahead on), so the lesson's pictures, lever and step and the landing page's portfolio picture all read *Valuables*.
+
+**The guides are gone (founder, 2026-12-29):** *"clean up these guides section, i think we dont need them anymore"*.
+
+- The Learn page is the lessons alone: no *Try it* heading, no Guides list, no feed link. Its lead and description are new and mine.
+- The critical illness lesson moved from `learn/health-coverage/` to `learn/critical-illness/`, the old guide's address. The other three old guides' addresses forward to the lessons on their subjects (`paycheck-plan` → `five-jobs`, `paying-debt-down` → `debt`, `life-insurance` → `life-coverage`), as the calculators' addresses do; those now forward to lessons too.
+- Removed with them: `_layouts/guide.html`, `_includes/steps-style.html`, `_includes/glyphs.html`, `assets/js/steps.js`, `learn/feed.xml` and the feed's link in the layout's head. `calc-math.js`, `money.js` and their test stay, as decided when the calculators left.
+- The footer's Learn column, in the landing page and the layout, lists five lessons and *All lessons*. The 404 page's line about Learn is rewritten.
+
+**Smaller calls the same evening:**
+
+- *A different tile picture for one Budget lesson*: the five jobs lesson's tile is now the month's summary, all five jobs in rows; the paycheck lesson keeps the paycheck. A tile's picture can be taller than 4:3 now, with the picture's own edges carried out to the sides.
+- *The landing page's five columns lift under a pointer* in place of the underlined question (*"can you just make the column jump out?"*). Behind `(hover: hover)`, so a touch screen gets no effect and a tap opens the lesson.
+- *The five jobs lesson's Job lever follows the walk* (*"sort the job choices to match the 1 of 7 sorting"*): All five, Repay, Spend, Save, Earmark, Invest. Its lead lists the jobs in that order too.
+- The landing page's paycheck picture, and the open paycheck behind its Budget picture, follow his order for a paycheck: the debt and the essentials done, 4 of 8 (`siteHalfDone` in the kit).
 
 **Not built:** Budget's month as land, which has no lever agreed yet.
 

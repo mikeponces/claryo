@@ -63,34 +63,37 @@ PAGES = [
   # The five jobs: each on the paycheck (v 0), and the page its money goes to (v 1).
   dict(
     slug='five-jobs', order=3.4, pillar='budget', pill='Budget', title='The Five Jobs of a Paycheck',
-    description='You give every peso of a paycheck one of five jobs: Save, Repay, Spend, Earmark or Invest. Pick a job and see where its money goes.',
-    lead='You give every peso of a paycheck one of five jobs: Save, Repay, Spend, Earmark or Invest. Pick a job and see where its money goes.',
+    description='You give every peso of a paycheck one of five jobs: Repay, Spend, Save, Earmark or Invest. Pick a job and see where its money goes.',
+    lead='You give every peso of a paycheck one of five jobs: Repay, Spend, Save, Earmark or Invest. Pick a job and see where its money goes.',
     closing='In Claryo, you give each entry its job when you plan the paycheck.',
+    # j follows the walk's order, the founder's for a paycheck (2026-12-29): all five, then Repay, Spend,
+    # Save, Earmark, Invest. The test draws the paycheck's jobs in the page's channel order (jobs-1 is
+    # Save, 2 Repay, 3 Spend, 4 Earmark, 5 Invest).
     src=('budget', lambda k: {
-        '0-1': ('budget', 'summary-none'), '1-1': ('mocks', 'fund-site'), '2-1': ('mocks', 'debt-site'),
-        '3-1': ('budget', 'made-cashFlow-none'), '4-1': ('mocks', 'earmark-3'), '5-1': ('budget', 'made-growth-none'),
-      }.get(k, 'jobs-' + k.split('-')[0])),
-    top=lambda k: {'0-1': 150, '1-1': 80, '2-1': 80, '3-1': 300, '4-1': 110, '5-1': 185}.get(k),
+        '0-1': ('budget', 'summary-none'), '1-1': ('mocks', 'debt-site'), '2-1': ('budget', 'made-cashFlow-none'),
+        '3-1': ('mocks', 'fund-site'), '4-1': ('mocks', 'earmark-3'), '5-1': ('budget', 'made-growth-none'),
+      }.get(k, 'jobs-%d' % [0, 2, 3, 1, 4, 5][int(k.split('-')[0])])),
+    top=lambda k: {'0-1': 150, '1-1': 80, '2-1': 300, '3-1': 80, '4-1': 110, '5-1': 185}.get(k),
     crop=(0, 336, 780, 1566), keys=['j', 'v'],
     states={f'{j}-{v}': (alt, own) for j, pair in enumerate([
         [('A paycheck of ₱60,000 planned across five jobs', 'All five, on the paycheck'), ('The month\'s summary: what came in, by job', 'All five, in the month\'s summary')],
-        [('The paycheck with its Save entry done', 'Save, on the paycheck'), ('The Emergency Fund page at 4.2 months of expenses', 'Save, on the Emergency Fund page')],
         [('The paycheck with its Repay entry done', 'Repay, on the paycheck'), ('The Consumer Debt page with ₱164,000 owed', 'Repay, on the Consumer Debt page')],
         [('The paycheck with its four Spend entries done', 'Spend, on the paycheck'), ('The Cash Flow tab, with ₱70,000 spent in a usual month', 'Spend, on Cash Flow')],
+        [('The paycheck with its Save entry done', 'Save, on the paycheck'), ('The Emergency Fund page at 4.2 months of expenses', 'Save, on the Emergency Fund page')],
         [('The paycheck with its Earmark entry done', 'Earmark, on the paycheck'), ('The Earmarks page with ₱37,760 set aside for tuition', 'Earmark, on the Earmarks page')],
         [('The paycheck with its Invest entry done', 'Invest, on the paycheck'), ('The Growth tab, with 15.8% of income invested', 'Invest, on Growth')],
       ]) for v, (alt, own) in enumerate(pair)},
     steps=[
       ('0-0', 'Give every peso one of five jobs', 'Marco has split his ₱60,000 paycheck among five jobs: Save, Repay, Spend, Earmark and Invest. Each job has a channel on the page, and every entry belongs to one job.'),
-      ('2-1', 'Repay goes to a debt', 'Repay is money that pays down what the household owes. It owes ₱164,000 on two debts, and this paycheck puts ₱5,000 toward them.'),
-      ('3-1', 'Spend pays the month\'s costs', 'Spend is what the month costs: housing, food, transportation and personal spending. In a usual month it is ₱70,000, or 51% of what comes in.'),
-      ('1-1', 'Save goes to the emergency fund', 'Save is cash kept for an emergency. This paycheck adds ₱4,000 to a fund that holds ₱336,000, which is 4.2 months of expenses.'),
+      ('1-1', 'Repay goes to a debt', 'Repay is money that pays down what the household owes. It owes ₱164,000 on two debts, and this paycheck puts ₱5,000 toward them.'),
+      ('2-1', 'Spend pays the month\'s costs', 'Spend is what the month costs: housing, food, transportation and personal spending. In a usual month it is ₱70,000, or 51% of what comes in.'),
+      ('3-1', 'Save goes to the emergency fund', 'Save is cash kept for an emergency. This paycheck adds ₱4,000 to a fund that holds ₱336,000, which is 4.2 months of expenses.'),
       ('4-1', 'Earmark waits for an expense', 'Earmark is money set aside for an expense that is coming, so it is spending paid ahead of time. This paycheck adds ₱4,720 to Tuition, which holds ₱37,760 of its ₱56,640.'),
       ('5-1', 'Invest buys assets', 'Invest is money that buys assets which can grow or pay income. This paycheck puts ₱11,280 into the index fund. Over twelve months, 15.8% of income was invested.'),
       ('0-1', 'Add the five up for the month', 'This month\'s plan gives ₱136,800 of income its jobs: 51% to Spend, 18% to Save, 17% to Invest, 7% to Repay and 7% to Earmark.'),
     ],
     over='Pick a job yourself',
-    levers=[('j', 'Job', ['All five', 'Save', 'Repay', 'Spend', 'Earmark', 'Invest']), ('v', 'Show', ['On the paycheck', 'Where it goes'])],
+    levers=[('j', 'Job', ['All five', 'Repay', 'Spend', 'Save', 'Earmark', 'Invest']), ('v', 'Show', ['On the paycheck', 'Where it goes'])],
     note='The Emergency Fund, Consumer Debt and Earmarks pages are drawn from designs the app has not shipped yet.',
   ),
   # The kinds of money that come in, and why a withdrawal is not one of them.
@@ -236,7 +239,7 @@ PAGES = [
   ),
   # Health Coverage, from run 10's mockup of it (item 26; the app's page is still the older design).
   dict(
-    slug='health-coverage', order=8.5, pillar='protect', pill='Protection', title='How Many Months Off Work',
+    slug='critical-illness', order=8.5, pillar='protect', pill='Protection', title='How Many Months Off Work',
     description='Critical illness coverage is counted in months off work. The hospital bill is paid first, and what is left pays for the months.',
     lead='Critical illness coverage, which the app calls Health coverage, is counted in months off work. The hospital bill is paid first, and what is left pays for the months.',
     closing='In Claryo, the months are worked out from your own policies, savings and income.',
@@ -323,11 +326,14 @@ SRC = {'learn': LEARN, 'mocks': MOCKS, 'protect': PROTECT, 'budget': BUDGET}
 def esc(s): return s.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
 
 # The picture on a lesson's tile (the Learn index, and the previous and next lesson under a lesson):
-# a 4:3 band of one of its pictures, from this row down. Chosen by eye to hold the drawing.
+# a 4:3 band of one of its pictures, from this row down. Chosen by eye to hold the drawing. A third
+# number is the band's height where it has to be taller than 4:3; the picture's own edges are then
+# carried out to the sides.
 COVERS = {
     'foundation': ('3', 0), 'paycheck': ('3', 0), 'cash-flow': ('3', 412), 'emergency-fund': ('4', 270), 'debt': ('0', 465),
     'protection': ('2-1-1', 372), 'life-coverage': ('3-0', 350), 'portfolio-income': ('4', 300), 'projected-wealth': ('1-2', 270),
-    'investment-portfolio': ('0', 285), 'earmarks': ('5', 235), 'five-jobs': ('0-0', 0), 'income': ('0', 330), 'health-coverage': ('2-1-0', 405),
+    'investment-portfolio': ('0', 285), 'earmarks': ('5', 235), 'five-jobs': ('0-1', 250, 770), 'income': ('0', 330), 'critical-illness': ('2-1-0', 405),
+    # five-jobs shows the month's summary, all five jobs: the paycheck lesson has the paycheck.
 }
 
 def card_of(im, h):
@@ -362,8 +368,16 @@ def write(page):
             top = page.get('top', lambda k: None)(key)
             cut = card_of(im, h) if page.get('card') else band(im, y0 if top is None else top, h)
             cut.save(os.path.join(out, f'p-{key}.webp'), quality=84, method=6)
-        state, top = COVERS[slug]
-        Image.open(os.path.join(out, f'p-{state}.webp')).crop((0, top, w, top + w * 3 // 4)).resize((640, 480), Image.LANCZOS).save(os.path.join(out, 'cover.webp'), quality=82, method=6)
+        state, top, tall = (COVERS[slug] + (w * 3 // 4,))[:3]
+        cut = Image.open(os.path.join(out, f'p-{state}.webp')).convert('RGB').crop((0, top, w, top + tall))
+        if tall > w * 3 // 4:
+            wide = Image.new('RGB', (tall * 4 // 3, tall))
+            side = (wide.width - w) // 2
+            wide.paste(cut.crop((0, 0, 1, tall)).resize((side, tall)), (0, 0))
+            wide.paste(cut.crop((w - 1, 0, w, tall)).resize((wide.width - w - side, tall)), (side + w, 0))
+            wide.paste(cut, (side, 0))
+            cut = wide
+        cut.resize((640, 480), Image.LANCZOS).save(os.path.join(out, 'cover.webp'), quality=82, method=6)
     url = lambda key: "{{ '/assets/scene/%s/p-%s.webp' | relative_url }}" % (slug, key)
     first = page['steps'][0][0]
     shots = '\n'.join(
