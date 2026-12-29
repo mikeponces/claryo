@@ -1,0 +1,60 @@
+<style>
+  /* A Learn page with levers (_layouts/walk.html): the app's own drawing on one side, a walk of steps
+     and, on most pages, free levers on the other. Every picture is the app's, drawn for one state of
+     one household by the app repo's test/report_pictures/website_*_test.dart. */
+  .walk { --tag: #14202B; --body: #3D3A50; --inout: cubic-bezier(0.645, 0.045, 0.355, 1); }
+  .c-home { --pill: #14202B; } .c-budget { --pill: #7B6BAE; } .c-cash { --pill: #4DB6AC; --pill-ink: #1B1830; } .c-protect { --pill: #7986CB; --pill-ink: #1B1830; } .c-growth { --pill: #FFB74D; --pill-ink: #1B1830; }
+  main { max-width: none; padding-top: 28px; }
+  .walk .pill { display: inline-flex; align-items: center; height: 28px; padding: 0 11px; border-radius: 8px; background: var(--pill); color: var(--pill-ink, #fff); font-weight: 700; font-size: 0.875rem; line-height: 1; margin: 0 0 14px; }
+  .bench { margin-top: 8px; display: grid; grid-template-columns: 1fr; row-gap: 20px; align-items: center; }
+  .stage { position: relative; width: 320px; max-width: 100%; margin: 0 auto; aspect-ratio: var(--ratio); border-radius: 30px; overflow: hidden; background: var(--sky);
+           box-shadow: 0 0 0 1px rgba(27, 24, 48, 0.08), 0 24px 48px -18px rgba(27, 24, 48, 0.3); }
+  .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+  .shot.on { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) { .shot { transition: opacity 300ms var(--inout); } }
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .st h2 { margin: 0; font-weight: 800; font-size: 1.5rem; letter-spacing: -0.025em; line-height: 1.1; }
+  .st p { margin: 12px 0 0; font-size: 1.0625rem; line-height: 1.5; color: var(--body); max-width: 27em; }
+  .st + .st { margin-top: 28px; }
+  .st noscript img { display: block; width: 280px; max-width: 100%; height: auto; margin-top: 14px; border-radius: 26px; }
+  /* With scripts: one step at a time, and the levers. Without: every step in turn, each with its picture. */
+  .live .st { display: none; margin: 0; }
+  .live .st.on { display: block; }
+  .live .st p { min-height: 4.6em; }
+  .walknav { margin-top: 18px; display: flex; align-items: center; gap: 12px; }
+  .walknav button { -webkit-appearance: none; appearance: none; border: 0; cursor: pointer; height: 46px; padding: 0 20px; border-radius: 23px; font: 700 0.96875rem Figtree, system-ui, sans-serif; background: var(--tag); color: #fff; }
+  .walknav .prev { background: #E7E3EE; color: var(--ink); }
+  .walknav button:disabled { opacity: 0.4; cursor: default; }
+  .walknav button:focus-visible, .seg button:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+  .walknav .stepno { font-size: 0.90625rem; color: var(--muted); font-weight: 600; }
+  .free { margin-top: 30px; padding-top: 6px; border-top: 1px solid var(--line); }
+  .free .over { margin: 14px 0 0; font-weight: 700; font-size: 0.875rem; color: var(--muted); letter-spacing: 0.02em; }
+  .lever { display: grid; grid-template-columns: 1fr; row-gap: 8px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+  .free .over + .lever { border-top: 0; }
+  .lever b { font-weight: 800; font-size: 1.0625rem; letter-spacing: -0.015em; }
+  .seg { display: inline-flex; flex-wrap: wrap; padding: 3px; border-radius: 14px; background: #E7E3EE; gap: 2px; justify-self: start; }
+  .seg button { -webkit-appearance: none; appearance: none; border: 0; background: none; cursor: pointer; padding: 8px 11px; border-radius: 11px; font: 700 0.84375rem Figtree, system-ui, sans-serif; color: var(--body); white-space: nowrap; }
+  .seg button[aria-pressed="true"] { background: var(--tag); color: #fff; }
+  .free .note { margin: 6px 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--muted); max-width: 34em; }
+  .walk .back { margin: 44px 0 0; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); }
+  .walk .back a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
+  /* Previous and next lesson: two doors, each with the lesson's tile picture. */
+  .lessons { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .lesson { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 10px 16px 10px 10px; background: #fff; border: 1px solid var(--edge); border-radius: 22px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); color: var(--ink); text-decoration: none; }
+  .lesson.next { justify-content: flex-end; padding: 10px 10px 10px 16px; text-align: right; }
+  .lesson.all { padding: 10px 18px; }
+  .lesson img { flex: none; width: 74px; height: 56px; object-fit: cover; border-radius: 13px; }
+  .lesson .k { display: block; font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.02em; color: var(--muted); }
+  .lesson .t { display: block; margin-top: 2px; font-weight: 700; font-size: 1.0625rem; line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
+  .lesson:hover { border-color: rgba(122, 117, 127, 0.75); }
+  .lesson:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+  @media (max-width: 559px) { .lesson img { display: none; } .lesson, .lesson.next { padding: 10px 14px; } .lesson .t { font-size: 0.9375rem; } }
+  @media (min-width: 721px) {
+    .bench { margin-top: 20px; grid-template-columns: 400px minmax(0, 1fr); column-gap: 56px; }
+    .stage { width: auto; margin: 0; }
+    .st h2 { font-size: 1.875rem; }
+    .st p { font-size: 1.125rem; }
+    .lever { grid-template-columns: 1fr auto; column-gap: 16px; }
+    .seg button { padding: 8px 14px; font-size: 0.90625rem; }
+  }
+</style>

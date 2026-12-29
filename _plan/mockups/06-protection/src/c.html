@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mockup 6 · C · The drawing first</title>
+<link rel="stylesheet" href="../../shared/mock.css">
+<style>
+  body { background: linear-gradient(#C9CEEA, #E6E6F3 420px, var(--ground) 760px) no-repeat var(--ground); }
+  .wrapp { max-width: 1180px; margin: 0 auto; padding: 8px 32px 56px; }
+  .blk.protect { height: 28px; }
+  h1 { font-size: 50px; margin-top: 12px; }
+  .lead { max-width: 34em; margin: 14px 0 0; }
+  .stage { position: relative; aspect-ratio: 780 / 1140; border-radius: 30px; overflow: hidden; box-shadow: 0 0 0 1px rgba(27, 24, 48, 0.08), 0 24px 48px -18px rgba(27, 24, 48, 0.3); background: #C9CEEA; }
+  .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 300ms var(--inout); }
+  .shot.on { opacity: 1; }
+  .lever { display: grid; row-gap: 10px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .lever:first-child { border-top: 0; }
+  .lw b { display: block; font-weight: 800; font-size: 18px; letter-spacing: -0.015em; }
+  .lw span { display: block; margin-top: 2px; font-size: 15px; color: #3D3A50; }
+  .seg { display: inline-flex; padding: 3px; border-radius: 14px; background: #E7E3EE; gap: 2px; justify-self: start; }
+  .seg button { all: unset; cursor: pointer; padding: 8px 14px; border-radius: 11px; font: 700 14.5px Figtree, sans-serif; color: #3D3A50; white-space: nowrap; }
+  .seg button[aria-pressed="true"] { background: var(--tag); color: #fff; }
+  .seg button:focus-visible { outline: 2px solid var(--peri); outline-offset: 2px; }
+  .count { font-weight: 800; letter-spacing: -0.03em; }
+  .count b { font-size: 56px; line-height: 1; }
+  .count span { font-size: 19px; margin-left: 8px; letter-spacing: -0.01em; }
+  .count.none b { color: #1FA971; }
+  @media (max-width: 720px) { .wrapp { padding: 4px 16px 40px; } h1 { font-size: 36px; } .seg button { padding: 8px 11px; font-size: 13.5px; } .count b { font-size: 44px; } }
+
+  .wrapp { text-align: center; } .lead { margin-left: auto; margin-right: auto; }
+  .stage { width: 440px; max-width: 100%; margin: 26px auto 0; }
+  .count { margin-top: 20px; }
+  .row { margin: 14px auto 0; max-width: 1000px; display: grid; grid-template-columns: repeat(3, auto); justify-content: center; column-gap: 34px; text-align: left; }
+  .lever { border: 0; padding: 0; }
+  .lw span { display: none; } .lw b { font-size: 15px; color: var(--muted); letter-spacing: 0.01em; font-weight: 700; }
+  @media (max-width: 720px) { .wrapp { text-align: left; } .lead { margin-left: 0; } .stage { width: 320px; } .row { grid-template-columns: 1fr; row-gap: 14px; justify-content: start; } .count { text-align: center; } }
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="brand" href="#"><img src="../../../../assets/icon-512.png" alt="">Claryo</a>
+  <nav class="nav"><a class="plain" href="#">Learn</a><a class="plain" href="#">Support</a></nav>
+</div>
+<main class="wrapp">
+  <span class="blk protect">Protection</span>
+  <h1>What gets through</h1>
+  <p class="lead">Three kinds of coverage stand round a household like three rings. Change each one and see which risks it stops.</p>
+  <div class="stage">
+        <img class="shot" data-s="0-0-0" src="../img/p-0-0-0.webp" width="780" height="1140" alt="The Protection tab with no life coverage, critical illness coverage not held and medical coverage not held: 7 risks get through">
+        <img class="shot" data-s="0-0-1" src="../img/p-0-0-1.webp" width="780" height="1140" alt="The Protection tab with no life coverage, critical illness coverage not held and medical coverage held: 5 risks get through">
+        <img class="shot" data-s="0-1-0" src="../img/p-0-1-0.webp" width="780" height="1140" alt="The Protection tab with no life coverage, critical illness coverage held and medical coverage not held: 6 risks get through">
+        <img class="shot" data-s="0-1-1" src="../img/p-0-1-1.webp" width="780" height="1140" alt="The Protection tab with no life coverage, critical illness coverage held and medical coverage held: 3 risks get through">
+        <img class="shot" data-s="1-0-0" src="../img/p-1-0-0.webp" width="780" height="1140" alt="The Protection tab with life coverage short of the goal, critical illness coverage not held and medical coverage not held: 7 risks get through">
+        <img class="shot" data-s="1-0-1" src="../img/p-1-0-1.webp" width="780" height="1140" alt="The Protection tab with life coverage short of the goal, critical illness coverage not held and medical coverage held: 5 risks get through">
+        <img class="shot" data-s="1-1-0" src="../img/p-1-1-0.webp" width="780" height="1140" alt="The Protection tab with life coverage short of the goal, critical illness coverage held and medical coverage not held: 6 risks get through">
+        <img class="shot" data-s="1-1-1" src="../img/p-1-1-1.webp" width="780" height="1140" alt="The Protection tab with life coverage short of the goal, critical illness coverage held and medical coverage held: 3 risks get through">
+        <img class="shot" data-s="2-0-0" src="../img/p-2-0-0.webp" width="780" height="1140" alt="The Protection tab with life coverage that meets the goal, critical illness coverage not held and medical coverage not held: 4 risks get through">
+        <img class="shot" data-s="2-0-1" src="../img/p-2-0-1.webp" width="780" height="1140" alt="The Protection tab with life coverage that meets the goal, critical illness coverage not held and medical coverage held: 2 risks get through">
+        <img class="shot" data-s="2-1-0" src="../img/p-2-1-0.webp" width="780" height="1140" alt="The Protection tab with life coverage that meets the goal, critical illness coverage held and medical coverage not held: 3 risks get through">
+        <img class="shot" data-s="2-1-1" src="../img/p-2-1-1.webp" width="780" height="1140" alt="The Protection tab with life coverage that meets the goal, critical illness coverage held and medical coverage held: no risks get through">
+  </div>
+  <p class="count" id="count"></p>
+  <div class="row">
+      <div class="lever">
+        <div class="lw"><b>Medical coverage</b><span>The fence. It pays the hospital bill.</span></div>
+        <div class="seg" role="group" aria-label="Medical coverage"><button type="button" data-k="m" data-v="0" aria-pressed="false">Not held</button><button type="button" data-k="m" data-v="1" aria-pressed="false">Held</button></div>
+      </div>
+      <div class="lever">
+        <div class="lw"><b>Critical illness coverage</b><span>The hedge. It replaces income while you recover.</span></div>
+        <div class="seg" role="group" aria-label="Critical illness coverage"><button type="button" data-k="h" data-v="0" aria-pressed="false">Not held</button><button type="button" data-k="h" data-v="1" aria-pressed="false">Held</button></div>
+      </div>
+      <div class="lever">
+        <div class="lw"><b>Life coverage</b><span>The stone wall. It funds the years your family would need.</span></div>
+        <div class="seg" role="group" aria-label="Life coverage"><button type="button" data-k="l" data-v="0" aria-pressed="false">None</button><button type="button" data-k="l" data-v="1" aria-pressed="false">Short of the goal</button><button type="button" data-k="l" data-v="2" aria-pressed="false">Meets the goal</button></div>
+      </div>
+  </div>
+</main>
+<script>
+  // Mockup only. The state is three numbers: life (0 none, 1 short, 2 met), critical illness, medical.
+  (function () {
+    var risks = {"0-0-0":7,"0-0-1":5,"0-1-0":6,"0-1-1":3,"1-0-0":7,"1-0-1":5,"1-1-0":6,"1-1-1":3,"2-0-0":4,"2-0-1":2,"2-1-0":3,"2-1-1":0}, s = { l: 0, h: 0, m: 0 }, walk = [], at = 0;
+    var q = new URLSearchParams(location.search).get('s');
+    if (q) { var p = q.split('-'); s = { l: +p[0], h: +p[1], m: +p[2] }; }
+    var w = new URLSearchParams(location.search).get('step');
+    function show() {
+      var key = s.l + '-' + s.h + '-' + s.m;
+      document.querySelectorAll('.shot').forEach(function (i) { i.classList.toggle('on', i.dataset.s === key); });
+      document.querySelectorAll('.seg button').forEach(function (b) { b.setAttribute('aria-pressed', String(s[b.dataset.k] === +b.dataset.v)); });
+      var n = risks[key], c = document.getElementById('count');
+      if (c) { c.classList.toggle('none', n === 0); c.innerHTML = n === 0 ? '<b>Nothing</b><span>gets through</span>' : '<b>' + n + '</b><span>' + (n === 1 ? 'risk gets' : 'risks get') + ' through</span>'; }
+      document.querySelectorAll('[data-step]').forEach(function (e) { e.classList.toggle('on', +e.dataset.step === at); });
+      var no = document.getElementById('stepno'); if (no) no.textContent = (at + 1) + ' of ' + walk.length;
+    }
+    function step(n) { at = Math.max(0, Math.min(walk.length - 1, n)); var p = walk[at]; s = { l: p[0], h: p[1], m: p[2] }; show(); }
+    document.querySelectorAll('.seg button').forEach(function (b) { b.addEventListener('click', function () { s[b.dataset.k] = +b.dataset.v; show(); }); });
+    var prev = document.getElementById('prev'), next = document.getElementById('next');
+    if (prev) { prev.addEventListener('click', function () { step(at - 1); }); next.addEventListener('click', function () { step(at + 1); }); }
+    if (walk.length && w !== null) step(+w); else if (walk.length && !q) step(0); else show();
+  })();
+</script>
+</body>
+</html>

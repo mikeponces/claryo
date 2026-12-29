@@ -48,7 +48,7 @@ def shoot(url, w, h, out):
             target, win = 'file://' + frame, 600
         raw = os.path.join(tmp, 'raw.png')
         subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
-                        '--force-device-scale-factor=2', '--virtual-time-budget=2500', '--user-data-dir=' + os.path.join(tmp, 'p'),
+                        '--force-device-scale-factor=2', '--virtual-time-budget=6000', '--user-data-dir=' + os.path.join(tmp, 'p'),
                         '--window-size=%d,%d' % (win, h), '--screenshot=' + raw, target],
                        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=90)
         Image.open(raw).convert('RGB').crop((0, 0, w * 2, h * 2)).save(out)

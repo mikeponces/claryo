@@ -1,0 +1,48 @@
+---
+layout: default
+---
+{%- comment -%}
+  A Learn page with levers (learn/<slug>/index.html). The page writes its .stage (one picture for
+  each state) and its .side (the steps, Back and Next, and any levers); this layout writes the head,
+  the sky, the closing line and the previous and next lesson, then the script. Front matter: title (in
+  title case), description, lead, pillar (home, budget, cash, protect, growth), pill, ratio (the
+  pictures' width / height), closing, order (the lessons' sequence), cover (its tile's picture), doc: false, play: true.
+{%- endcomment -%}
+{%- case page.pillar -%}
+  {%- when 'budget' -%}{%- assign sky = '#CEC7E1' -%}
+  {%- when 'cash' -%}{%- assign sky = '#BCE3DF' -%}
+  {%- when 'protect' -%}{%- assign sky = '#C9CEEA' -%}
+  {%- when 'growth' -%}{%- assign sky = '#FFEBC8' -%}
+  {%- else -%}{%- assign sky = '#B9D6E7' -%}
+{%- endcase %}
+<style>body { background: linear-gradient({{ sky }}, #EFEDF5 440px, #F5F2F8 760px) no-repeat #F5F2F8; }</style>
+<article class="walk c-{{ page.pillar | default: 'home' }}" style="--sky: {{ sky }}">
+  <p class="pill">{{ page.pill | escape }}</p>
+  <h1>{{ page.title | escape }}</h1>
+  <p class="lead">{{ page.lead | escape }}</p>
+  <noscript><style>.walk .stage { display: none; }</style></noscript>
+  {%- comment %}One lesson leads to the next, in `order`; the ends lead back to the list.{% endcomment %}
+  {%- assign plays = site.pages | where: "play", true | sort: "order" %}
+  {%- for g in plays %}{%- if g.url == page.url %}{%- assign at = forloop.index0 %}{%- endif %}{%- endfor %}
+  {%- assign before = at | minus: 1 %}{%- assign after = at | plus: 1 %}
+  {%- comment %}On the walk's last step its Next button leads on (assets/js/walk.js).{% endcomment %}
+  {%- if after < plays.size %}{%- assign onward = plays[after].url | relative_url %}{%- assign onward_word = 'Next lesson' %}{%- else %}{%- assign onward = '/learn/' | relative_url %}{%- assign onward_word = 'All lessons' %}{%- endif %}
+  <div class="bench" id="bench" data-next="{{ onward }}" data-next-word="{{ onward_word }}" style="--ratio: {{ page.ratio | default: '780 / 1140' }}">
+{{ content }}
+  </div>
+
+  <p class="back">{{ page.closing | escape }} <a href="{{ '/' | relative_url }}">See the whole system</a></p>
+  <nav class="lessons" aria-label="Lessons">
+    {%- if before >= 0 %}{%- assign g = plays[before] %}
+    <a class="lesson prev" href="{{ g.url | relative_url }}"><img src="{{ g.cover | relative_url }}" width="640" height="480" loading="lazy" alt=""><span><span class="k">Previous lesson</span><span class="t">{{ g.title | escape }}</span></span></a>
+    {%- else %}
+    <a class="lesson prev all" href="{{ '/learn/' | relative_url }}"><span><span class="k">Back to</span><span class="t">All lessons</span></span></a>
+    {%- endif %}
+    {%- if after < plays.size %}{%- assign g = plays[after] %}
+    <a class="lesson next" href="{{ g.url | relative_url }}"><span><span class="k">Next lesson</span><span class="t">{{ g.title | escape }}</span></span><img src="{{ g.cover | relative_url }}" width="640" height="480" loading="lazy" alt=""></a>
+    {%- else %}
+    <a class="lesson next all" href="{{ '/learn/' | relative_url }}"><span><span class="k">Back to</span><span class="t">All lessons</span></span></a>
+    {%- endif %}
+  </nav>
+</article>
+<script defer src="{{ '/assets/js/walk.js' | relative_url }}"></script>

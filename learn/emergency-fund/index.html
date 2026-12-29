@@ -1,115 +1,72 @@
 ---
-layout: guide
-title: Four purposes for your cash
-description: Why money in the bank is not all savings
-date: 2026-11-18 09:01:00 +0800
+layout: walk
+title: How Long the Fund Lasts
+description: "An emergency fund is counted in months of expenses. Fill the pool and watch it pass its 3 and 6 month marks."
+lead: "An emergency fund is counted in months of expenses. Fill the pool and watch it pass its 3 and 6 month marks."
+closing: "In Claryo, your own accounts fill the pool."
 pillar: cash
+pill: Cash Flow
+ratio: 780 / 1210
+order: 5
+cover: /assets/scene/emergency-fund/cover.webp
 doc: false
-feed: true
-style: |
-  /* Ported from the Cash Flow tutorial's first walk (cash_purpose_beats.dart: the sample household,
-     its shares closing on 100, the glosses) and the Emergency Fund's reserve scale
-     (reserve_scale_track.dart: 0 to 12 months, the 3 to 6 band, the milestone names). The months are
-     the sample household's own (kSampleFundMonths, 4.0), so its fund of 180,000 sits on 45,000 a month.
-     A step's bar lights its purpose and steps the others back to 0.45, as the walk's selection does. */
-  .bar .seg.off { opacity: 0.45; }
-  /* A row's amount rides its title line, so the gloss keeps the row's width at 320. */
-  .rows .head { display: flex; align-items: baseline; gap: 12px; }
-  .rows .head .t { min-width: 0; }
+play: true
 ---
-<div class="steps" data-steps="guide">
-  <ol class="chapters" aria-label="In this guide">
-    <li><a href="#step-1">Cash by purpose</a></li>
-    <li><a href="#step-2">Emergency Fund</a></li>
-    <li><a href="#step-3">Recurring Expenses</a></li>
-    <li><a href="#step-4">One-time Expenses</a></li>
-    <li><a href="#step-5">Unassigned</a></li>
-  </ol>
-
-  <section class="step" id="step-1">
-    <h2 tabindex="-1">Cash by purpose</h2>
-    <figure class="figure">
-      <div class="bar" style="--h: 14px" aria-hidden="true">
-        <i class="seg" style="--w: 36; --c: #4DB6AC"></i>
-        <i class="seg" style="--w: 24; --c: #4FB553"></i>
-        <i class="seg" style="--w: 30; --c: #81C784"></i>
-        <i class="seg" style="--w: 10; --c: #B0BEC5"></i>
+{%- comment %}Written by _plan/pictures/walk_pages.py from its spec. Change the words there and run it again.{% endcomment %}
+  <div class="stage" data-keys="g">
+    <img class="shot on" data-s="0" src="{{ '/assets/scene/emergency-fund/p-0.webp' | relative_url }}" width="780" height="1210" data-own="0.0 months of expenses" alt="The Emergency Fund page at 0.0 months of expenses">
+    <img class="shot" data-s="1" data-src="{{ '/assets/scene/emergency-fund/p-1.webp' | relative_url }}" width="780" height="1210" data-own="1.0 months of expenses" alt="The Emergency Fund page at 1.0 months of expenses">
+    <img class="shot" data-s="2" data-src="{{ '/assets/scene/emergency-fund/p-2.webp' | relative_url }}" width="780" height="1210" data-own="2.0 months of expenses" alt="The Emergency Fund page at 2.0 months of expenses">
+    <img class="shot" data-s="3" data-src="{{ '/assets/scene/emergency-fund/p-3.webp' | relative_url }}" width="780" height="1210" data-own="3.0 months of expenses" alt="The Emergency Fund page at 3.0 months of expenses">
+    <img class="shot" data-s="4" data-src="{{ '/assets/scene/emergency-fund/p-4.webp' | relative_url }}" width="780" height="1210" data-own="4.0 months of expenses" alt="The Emergency Fund page at 4.0 months of expenses">
+    <img class="shot" data-s="5" data-src="{{ '/assets/scene/emergency-fund/p-5.webp' | relative_url }}" width="780" height="1210" data-own="5.0 months of expenses" alt="The Emergency Fund page at 5.0 months of expenses">
+    <img class="shot" data-s="6" data-src="{{ '/assets/scene/emergency-fund/p-6.webp' | relative_url }}" width="780" height="1210" data-own="6.0 months of expenses" alt="The Emergency Fund page at 6.0 months of expenses">
+    <img class="shot" data-s="7" data-src="{{ '/assets/scene/emergency-fund/p-7.webp' | relative_url }}" width="780" height="1210" data-own="7.0 months of expenses" alt="The Emergency Fund page at 7.0 months of expenses">
+    <img class="shot" data-s="8" data-src="{{ '/assets/scene/emergency-fund/p-8.webp' | relative_url }}" width="780" height="1210" data-own="8.0 months of expenses" alt="The Emergency Fund page at 8.0 months of expenses">
+  </div>
+  <div class="side">
+    <ol class="steps" aria-live="polite">
+      <li class="st on" data-s="0">
+        <h2>Start with no fund</h2>
+        <p>The pool's place is marked out and empty. The page reads: No fund yet, short of 3 months of expenses.</p>
+        <noscript><img src="{{ '/assets/scene/emergency-fund/p-0.webp' | relative_url }}" width="780" height="1210" loading="lazy" alt="The Emergency Fund page at 0.0 months of expenses"></noscript>
+      </li>
+      <li class="st" data-s="1">
+        <h2>Hold one month</h2>
+        <p>This household spends ₱80,000 in a usual month, so ₱80,000 is 1.0 months. It is short of the 3 month mark, and the rim is red.</p>
+        <noscript><img src="{{ '/assets/scene/emergency-fund/p-1.webp' | relative_url }}" width="780" height="1210" loading="lazy" alt="The Emergency Fund page at 1.0 months of expenses"></noscript>
+      </li>
+      <li class="st" data-s="3">
+        <h2>Reach three months</h2>
+        <p>At ₱240,000 the water meets the 3 month mark, and the red goes.</p>
+        <noscript><img src="{{ '/assets/scene/emergency-fund/p-3.webp' | relative_url }}" width="780" height="1210" loading="lazy" alt="The Emergency Fund page at 3.0 months of expenses"></noscript>
+      </li>
+      <li class="st" data-s="4">
+        <h2>Hold four months</h2>
+        <p>₱320,000 is 4.0 months of expenses, between the two marks.</p>
+        <noscript><img src="{{ '/assets/scene/emergency-fund/p-4.webp' | relative_url }}" width="780" height="1210" loading="lazy" alt="The Emergency Fund page at 4.0 months of expenses"></noscript>
+      </li>
+      <li class="st" data-s="6">
+        <h2>Reach six months</h2>
+        <p>At ₱480,000 the water meets the 6 month mark.</p>
+        <noscript><img src="{{ '/assets/scene/emergency-fund/p-6.webp' | relative_url }}" width="780" height="1210" loading="lazy" alt="The Emergency Fund page at 6.0 months of expenses"></noscript>
+      </li>
+      <li class="st" data-s="8">
+        <h2>Go past six months</h2>
+        <p>₱640,000 is 8.0 months of expenses. The pool is full at six months, so only the figure changes.</p>
+        <noscript><img src="{{ '/assets/scene/emergency-fund/p-8.webp' | relative_url }}" width="780" height="1210" loading="lazy" alt="The Emergency Fund page at 8.0 months of expenses"></noscript>
+      </li>
+      <li class="st own" hidden>
+        <h2></h2>
+        <p>You set this one yourself. Change a lever, or go back to the walk.</p>
+      </li>
+    </ol>
+    <div class="walknav" hidden><button type="button" class="prev">Back</button><button type="button" class="next">Next</button><span class="stepno"></span></div>
+    <div class="free" hidden>
+      <p class="over">Change the months yourself</p>
+      <div class="lever">
+        <b id="lv-g">Months of expenses</b>
+        <div class="seg" role="group" aria-labelledby="lv-g"><button type="button" data-k="g" data-v="0" aria-pressed="false">0</button><button type="button" data-k="g" data-v="1" aria-pressed="false">1</button><button type="button" data-k="g" data-v="2" aria-pressed="false">2</button><button type="button" data-k="g" data-v="3" aria-pressed="false">3</button><button type="button" data-k="g" data-v="4" aria-pressed="false">4</button><button type="button" data-k="g" data-v="5" aria-pressed="false">5</button><button type="button" data-k="g" data-v="6" aria-pressed="false">6</button><button type="button" data-k="g" data-v="7" aria-pressed="false">7</button><button type="button" data-k="g" data-v="8" aria-pressed="false">8</button></div>
       </div>
-      <ul class="rows">
-        <li style="--c: #4DB6AC"><span class="chip"><svg class="gl" aria-hidden="true"><use href="#g-umbrella"/></svg></span><span class="words"><span class="head"><b class="t">Emergency Fund</b><b class="amt">₱180,000</b></span><span class="g">Kept for emergencies. It is the only savings here.</span></span></li>
-        <li style="--c: #4FB553"><span class="chip"><svg class="gl" aria-hidden="true"><use href="#g-cycle"/></svg></span><span class="words"><span class="head"><b class="t">Recurring Expenses</b><b class="amt">₱120,000</b></span><span class="g">Bills you know are coming. That money is already spent.</span></span></li>
-        <li style="--c: #81C784"><span class="chip"><svg class="gl" aria-hidden="true"><use href="#g-target"/></svg></span><span class="words"><span class="head"><b class="t">One-time Expenses</b><b class="amt">₱150,000</b></span><span class="g">A purchase you have decided on. That money is spent too.</span></span></li>
-        <li style="--c: #B0BEC5"><span class="chip"><svg class="gl" aria-hidden="true"><use href="#g-wallet"/></svg></span><span class="words"><span class="head"><b class="t">Unassigned</b><b class="amt">₱50,000</b></span><span class="g">It is not a buffer. Give it a purpose.</span></span></li>
-      </ul>
-    </figure>
-  </section>
-
-  <section class="step" id="step-2">
-    <h2 tabindex="-1">Emergency Fund</h2>
-    <p>Kept for emergencies. It is the only savings here.</p>
-    <figure class="figure">
-      <figcaption>Cash reserves</figcaption>
-      <p class="hero-num"><span class="fig">4<span class="dec">.0</span></span><span class="unit">months</span></p>
-      <p>of expenses your cash would pay for if income stopped.</p>
-      <p class="basis">₱180,000 reserved · avg ₱45,000/mo</p>
-      <div class="track" style="--v: 4; --max: 12; --lo: 3; --hi: 6" aria-hidden="true">
-        <div class="groove"><i class="band"></i><i class="track-fill"></i><i class="tick" style="--m: 3"></i><i class="tick" style="--m: 6"></i><i class="tick" style="--m: 9"></i></div>
-        <div class="marks"><span style="--m: 3">3 mo</span><span style="--m: 6">6 mo</span><span style="--m: 9">9 mo</span><span style="--m: 12">12 mo</span></div>
-      </div>
-      <dl class="facts">
-        <div><dt>3-month minimum</dt><dd>₱45,000 above</dd></div>
-        <div><dt>6-month target</dt><dd>₱90,000 remaining</dd></div>
-        <div><dt>9-month buffer</dt><dd>₱225,000 remaining</dd></div>
-        <div><dt>12-month buffer</dt><dd>₱360,000 remaining</dd></div>
-      </dl>
-    </figure>
-  </section>
-
-  <section class="step" id="step-3">
-    <h2 tabindex="-1">Recurring Expenses</h2>
-    <p>Bills you know are coming. That money is already spent.</p>
-    <figure class="figure">
-      <div class="bar" style="--h: 14px" aria-hidden="true">
-        <i class="seg off" style="--w: 36; --c: #4DB6AC"></i>
-        <i class="seg" style="--w: 24; --c: #4FB553"></i>
-        <i class="seg off" style="--w: 30; --c: #81C784"></i>
-        <i class="seg off" style="--w: 10; --c: #B0BEC5"></i>
-      </div>
-      <ul class="rows">
-        <li style="--c: #4FB553"><span class="chip"><svg class="gl" aria-hidden="true"><use href="#g-cycle"/></svg></span><span class="words"><b class="t">Recurring Expenses</b></span><b class="amt">₱120,000</b></li>
-      </ul>
-    </figure>
-  </section>
-
-  <section class="step" id="step-4">
-    <h2 tabindex="-1">One-time Expenses</h2>
-    <p>A purchase you have decided on. That money is spent too.</p>
-    <figure class="figure">
-      <div class="bar" style="--h: 14px" aria-hidden="true">
-        <i class="seg off" style="--w: 36; --c: #4DB6AC"></i>
-        <i class="seg off" style="--w: 24; --c: #4FB553"></i>
-        <i class="seg" style="--w: 30; --c: #81C784"></i>
-        <i class="seg off" style="--w: 10; --c: #B0BEC5"></i>
-      </div>
-      <ul class="rows">
-        <li style="--c: #81C784"><span class="chip"><svg class="gl" aria-hidden="true"><use href="#g-target"/></svg></span><span class="words"><b class="t">One-time Expenses</b></span><b class="amt">₱150,000</b></li>
-      </ul>
-    </figure>
-  </section>
-
-  <section class="step" id="step-5">
-    <h2 tabindex="-1">Unassigned</h2>
-    <p>It is not a buffer. Give it a purpose.</p>
-    <figure class="figure">
-      <div class="bar" style="--h: 14px" aria-hidden="true">
-        <i class="seg off" style="--w: 36; --c: #4DB6AC"></i>
-        <i class="seg off" style="--w: 24; --c: #4FB553"></i>
-        <i class="seg off" style="--w: 30; --c: #81C784"></i>
-        <i class="seg" style="--w: 10; --c: #B0BEC5"></i>
-      </div>
-      <ul class="rows">
-        <li style="--c: #B0BEC5"><span class="chip"><svg class="gl" aria-hidden="true"><use href="#g-wallet"/></svg></span><span class="words"><b class="t">Unassigned</b></span><b class="amt">₱50,000</b></li>
-      </ul>
-    </figure>
-  </section>
-</div>
+    </div>
+  </div>

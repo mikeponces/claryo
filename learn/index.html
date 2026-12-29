@@ -14,12 +14,50 @@ style: |
   .door .g { display: block; margin-top: 4px; font-size: 0.9375rem; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
   .door:hover { border-color: rgba(122, 117, 127, 0.75); }
   a.door:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; border-radius: 26px; }
+  /* A lesson's tile: its drawing over its name, as an option tile in the app holds a drawing
+     (scene_step_answers.dart, radius 22). The whole tile is the link. */
+  main { max-width: none; }
+  main > h1, main > .lead, main > .doors, main > .follow { max-width: 760px; }
+  .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .tile { display: flex; flex-direction: column; height: 100%; background: var(--card); border: 1px solid var(--edge); border-radius: 22px; overflow: hidden; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.09), 0 10px 33px rgba(0, 0, 0, 0.045); color: var(--ink); text-decoration: none; }
+  .tile img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  .tile .x { display: block; padding: 14px 18px 18px; }
+  .tile .p { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 7px; font-weight: 700; font-size: 0.75rem; line-height: 1; background: #14202B; color: #fff; }
+  .tile .p.budget { background: #7B6BAE; } .tile .p.cash { background: #4DB6AC; color: #1B1830; } .tile .p.protect { background: #7986CB; color: #1B1830; } .tile .p.growth { background: #FFB74D; color: #1B1830; }
+  .tile .t { display: block; margin-top: 9px; font-weight: 700; font-size: 1.1875rem; line-height: 1.25; letter-spacing: -0.015em; text-wrap: balance; }
+  .tile .g { display: block; margin-top: 5px; font-size: 0.9375rem; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+  .tile:hover { border-color: rgba(122, 117, 127, 0.75); }
+  .tile:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+  @media (max-width: 899px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+  /* A phone: a row each, the drawing beside the name. */
+  @media (max-width: 559px) {
+    .tiles { grid-template-columns: 1fr; gap: 12px; }
+    .tile { flex-direction: row; align-items: stretch; }
+    .tile img { flex: none; width: 116px; height: auto; min-height: 100%; aspect-ratio: auto; }
+    .tile .x { padding: 12px 14px 13px; }
+    .tile .t { margin-top: 7px; font-size: 1.0625rem; }
+    .tile .g { display: none; }
+  }
+  .kind { margin: 36px 0 14px; font-weight: 700; font-size: 0.9375rem; letter-spacing: 0.02em; color: var(--muted); }
+  .lead + .kind { margin-top: 0; }
   .follow { margin: 32px 0 0; font-size: 0.9375rem; color: var(--muted); }
   .follow a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
-  @media (prefers-reduced-motion: no-preference) { .door { transition: border-color 150ms cubic-bezier(0.215, 0.61, 0.355, 1); } }
+  @media (prefers-reduced-motion: no-preference) { .door, .tile { transition: border-color 150ms cubic-bezier(0.215, 0.61, 0.355, 1); } }
 ---
 <h1>Learn</h1>
 <p class="lead">Short guides to the questions a household's money raises, taken from the app's own lessons.</p>
+
+{%- comment %}Pages with levers (front matter `play: true`): the app's own drawing answers as the visitor changes it.{% endcomment %}
+{%- assign plays = site.pages | where: "play", true | sort: "order" %}
+{%- if plays.size > 0 %}
+<h2 class="kind">Try it</h2>
+<ul class="tiles">
+  {%- for g in plays %}
+  <li><a class="tile" href="{{ g.url | relative_url }}"><img src="{{ g.cover | relative_url }}" width="640" height="480"{% if forloop.index > 3 %} loading="lazy"{% endif %} alt=""><span class="x"><span class="p {{ g.pillar }}">{{ g.pill | escape }}</span><span class="t">{{ g.title | escape }}</span><span class="g">{{ g.description | escape }}</span></span></a></li>
+  {%- endfor %}
+</ul>
+<h2 class="kind">Guides</h2>
+{%- endif %}
 
 {%- assign guides = site.pages | where: "layout", "guide" | sort: "date" %}
 <ul class="doors">

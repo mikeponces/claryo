@@ -142,18 +142,6 @@
   .iphone::after { right: -1.2%; top: 27%; height: 12%; background: #2C2C31; }
   .screen { position: relative; aspect-ratio: 390 / 844; border-radius: 14.4% / 6.65%; overflow: hidden; background: #000; container-type: inline-size; }
   .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
-  /* Home's own type, in points on a 390-wide screen (the viewBox). */
-  svg.shot { fill: var(--ink); font-weight: 500; font-size: 12.5px; }
-  .hf { font-weight: 700; font-size: 19px; letter-spacing: -0.3px; }
-  .hh { font-weight: 700; font-size: 16.5px; letter-spacing: -0.2px; }
-  .hn { font-weight: 600; }
-  .ho { font-weight: 700; font-size: 14.5px; }
-  .hx { font-weight: 800; font-size: 21px; letter-spacing: -0.6px; }
-  .hb { font-weight: 700; font-size: 12.5px; }
-  .hr { font-size: 10.5px; fill: var(--muted); }
-  .ht { font-weight: 700; font-size: 10.5px; fill: #fff; }
-  .hk { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .hc { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .shot.on { opacity: 1; }
   .island { position: absolute; z-index: 3; top: 1.35%; left: 50%; width: 31%; height: 4.1%; transform: translateX(-50%); border-radius: 999px; background: #000; }
   .status { position: absolute; z-index: 3; top: 2.05%; left: 0; right: 0; padding: 0 8.4% 0 12.6%; display: flex; justify-content: space-between; align-items: center;
@@ -240,6 +228,9 @@
   .m.ring { background: #fff; border: 5px solid var(--red); }
   .m.part { background: conic-gradient(var(--c) calc(var(--p) * 1%), var(--t) 0); }
   .m.part::after { content: ""; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+  .steps a.n { color: inherit; text-decoration: none; }
+  .steps a.n:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .steps a.n:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; border-radius: 4px; }
   .steps .n { font-weight: 700; font-size: 0.96875rem; line-height: 1.25; letter-spacing: -0.01em; }
   .fig { font-size: 0.875rem; color: var(--muted); white-space: nowrap; }
   .fig b { font-weight: 800; font-size: 1.1875rem; color: var(--ink); letter-spacing: -0.03em; margin-right: 3px; }
@@ -262,8 +253,10 @@
   .row5 { margin: 22px calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter) 4px; display: grid; grid-template-columns: repeat(5, 236px); column-gap: 14px; align-items: start;
           overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .row5::-webkit-scrollbar { display: none; }
-  .pg { margin: 0; display: grid; row-gap: 8px; justify-items: start; scroll-snap-align: start; scroll-margin-left: var(--gutter); }
-  .pg .q { font-weight: 800; font-size: 1.125rem; line-height: 1.22; letter-spacing: -0.02em; min-height: 2.5em; }
+  .pg { margin: 0; display: grid; row-gap: 8px; justify-items: start; scroll-snap-align: start; scroll-margin-left: var(--gutter); color: inherit; text-decoration: none; }
+  .pg:hover .q { text-decoration: underline; text-underline-offset: 3px; }
+  .pg:focus-visible { outline: 2px solid var(--purple); outline-offset: 6px; border-radius: 12px; }
+  .pg .q { display: block; font-weight: 800; font-size: 1.125rem; line-height: 1.22; letter-spacing: -0.02em; min-height: 2.5em; }
   .pg .scr { display: block; width: 100%; margin-top: 4px; aspect-ratio: 780 / 1480; border-radius: 26px 26px 0 0; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(27, 24, 48, 0.10);
              -webkit-mask-image: linear-gradient(#000 74%, transparent 99%); mask-image: linear-gradient(#000 74%, transparent 99%); }
   .pg .scr img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
@@ -411,35 +404,7 @@
           <img class="shot" src="assets/scene/protection.webp" width="780" height="1688" alt="The Protection tab: three rings round the house">
           <img class="shot" src="assets/scene/cash-flow.webp" width="780" height="1688" alt="The Cash Flow tab: income arriving as a waterfall">
           <img class="shot" src="assets/scene/budget.webp" width="780" height="1688" alt="The Budget tab: the month as stepped land">
-<!-- Home, drawn here from home_scene's layout so its card is the same card as the one under the opening:
-               the title and step names are the app's (lib/core/home_words.dart), the figures the page's one household. -->
-          <svg class="shot on" viewBox="0 0 390 844" role="img" aria-label="Home: the Sanchez family and their six steps, in order">
-            <defs>
-              <linearGradient id="h-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#AFD0E5"/><stop offset="1" stop-color="#CFE1EB"/></linearGradient>
-              <radialGradient id="h-glow"><stop offset="0" stop-color="#F6F1E6" stop-opacity="0.950"/><stop offset="1" stop-color="#F6F1E6" stop-opacity="0"/></radialGradient>
-              <radialGradient id="h-foot"><stop offset="0" stop-color="#1B1830" stop-opacity="0.220"/><stop offset="1" stop-color="#1B1830" stop-opacity="0"/></radialGradient>
-            </defs>
-            <rect width="390" height="844" fill="url(#h-sky)"/>
-            <ellipse cx="195" cy="262" rx="176" ry="150" fill="url(#h-glow)"/>
-            <text x="195" y="68" text-anchor="middle" class="hs">Your household</text>
-            <text x="195" y="91" text-anchor="middle" class="hf">Sanchez Family</text>
-            <text x="195" y="111" text-anchor="middle" class="hs">Clear your debt next, then add life coverage.</text>
-            <g fill="none" stroke="#1B1830" stroke-width="1.600"><circle cx="343" cy="64" r="3"/><circle cx="343" cy="64" r="7.600" stroke-width="3" stroke-dasharray="3 2.970"/><circle cx="343" cy="64" r="6.400"/></g>
-            <ellipse cx="195" cy="364" rx="132" ry="9" fill="url(#h-foot)"/>
-            <image href="assets/scene/family.webp" x="59" y="133.7" width="272" height="232.3"/>
-            <rect x="92.5" y="374" width="30" height="17" rx="8.500" fill="#14202B"/><text x="107.5" y="386.200" text-anchor="middle" class="ht">Mia</text><rect x="142.0" y="374" width="44" height="17" rx="8.500" fill="#14202B"/><text x="164" y="386.200" text-anchor="middle" class="ht">Marco</text><rect x="210.5" y="374" width="44" height="17" rx="8.500" fill="#14202B"/><text x="232.5" y="386.200" text-anchor="middle" class="ht">Maria</text><rect x="273.5" y="374" width="30" height="17" rx="8.500" fill="#14202B"/><text x="288.5" y="386.200" text-anchor="middle" class="ht">Leo</text>
-            <rect x="10" y="412" width="370" height="400" rx="26" fill="#F4FAFC"/>
-            <text x="30" y="444.500" class="hh">Foundation first</text>
-            <circle cx="302" cy="438.500" r="4.7" fill="#7B6BAE" stroke="#7B6BAE" stroke-width="0"/><circle cx="315" cy="438.500" r="3.8" fill="none" stroke="#4DB6AC" stroke-width="1.8"/><circle cx="328" cy="438.500" r="4.7" fill="#4DB6AC" stroke="#4DB6AC" stroke-width="0"/><circle cx="341" cy="438.500" r="3.8" fill="none" stroke="#7986CB" stroke-width="1.8"/><circle cx="354" cy="438.500" r="4.7" fill="#FFB74D" stroke="#FFB74D" stroke-width="0"/><circle cx="367" cy="438.500" r="3.8" fill="none" stroke="#FFB74D" stroke-width="1.8"/>
-            <!-- Budget at the foot, the steps climbing to Growth, in the logo's own order (founder, 2026-12-29). -->
-            <path d="M29.500 487V512M29.500 534V559M29.500 581V606M29.500 628V654M29.500 676V762" stroke="#CBD5DC" stroke-width="1.600"/>
-            <g><circle cx="29.5" cy="476" r="7.700" fill="#fff" stroke="#FFEFD8" stroke-width="3.600"/><circle cx="29.5" cy="476" r="7.700" fill="none" stroke="#FFB74D" stroke-width="3.600" stroke-dasharray="9.68 48.38" transform="rotate(-90 29.5 476)"/><text x="54" y="480.4" class="hn">Let assets pay the bills</text><text x="350" y="480.4" text-anchor="end"><tspan class="hb">6</tspan><tspan class="hr" dx="3">of 30 days</tspan></text><path d="M360.300 472.6 363.700 476 360.300 479.4" class="hc"/></g>
-            <g><circle cx="29.5" cy="523" r="9.5" fill="#FFB74D"/><path d="M25.800 523.3 28.400 525.9 33.400 520.6" class="hk"/><text x="54" y="527.4" class="hn">Invest 15% of your income</text><text x="350" y="527.4" text-anchor="end"><tspan class="hb">15.8%</tspan></text><path d="M360.300 519.6 363.700 523 360.300 526.4" class="hc"/></g>
-            <g><circle cx="29.5" cy="570" r="7.700" fill="#fff" stroke="#F4D0D0" stroke-width="3.600"/><circle cx="29.5" cy="570" r="7.700" fill="none" stroke="#CF2A2A" stroke-width="3.600" stroke-dasharray="38.70 48.38" transform="rotate(-90 29.5 570)"/><text x="54" y="574.4" class="hn">Protect your household</text><text x="350" y="574.4" text-anchor="end"><tspan class="hb">12</tspan><tspan class="hr" dx="3">of 15 years</tspan></text><path d="M360.300 566.6 363.700 570 360.300 573.4" class="hc"/></g>
-            <g><circle cx="29.5" cy="617" r="9.5" fill="#4DB6AC"/><path d="M25.800 617.3 28.400 619.9 33.400 614.6" class="hk"/><text x="54" y="614" class="hn">Hold a 3 to 6 month</text><text x="54" y="629" class="hn">emergency fund</text><text x="350" y="614" text-anchor="end"><tspan class="hb">4.2</tspan><tspan class="hr" dx="3">months</tspan></text><text x="350" y="629" text-anchor="end" class="hr">of expenses</text><path d="M360.300 613.6 363.700 617 360.300 620.4" class="hc"/></g>
-            <g><circle cx="29.5" cy="665" r="7.700" fill="#fff" stroke="#CF2A2A" stroke-width="3.600"/><text x="54" y="670" class="ho">Clear consumer debt</text><text x="54" y="706"><tspan class="hx">1.2</tspan><tspan class="hr" dx="4">months of income</tspan></text><text x="54" y="726" class="hs">See it on Cash Flow</text><path d="M360.300 661.6 363.700 665 360.300 668.4" class="hc"/></g>
-            <g><circle cx="29.5" cy="773" r="9.5" fill="#7B6BAE"/><path d="M25.800 773.3 28.400 775.9 33.400 770.6" class="hk"/><text x="54" y="777.4" class="hn">Give every peso a job</text><text x="350" y="777.4" text-anchor="end"><tspan class="hb">Planned</tspan></text><path d="M360.300 769.6 363.700 773 360.300 776.4" class="hc"/></g>
-          </svg>
+<img class="shot on" src="assets/scene/home.webp" width="780" height="1688" alt="Home: the Sanchez family and their six steps, in order">
           <span class="island"></span>
           <span class="status" aria-hidden="true">
             <span>9:41</span>
@@ -486,29 +451,29 @@
       <div class="steps panel">
         <div class="head"><h3>Foundation first</h3><span class="dots" aria-hidden="true"><i class="f" style="color:var(--purple)"></i><i style="color:var(--teal)"></i><i class="f" style="color:var(--teal)"></i><i style="color:var(--peri)"></i><i class="f" style="color:var(--amber)"></i><i style="color:var(--amber)"></i></span></div>
         <ol>
-          <li style="--c:var(--purple)"><span class="m" aria-hidden="true">✓</span><span class="n">Give every peso a job</span><span class="fig"><b>Planned</b></span><span class="blk budget">Budget</span></li>
-          <li><span class="m ring" aria-hidden="true"></span><span class="n">Clear consumer debt</span><span class="fig"><b>1.2</b>months of income</span><span class="blk cashflow">Cash Flow</span></li>
-          <li style="--c:var(--teal)"><span class="m" aria-hidden="true">✓</span><span class="n">Hold a 3 to 6 month emergency fund</span><span class="fig"><b>4.2</b>months</span><span class="blk cashflow">Cash Flow</span></li>
-          <li style="--c:var(--red); --t:#F4D0D0; --p:80"><span class="m part" aria-hidden="true"></span><span class="n">Protect your household</span><span class="fig"><b>12</b>of 15 years</span><span class="blk protection">Protection</span></li>
-          <li style="--c:var(--amber)"><span class="m" aria-hidden="true">✓</span><span class="n">Invest 15% of your income</span><span class="fig"><b>15.8%</b></span><span class="blk growth">Growth</span></li>
-          <li style="--c:var(--amber); --t:#FFEFD8; --p:20"><span class="m part" aria-hidden="true"></span><span class="n">Let assets pay the bills</span><span class="fig"><b>6</b>of 30 days</span><span class="blk growth">Growth</span></li>
+          <li style="--c:var(--purple)"><span class="m" aria-hidden="true">✓</span><a class="n" href="learn/paycheck/">Give every peso a job</a><span class="fig"><b>Planned</b></span><span class="blk budget">Budget</span></li>
+          <li><span class="m ring" aria-hidden="true"></span><a class="n" href="learn/debt/">Clear consumer debt</a><span class="fig"><b>1.2</b>months of income</span><span class="blk cashflow">Cash Flow</span></li>
+          <li style="--c:var(--teal)"><span class="m" aria-hidden="true">✓</span><a class="n" href="learn/emergency-fund/">Hold a 3 to 6 month emergency fund</a><span class="fig"><b>4.2</b>months</span><span class="blk cashflow">Cash Flow</span></li>
+          <li style="--c:var(--red); --t:#F4D0D0; --p:80"><span class="m part" aria-hidden="true"></span><a class="n" href="learn/protection/">Protect your household</a><span class="fig"><b>12</b>of 15 years</span><span class="blk protection">Protection</span></li>
+          <li style="--c:var(--amber)"><span class="m" aria-hidden="true">✓</span><a class="n" href="learn/projected-wealth/">Invest 15% of your income</a><span class="fig"><b>15.8%</b></span><span class="blk growth">Growth</span></li>
+          <li style="--c:var(--amber); --t:#FFEFD8; --p:20"><span class="m part" aria-hidden="true"></span><a class="n" href="learn/portfolio-income/">Let assets pay the bills</a><span class="fig"><b>6</b>of 30 days</span><span class="blk growth">Growth</span></li>
         </ol>
       </div>
     </section>
 
     <!-- 3. A page for every question (approved mockup 3, way A, with the Emergency Fund page for Cash Flow).
-         Each becomes a door to its Learn page when those pages exist; until then none is a link. -->
+         Each is a door to its Learn page. -->
     <section aria-labelledby="pages">
       <div class="centred">
         <h2 id="pages">A page for every question</h2>
         <p class="sub">Every place drawn on a tab opens its own page. Here are five of them.</p>
       </div>
       <div class="row5">
-        <figure class="pg"><span class="blk budget">Budget</span><figcaption class="q">Where will this paycheck go?</figcaption><span class="scr"><img src="assets/scene/page-plan.webp" width="780" height="1688" loading="lazy" alt="A paycheck's plan: a gate and its five flows, to Save, Repay, Spend, Earmark and Invest"></span></figure>
-        <figure class="pg"><span class="blk cashflow">Cash Flow</span><figcaption class="q">Is our emergency fund big enough?</figcaption><span class="scr"><img src="assets/scene/page-emergency-fund.webp" width="780" height="1688" loading="lazy" alt="The Emergency Fund page: a pool with a gauge marked in months of expenses"></span></figure>
-        <figure class="pg"><span class="blk protection">Protection</span><figcaption class="q">How long is my family covered?</figcaption><span class="scr"><img src="assets/scene/page-life-coverage.webp" width="780" height="1688" loading="lazy" alt="The life coverage page: the years the coverage funds, as a path round the house"></span></figure>
-        <figure class="pg"><span class="blk growth">Growth</span><figcaption class="q">What could my investments grow to?</figcaption><span class="scr"><img src="assets/scene/page-projected-wealth.webp" width="780" height="1688" loading="lazy" alt="The projected wealth page: four trees, ten years apart"></span></figure>
-        <figure class="pg"><span class="blk growth">Growth</span><figcaption class="q">What is my portfolio made of?</figcaption><span class="scr"><img src="assets/scene/page-portfolio.webp" width="780" height="1688" loading="lazy" alt="The investment portfolio page: a core and its satellites"></span></figure>
+        <a class="pg" href="learn/paycheck/"><span class="blk budget">Budget</span><span class="q">Where will this paycheck go?</span><span class="scr"><img src="assets/scene/page-plan.webp" width="780" height="1688" loading="lazy" alt="A paycheck's plan: a gate and its five flows, to Save, Repay, Spend, Earmark and Invest"></span></a>
+        <a class="pg" href="learn/emergency-fund/"><span class="blk cashflow">Cash Flow</span><span class="q">Is our emergency fund big enough?</span><span class="scr"><img src="assets/scene/page-emergency-fund.webp" width="780" height="1688" loading="lazy" alt="The Emergency Fund page: a pool with a gauge marked in months of expenses"></span></a>
+        <a class="pg" href="learn/life-coverage/"><span class="blk protection">Protection</span><span class="q">How long is my family covered?</span><span class="scr"><img src="assets/scene/page-life-coverage.webp" width="780" height="1688" loading="lazy" alt="The life coverage page: the years the coverage funds, as a stone wall round the house"></span></a>
+        <a class="pg" href="learn/projected-wealth/"><span class="blk growth">Growth</span><span class="q">What could my investments grow to?</span><span class="scr"><img src="assets/scene/page-projected-wealth.webp" width="780" height="1688" loading="lazy" alt="The projected wealth page: four trees, ten years apart"></span></a>
+        <a class="pg" href="learn/investment-portfolio/"><span class="blk growth">Growth</span><span class="q">What is my portfolio made of?</span><span class="scr"><img src="assets/scene/page-portfolio.webp" width="780" height="1688" loading="lazy" alt="The investment portfolio page: a core and its satellites"></span></a>
       </div>
     </section>
 

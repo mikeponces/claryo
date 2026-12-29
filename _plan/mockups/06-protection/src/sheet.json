@@ -1,0 +1,11 @@
+{
+  "title": "Mockup 6 · Learn: the Protection page",
+  "note": "The first Learn page: three levers, and the app's own Protection tab answering. Every picture is the app's, drawn for one household in each of the twelve states the levers can reach. Three ways to lay it out, each as a 1280 wide desktop window and a 390 wide phone. Each way is shown part of the way through: medical and critical illness held, life coverage short of the goal. Every word is Claude's placeholder.",
+  "desktop_h": 960,
+  "phone_h": 1250,
+  "ways": [
+    {"key": "a", "label": "A · The bench", "says": "Side by side, as you first described it: the drawing on the left, the three levers in one panel on the right, and the count of risks that get through over them. Change a lever and the picture changes.", "desktop": "?s=1-1-1", "phone": "?s=1-1-1"},
+    {"key": "b", "label": "B · The walk", "says": "Five steps in the order a household would add coverage, one sentence each, with Back and Next. The three levers stay under it for anyone who would sooner try their own.", "desktop": "?step=3", "phone": "?step=3"},
+    {"key": "c", "label": "C · The drawing first", "says": "The picture large in the middle, the count under it, the three levers in one row, and almost no words.", "desktop": "?s=1-1-1", "phone": "?s=1-1-1"}
+  ]
+}

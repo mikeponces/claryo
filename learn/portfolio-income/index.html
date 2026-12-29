@@ -1,0 +1,65 @@
+---
+layout: walk
+title: Days Your Portfolio Pays For
+description: "Growth counts how many days of a month the portfolio's income pays for. Raise that income and watch the count climb to 30."
+lead: "Growth counts how many days of a month the portfolio's income pays for. Raise that income and watch the count climb to 30."
+closing: "In Claryo, the count comes from what your own holdings paid."
+pillar: growth
+pill: Growth
+ratio: 780 / 1140
+order: 9
+cover: /assets/scene/portfolio-income/cover.webp
+doc: false
+play: true
+---
+{%- comment %}Written by _plan/pictures/walk_pages.py from its spec. Change the words there and run it again.{% endcomment %}
+  <div class="stage" data-keys="g">
+    <img class="shot on" data-s="0" src="{{ '/assets/scene/portfolio-income/p-0.webp' | relative_url }}" width="780" height="1140" data-own="0 of 30 days" alt="The Growth tab with the portfolio paying for 0 of 30 days">
+    <img class="shot" data-s="1" data-src="{{ '/assets/scene/portfolio-income/p-1.webp' | relative_url }}" width="780" height="1140" data-own="3 of 30 days" alt="The Growth tab with the portfolio paying for 3 of 30 days">
+    <img class="shot" data-s="2" data-src="{{ '/assets/scene/portfolio-income/p-2.webp' | relative_url }}" width="780" height="1140" data-own="6 of 30 days" alt="The Growth tab with the portfolio paying for 6 of 30 days">
+    <img class="shot" data-s="3" data-src="{{ '/assets/scene/portfolio-income/p-3.webp' | relative_url }}" width="780" height="1140" data-own="12 of 30 days" alt="The Growth tab with the portfolio paying for 12 of 30 days">
+    <img class="shot" data-s="4" data-src="{{ '/assets/scene/portfolio-income/p-4.webp' | relative_url }}" width="780" height="1140" data-own="18 of 30 days" alt="The Growth tab with the portfolio paying for 18 of 30 days">
+    <img class="shot" data-s="5" data-src="{{ '/assets/scene/portfolio-income/p-5.webp' | relative_url }}" width="780" height="1140" data-own="24 of 30 days" alt="The Growth tab with the portfolio paying for 24 of 30 days">
+    <img class="shot" data-s="6" data-src="{{ '/assets/scene/portfolio-income/p-6.webp' | relative_url }}" width="780" height="1140" data-own="30 of 30 days" alt="The Growth tab with the portfolio paying for 30 of 30 days">
+  </div>
+  <div class="side">
+    <ol class="steps" aria-live="polite">
+      <li class="st on" data-s="0">
+        <h2>Nothing paid yet</h2>
+        <p>Money is invested, but it has paid no income so far. Three bare patches stand where interest, rent and dividends will show. The count is 0 of 30 days.</p>
+        <noscript><img src="{{ '/assets/scene/portfolio-income/p-0.webp' | relative_url }}" width="780" height="1140" loading="lazy" alt="The Growth tab with the portfolio paying for 0 of 30 days"></noscript>
+      </li>
+      <li class="st" data-s="1">
+        <h2>The first income</h2>
+        <p>Interest, rent and dividends now pay ₱8,400 a month, so the bare patches become a coop, a room to let and crates of oranges. That pays for 3 of 30 days.</p>
+        <noscript><img src="{{ '/assets/scene/portfolio-income/p-1.webp' | relative_url }}" width="780" height="1140" loading="lazy" alt="The Growth tab with the portfolio paying for 3 of 30 days"></noscript>
+      </li>
+      <li class="st" data-s="3">
+        <h2>Twelve days</h2>
+        <p>₱33,600 a month pays for 12 of 30 days. The days are that income set against ₱80,000 of expenses a month.</p>
+        <noscript><img src="{{ '/assets/scene/portfolio-income/p-3.webp' | relative_url }}" width="780" height="1140" loading="lazy" alt="The Growth tab with the portfolio paying for 12 of 30 days"></noscript>
+      </li>
+      <li class="st" data-s="4">
+        <h2>Past half the month</h2>
+        <p>₱49,728 a month pays for 18 of 30 days. The app counts whole days and rounds down.</p>
+        <noscript><img src="{{ '/assets/scene/portfolio-income/p-4.webp' | relative_url }}" width="780" height="1140" loading="lazy" alt="The Growth tab with the portfolio paying for 18 of 30 days"></noscript>
+      </li>
+      <li class="st" data-s="6">
+        <h2>All thirty days</h2>
+        <p>At ₱82,320 a month the tab reads: Your portfolio now pays for all 30 days.</p>
+        <noscript><img src="{{ '/assets/scene/portfolio-income/p-6.webp' | relative_url }}" width="780" height="1140" loading="lazy" alt="The Growth tab with the portfolio paying for 30 of 30 days"></noscript>
+      </li>
+      <li class="st own" hidden>
+        <h2></h2>
+        <p>You set this one yourself. Change a lever, or go back to the walk.</p>
+      </li>
+    </ol>
+    <div class="walknav" hidden><button type="button" class="prev">Back</button><button type="button" class="next">Next</button><span class="stepno"></span></div>
+    <div class="free" hidden>
+      <p class="over">Jump to a count</p>
+      <div class="lever">
+        <b id="lv-g">Days paid for</b>
+        <div class="seg" role="group" aria-labelledby="lv-g"><button type="button" data-k="g" data-v="0" aria-pressed="false">0</button><button type="button" data-k="g" data-v="1" aria-pressed="false">3</button><button type="button" data-k="g" data-v="2" aria-pressed="false">6</button><button type="button" data-k="g" data-v="3" aria-pressed="false">12</button><button type="button" data-k="g" data-v="4" aria-pressed="false">18</button><button type="button" data-k="g" data-v="5" aria-pressed="false">24</button><button type="button" data-k="g" data-v="6" aria-pressed="false">30</button></div>
+      </div>
+    </div>
+  </div>

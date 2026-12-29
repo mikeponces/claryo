@@ -257,6 +257,7 @@ Their pictures are the app's own renders, cut from the runs' picture folders in 
 | 2 | Under the opening: the household and the order | `mockups/02-order/` | 2026-12-29 | **Approved**, way C with his two changes |
 | 3 | The drilldown pages | `mockups/03-pages/`, then `mockups/03-pages-cash/` | 2026-12-29 | **Approved**, way A, with the Emergency Fund page for Cash Flow |
 | 4 | What changes, then the download | `mockups/04-change/`, then `mockups/04-change-b/` | 2026-12-29 | **Approved**: B2's table, B3's download, P3's figures (`mockups/04-change-c/p3.html`) |
+| 6 | Learn: the Protection page | `mockups/06-protection/` | 2026-12-29 | **Approved**, way B, and built at `learn/protection/` |
 | 5 | Questions, and the price | `mockups/05-questions/`, then `mockups/05-questions-a/` | 2026-12-29 | **Approved**, way A in build A1 |
 
 **Mockup 1, three ways.** A: the household first, the family on Home's sky over the app's "First things first" card, each step a link (Claude's pick). B: one phone turning through Home and the four tabs, the logo's blocks beside it, the page on each tab's sky. C: all five phones side by side on the plain ground.
@@ -445,6 +446,123 @@ Each page: the island on one side, a few levers on the other. The levers below a
 | **Cash Flow** | Income as a waterfall, streams as wide as each share, a reservoir for months saved, a hole for debt, a pond for money with no plan | Income. How much goes to Save, Repay, Invest and Spend |
 | **Protection** | Three rings round the house: fence (medical), hedge (health), stone wall (life), with threats outside | Life coverage amount. Health and medical held or not |
 | **Growth** | The orchard, under "Your portfolio now pays for N of 30 days" | Share of income invested. Size of the portfolio |
+
+### How a Learn page gets its drawing (founder, 2026-12-29: *"Go ahead"*)
+
+This settles open decision A for Learn. **Each stop of a lever is a picture the app itself drew, and the page fades between them.** No island is redrawn by hand and the app is not embedded. The drawings stay the app's own, the page stays light, and a redesign means running the tests again. The limit is combinations: a page gets one main lever or a few switches, not several free sliders.
+
+**The pictures are taken in a copy of the app,** at `~/.cache/claryo-pictures/app` (its `lib`, `test`, `assets` and the four files that configure it; no file that holds a token). Run 10 suggested it after two holds, and the founder asked that it not be paused again. The copy gave pictures identical to the repo's for the same test, so run 10 is not interrupted. It is a snapshot: copy again (`rsync -a --delete lib test assets <copy>/`) when the app has moved, at a moment its tree compiles. Before a run, check that no other `flutter test` is going.
+
+The tests live in the app repo's `test/report_pictures/` (ignored by git there): `website_kit.dart` (the household, the fonts with a peso sign, how a screen is opened and written), `website_screens_test.dart` (the landing page's pictures and the two films) and `website_protection_test.dart` (Protection in twelve states).
+
+**The first wave, as Claude nominated it** (not approved page by page yet): Home (who is in the household, and the six steps), Budget (one paycheck from plan to done), the emergency fund (the visitor's own fund and expenses, the pool as the answer), Protection (three levers), Growth (the days the portfolio pays for). Tools comes back inside these pages, not as a section: the emergency fund and life coverage pages run the visitor's own numbers through the app's maths, which is already in `assets/js/calc-math.js`. **Held:** projected wealth and the investment portfolio (not built in the app yet), consumer debt (after the first five), Cash Flow's waterfall (four amounts at once; preset households at most), Budget's month as land (no natural lever). **One correction:** the emergency fund's own page, the pool with its 3 and 6 month marks, is still a run 10 mockup; what is built today is the fund's reservoir on the Cash Flow tab.
+
+### Mockup 6: Learn, the Protection page — approved 2026-12-29, way B, and built
+
+`_plan/mockups/06-protection/`. Three levers: medical coverage (held or not), critical illness coverage (held or not), and life coverage (none, short of the goal, meets the goal). Twelve pictures of the app's Protection tab for Marco's household, one per state. The drawing answers strongly: a ring appears for each coverage held (fence, hedge, stone wall), each threat is awake with its name or asleep, and the head counts the risks that get through, from 7 down to none. With everything held and the goal met, the head reads *Marco has secured 16.4 years for the family*.
+
+- A, the bench: the drawing on the left, the three levers in one panel on the right, the count of risks over them.
+- B, the walk: five steps in the order a household would add coverage (nothing, medical, critical illness, life but short, life at the goal), one sentence each, with Back and Next; the levers stay under it.
+- C, the drawing first: the picture large in the middle, the count under it, the levers in one row, almost no words.
+
+**The founder picked B** (2026-12-29: *"B, the walk"*), which was also Claude's pick. A and C stay in the folder as the record.
+
+**Built at `learn/protection/index.html`**, on the shared layout, listed on the Learn index under a new heading, *Try it*, above the guides (a page with levers carries `play: true` in its front matter).
+
+- The page's title is *Which Risks Get Through*, in title case as the founder asked of page titles. Abby's, over Claude's *What Gets Through*, because it stands alone in a search result.
+- The five steps, the line under the title, the levers' labels (*None / Held*; *None / Short of the goal / Meets the goal*), the words over the levers (*Change the coverage yourself*), the note under them and the closing line are Abby's, checked by her against the Protection skill. Fence, hedge and stone wall are the skills' own names.
+- **A correction to what Claude first read off the pictures.** Critical illness coverage without medical coverage does not add a risk: it leaves six awake where nothing held leaves seven. What it does is read *0.0 months off work*, because the hospital bill takes this household's whole lump sum, so Long recovery still gets through. The note under the levers says that, in Abby's words.
+- Two lines are still Claude's: the heading and sentence shown when the visitor's own lever choice is not one of the five steps (*N risks get through* / *This is a household of your own making…*).
+- With scripts off, the five steps stand one under another, each with its own picture, and the levers are not shown. With scripts, the first picture is in the first load (68 KB with the page), the walk's four others follow, then the other seven.
+- Checked: at 1280 and 390 wide the walk steps forward and back, a lever outside the walk shows its own count, no sideways scroll, no console errors; the Pages build lists the page in the sitemap; `links.test.mjs` passes on all 21 pages; `calc_math.test.mjs` passes (101). Not checked: scripts off (reasoned from the markup), an iPhone's Safari.
+- Open: at phone width the picture comes first and the step's words and its Back and Next are below it, a screen away, as the approved mockup has it. Putting the words and the buttons over the picture would keep both on one screen.
+
+### The Learn pages, all built on the walk (2026-12-29, night)
+
+The founder's ask: *"can you keep building all the tools we agreed on, the 5 you recommended and the others for the second wave, and the next priority ones. then just let me know when all are done?"* So the walk approved for Protection became the pattern for every page, with no mockup round for each.
+
+**Fourteen pages, under `learn/<slug>/`, each listed on the Learn index under *Try it*:**
+
+| Page | Title | Pictures | What the visitor changes | Drawn from |
+|---|---|---|---|---|
+| `foundation` | Foundation First | 7 | Home's six steps, from the foot up; each stop is headed by the step the card has open | the app |
+| `paycheck` | One Paycheck, Plan to Done | 8 | one paycheck, from planned to all eight entries done, in the founder's order | the app |
+| `five-jobs` | The Five Jobs of a Paycheck | 12 | the job (Save, Repay, Spend, Earmark, Invest), shown on the paycheck or on the page its money goes to | the app, and three of run 10's mockups |
+| `income` | What Counts as Income | 7 | the month, a paycheck, a portfolio payment, a withdrawal, the summary, and Growth after a withdrawal | the app |
+| `cash-flow` | Where a Month's Income Goes | 4 | four households with the same pay | the app |
+| `emergency-fund` | How Long the Fund Lasts | 9 | the fund, in whole months up to eight | run 10's mockup |
+| `earmarks` | Set Aside Before a Bill Comes | 6 | a tuition earmark filling to its target, then four earmarks | run 10's mockup |
+| `debt` | Which Debt to Clear First | 5 | four debts, cleared in the app's order | run 10's mockup |
+| `protection` | Which Risks Get Through | 12 | medical, critical illness and life coverage | the app |
+| `life-coverage` | How Many Years Are Funded | 10 | Marco's life coverage, from none to the goal; the wall or the year by year table | the app |
+| `health-coverage` | How Many Months Off Work | 16 | critical illness coverage, medical coverage; the drawing or the month by month table | run 10's mockup |
+| `portfolio-income` | Days Your Portfolio Pays For | 7 | what the portfolio pays, from 0 to all 30 days | the app |
+| `projected-wealth` | What Investing Could Grow To | 15 | the share of income invested and the years, or every year as a table | run 10's mockup |
+| `investment-portfolio` | A Core and Its Satellites | 3 | which island is picked | run 10's mockup |
+
+**How they are made.** One layout (`_layouts/walk.html`), one stylesheet (`_includes/walk-style.html`) and one script (`assets/js/walk.js`) serve all ten. Every page's words and states are in one file, `_plan/pictures/walk_pages.py`; running it writes the pages and converts their pictures. **Change a page's words there, never in the page.** Its three arguments are the folders the three picture tests wrote to.
+
+**Four pages show designs the app has not built yet.** The Emergency Fund, Consumer Debt, Projected Wealth and Investment Portfolio pages in the app are still the older design. Their pictures here come from run 10's approved mockups of them, the mockup code itself, given this site's figures. When run 10 builds a page, its pictures should be taken again from the app.
+
+**The copy of the app runs ahead of the app on four things** (all in `~/.cache/claryo-pictures/app`, none in the repo):
+
+1. *Protect your household*, where the app still says *Cover your household* (the founder's rule; the app's sweep follows run 10).
+2. The life coverage page's title in title case (*Marco's Life Coverage*), and the projected wealth mockup's (*Your Projected Wealth*).
+3. The mockup kits print pesos, where they printed dollars. The portfolio mockup's own sample is shown at forty pesos to the dollar.
+4. The fund mockup counts a usual month as ₱80,000, this household's.
+
+Copying the app again overwrites all four; they are listed here so they can be put back.
+
+**No page takes the visitor's own figures.** The emergency fund page had two fields for a visitor's fund and expenses; the founder removed them (below). Life coverage with the visitor's own figures is not built: the page's picture carries this household's amounts, which would sit beside someone else's numbers.
+
+**The landing page now leads into them.** Its five drilldown pages are doors to their Learn pages, as approved mockup 3 has it, and each of the six steps' names is a link to the page on it. Its three mockup pictures (Emergency Fund, projected wealth, portfolio) are now in pesos and at this household's figures, so the row of five is in one currency.
+
+**Abby reviewed every page's words against its picture** and her corrections are in. Three were mine being wrong: Foundation's last stop said all six steps were done, where the last step is never ticked (the app counts its days and sets no target); the paycheck page said the gate fills on payday, where it opens; and the life coverage page called the wall a path. A plan's lines are *entries* everywhere, never moves. Portfolio income went from seven steps to five (0, 3, 12, 18 and 30 days), since three of them only repeated the figure; its lever still has all seven counts. The two figures she could not read off a picture were checked against the sample data: the ₱16,800 on the Cash Flow page is portfolio income, and the days on the portfolio page are counted against ₱80,000 of expenses.
+
+**Foundation First shows the steps card alone**, cut from each picture at the card's own top edge, since the household over it never changes and pushed the card off a desktop screen.
+
+**The founder's two calls on seeing them (2026-12-29):** Foundation First's stops were headed by the step just finished while the card drew the next one large (*"what is blown up in the screen is not matching the title"*), so each stop is now headed by the step the card has open, and the lever reads *Step you're on*. *Who You Plan For*, the household page, was removed (*"i think can be removed"*); its fifteen pictures can be drawn again by `website_learn_test.dart`.
+
+**Two more calls (2026-12-29):**
+
+- *The paycheck's entries are ticked in his order*: *"you gotta pay your debt obligations first, cause you want to clear debt. then pay essential expenses. then build savings, earmark future expenses, invest, then spend some on discretionary."* The walk had saved and invested first. It now runs: planned, payday, the debt (1 of 8), housing, transportation and food (4), the emergency fund (5), the earmark (6), investing (7), personal spending (8). The picture is cut from the paycheck's tag down, so the entries ticked at each stop are in it.
+- *The emergency fund's own-figure fields are removed*: *"try your own figures here seems awkward, i think we can remove if all it's doing is just dividing."* The page has a lever of whole months, 0 to 8, in their place. `ClaryoWalk.set` no longer takes a heading and the fields' CSS is gone.
+
+**The Learn list and the way between lessons (founder, 2026-12-29):**
+
+- *The list of lessons is picture tiles, not rows*: *"i hate the design of these list of pills. there's no personality and it's lazy. you're showcasing screens right? maybe show a preview of the screens and have them like in squares - like how are selection tiles look like in the app - or like articles in news sites?"* Each lesson is a tile: a 4:3 cut of its own drawing over its pillar tag, title and one line. Three across on a desktop, two on a tablet, and on a phone a row each with the drawing beside the name. The cut is `cover.webp` in the lesson's picture folder, written by `walk_pages.py` from `COVERS` (which picture, and from which row down). The five guides under them are still rows; he has not looked at the guides yet.
+- *Previous and next lesson replace "More to try"*: *"i also hate this navigation at the bottom of the learn page. i want the learn page to just be 1 strip, what we have is enough already. but we need a way to navigate to the next lesson without having to go back to the learn page again."* Under the closing line there are two doors, previous and next, in the lessons' `order`, each with the lesson's tile picture; the first and last lead back to all lessons.
+- The pillar tags on teal, periwinkle and amber now take the dark ink, as the site's contrast rule has it; they were white.
+
+**After he read the old guides (founder, 2026-12-29):**
+
+- *A critical illness lesson and an earmark lesson*: of the guides, *"they're still the old ones and some may not be applicable anymore. i think the only one not part of our learn is the critical illness - you want to create one for that?"*; and *"we also have no learn for earmark, i think that's a concept that's important to teach"*. Both are built from run 10's mockups of their pages (Health Coverage, item 26; Earmarks, item 22), in pesos, on the app's own maths. The critical illness lesson is at `learn/health-coverage/`, because the old guide still holds `learn/critical-illness/`.
+- *A year by year step*: *"neither projected wealth nor life coverage shows the year by year breakdown. maybe you can add a last step in their pages to show the table breakdown, that's a nice feature"*. Each of the two has a step that shows its page scrolled to the table, and a lever stop that shows it for any setting. The critical illness lesson has its month by month table the same way.
+- *The landing page's Home is the app's own picture*: *"why is the font so small here in the home page timeline panel?"* I had drawn that Home by hand, with smaller type than the app's. It is now `assets/scene/home.webp`, taken from the app like the four tabs, and the hand-drawn SVG and its styles are gone.
+- ⚠️ **The emergency fund lesson replaced an old guide.** `learn/emergency-fund/` was the guide *Four purposes for your cash*; `walk_pages.py` wrote the lesson over it. The guide is in git's history. The footer's link of that name now opens the lesson. The other four guides are untouched; whether they stay is the founder's call.
+- The mockup kits in the copy have three more patches: pesos in the health kit, *Your Health Coverage* in title case, and `siteDue` in the cash kit, so the tuition's due month stays June while its months to go count down.
+
+**Abby's second pass (2026-12-29)** went over the two new lessons and every changed step against its picture, and her corrections are in. She renamed both new lessons (*Set Aside Before a Bill Comes*, *How Many Months Off Work*), took out a tuition payment the earmark picture does not show, and put the app's name for critical illness coverage, Health coverage, in that lesson's lead, since every picture is tagged with it.
+
+**Two more Budget lessons (founder, 2026-12-29):** *"budget only has 1 learn, im thinking what else would be important to add. like the distinction of the 5 budget items? and or the difference of income types and withdrawal purpose?"*, then *"Build both"*.
+
+- **The Five Jobs of a Paycheck.** Each job is shown on the paycheck (its entries done, water down its channel) and on the page its money goes to: Repay on Consumer Debt, Spend on Cash Flow, Save on the Emergency Fund, Earmark on Earmarks, Invest on Growth, and all five on the month's summary. The walk follows his order for a paycheck. The debt page here holds the household's own two debts, ₱164,000, as the tabs state them.
+- **What Counts as Income.** The month's land, a paycheck, a portfolio payment and a withdrawal each on its own page, then the month's summary, which still reads ₱136,800 with a ₱40,000 withdrawal in the month. Its last two steps show the withdrawal's purpose in the app's own figures: taken from investments, Growth's invested rate reads 13.4% where it read 15.8%; taken from the emergency fund, it stays 15.8%. Not taught: a withdrawal from an earmark, which the app counts as an ordinary expense; its effect on the pictures runs through a known gap in the app (a one-off expense raising the usual month).
+- Their pictures come from a fourth test in the copy, `website_budget_test.dart`, and `walk_pages.py` takes its folder as a fourth argument. A state's picture can now come from another test's folder and be cut from its own row.
+
+- **Abby's third pass** is in for both. The five jobs' last step said 51% *was spent*; the summary reads 14 of 19 entries done, so the shares are now stated as the month's plan. Earmark is now told apart from Save (*spending paid ahead of time*). In the income lesson the withdrawal's source moved from its own page's step, which prints no source, to the step whose picture shows what the source does.
+
+**The last step's Next button leads on (founder, 2026-12-29):** of the previous and next lesson doors, *"it's a bit annoying i have to scroll down more to get the those buttons, but i also understand the concern of cramping this section too much"*; then *"Make it Next lesson"*. On a lesson's last step the walk's own Next button reads *Next lesson* and opens the next lesson (*All lessons* on the last one). The two doors under the closing line stay. The layout puts the address on the bench (`data-next`, `data-next-word`) and `walk.js` reads it.
+
+**"Gets past" is explained (founder, 2026-12-29):** he asked what the *Gets past* drawing on the Health Coverage page means. It is the part of the hospital bill that medical coverage, the fence, does not pay. The critical illness lesson's first step now says so.
+
+**The satellite is *Valuables*, not *Collectibles* (founder, 2026-12-29):** *"do gold bars really belong in collectibles?"* He tried *Store of value*, then settled: *"valuables was better"*. It is the app's own word for that kind of holding. The name was the mockup sample's; it is renamed in the copy's sample (`run10_b4_portfolio_page.dart`, a fourth thing the copy runs ahead on), so the lesson's pictures, lever and step and the landing page's portfolio picture all read *Valuables*.
+
+**Not built:** Budget's month as land, which has no lever agreed yet.
+
+**Checked (2026-12-29):** the Pages build; `links.test.mjs` (30 pages) and `calc_math.test.mjs` (101) pass; every page at 390 and 1280 wide walks to its last step, loads every picture, shows one at a time and has no sideways scroll or console error; every lever stop was pressed; the emergency fund's own figures at four pairs, the two marks included; the landing page's eleven doors all open. After the household page was removed: 29 pages in the link test. **Not checked:** iPhone Safari, reduce motion, scripts off in a real browser, and how the fade between pictures feels.
+
+**The picture tests' masters are in the copy**, at `~/.cache/claryo-pictures/app/test/report_pictures/website_*.dart` (`website_kit`, `website_screens_test`, `website_protection_test`, `website_learn_test`, `website_mocks_test`). The app repo's ignored folder holds an older set of three. They should be copied there once run 10 has ended, since a cache folder is not a safe home.
 
 ## Landing page — to settle one section at a time
 
