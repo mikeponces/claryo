@@ -1,12 +1,12 @@
 ---
 layout: tool
-title: Life cover calculator
-description: How many years your life cover would fund your family, out of the years you want covered.
+title: Life coverage calculator
+description: How many years your life coverage would fund your family, out of the years you want covered.
 order: 3
 pillar: protect
 doc: false
 guide_url: /learn/life-insurance/
-guide_title: How much life cover you need
+guide_title: How much life coverage you need
 style: |
   .result .panel-label + .facts { margin-top: 0; }
   .result .facts + .panel-label { margin-top: 20px; }
@@ -35,24 +35,24 @@ style: |
 ---
 <section class="sect">
   <h2>How it works</h2>
-  <p>Your family needs a share of your yearly income for a number of years. The cover that pays for it is drawn down to zero over those years: the family takes a year's income at the start of each year, the rest of the money earns a return, and each year's draw rises with inflation.</p>
+  <p>Your family needs a share of your yearly income for a number of years. The coverage that pays for it is drawn down to zero over those years: the family takes a year's income at the start of each year, the rest of the money earns a return, and each year's draw rises with inflation.</p>
   <p>Before the family draws anything, the payout clears your debts and pays for settling the estate: a funeral, the paperwork and any estate tax. Your savings and investments add to what is left. That total is what funds the family.</p>
   <p>The cost of settling the estate sits beside the need and is never added to it. The result is how many years the money lasts, out of the years you chose.</p>
 </section>
 
 <section class="sect">
   <h2>A worked example</h2>
-  <p>A household earns ₱1,200,000 a year and owes ₱200,000. It keeps ₱500,000 in savings and investments and holds ₱8,000,000 of life cover. Every assumption is at the app's default.</p>
+  <p>A household earns ₱1,200,000 a year and owes ₱200,000. It keeps ₱500,000 in savings and investments and holds ₱8,000,000 of life coverage. Every assumption is at the app's default.</p>
   <div class="result">
     <p class="panel-label">The household</p>
     <dl class="facts">
       <div><dt>Yearly income</dt><dd>₱1,200,000</dd></div>
       <div><dt>Replace</dt><dd>75% for 20 years</dd></div>
       <div><dt>Return and inflation</dt><dd>7% and 3%</dd></div>
-      <div><dt>Estate costs</dt><dd>5% of the cover</dd></div>
+      <div><dt>Estate costs</dt><dd>5% of the coverage</dd></div>
       <div><dt>Debts</dt><dd>₱200,000</dd></div>
       <div><dt>Savings and investments</dt><dd>₱500,000</dd></div>
-      <div><dt>Life cover held</dt><dd>₱8,000,000</dd></div>
+      <div><dt>Life coverage held</dt><dd>₱8,000,000</dd></div>
     </dl>
     <p class="panel-label">The result</p>
     <dl class="facts">
@@ -77,7 +77,7 @@ style: |
       <li><a href="#step-4">Assumptions</a></li>
       <li><a href="#step-5">Debts</a></li>
       <li><a href="#step-6">Savings and investments</a></li>
-      <li><a href="#step-7">Cover held</a></li>
+      <li><a href="#step-7">Coverage held</a></li>
       <li><a href="#step-8">Result</a></li>
     </ol>
 
@@ -89,7 +89,7 @@ style: |
 
     <section class="step" id="step-2">
       <h2 tabindex="-1" id="lc-rep-h">How much to replace</h2>
-      <p class="hint" id="lc-rep-hint">The share of household income the cover has to produce.</p>
+      <p class="hint" id="lc-rep-hint">The share of household income the coverage has to produce.</p>
       <div class="opts tiles" role="radiogroup" aria-labelledby="lc-rep-h" aria-describedby="lc-rep-hint">
         <label><input type="radio" name="lc-rep" value="100"><span>100%<small>Replaces all of it</small></span></label>
         <label><input type="radio" name="lc-rep" value="75" checked><span>75%<small>Most of it, with real cuts</small></span></label>
@@ -100,7 +100,7 @@ style: |
 
     <section class="step" id="step-3">
       <h2 tabindex="-1" id="lc-yrs-h">For how long</h2>
-      <p class="hint" id="lc-yrs-hint">The span the cover has to last. The last year empties it.</p>
+      <p class="hint" id="lc-yrs-hint">The span the coverage has to last. The last year empties it.</p>
       <div class="opts tiles" role="radiogroup" aria-labelledby="lc-yrs-h" aria-describedby="lc-yrs-hint">
         <label><input type="radio" name="lc-yrs" value="5"><span>5 years<small data-span="5">A short span to cover</small></span></label>
         <label><input type="radio" name="lc-yrs" value="10"><span>10 years<small data-span="10">A decade of support</small></span></label>
@@ -115,7 +115,7 @@ style: |
       <p class="hint">Each one starts at the app's default.</p>
 
       <h3 id="lc-ret-h">Return on the payout</h3>
-      <p class="hint" id="lc-ret-hint">What the proceeds earns each year while the family draws on it. A higher return means less cover to buy.</p>
+      <p class="hint" id="lc-ret-hint">What the proceeds earns each year while the family draws on it. A higher return means less coverage to buy.</p>
       <div class="opts" role="radiogroup" aria-labelledby="lc-ret-h" aria-describedby="lc-ret-hint">
         <label><input type="radio" name="lc-ret" value="2" data-line="Held in cash"><span>2%</span></label>
         <label><input type="radio" name="lc-ret" value="5" data-line="Mostly in bonds"><span>5%</span></label>
@@ -158,7 +158,7 @@ style: |
     </section>
 
     <section class="step" id="step-7">
-      <h2 tabindex="-1"><label for="lc-held">Life cover you hold</label></h2>
+      <h2 tabindex="-1"><label for="lc-held">Life coverage you hold</label></h2>
       <p class="hint" id="lc-held-hint">What your life policies would pay out in total. Enter 0 if you have none.</p>
       <div class="q"><div class="money"><span class="sym" data-sym aria-hidden="true">₱</span><input id="lc-held" type="text" inputmode="decimal" autocomplete="off" required aria-describedby="lc-held-hint"></div></div>
     </section>
@@ -180,7 +180,7 @@ style: |
           <li><i class="k-held"></i><span>What you hold</span></li>
           <li id="lc-key-dry"><i class="k-dry"></i><span>Not funded</span></li>
         </ul>
-        <p class="rule" id="lc-rule">A cover of 10 times income (₱12,000,000) would fund 18.1 of your 20 years.</p>
+        <p class="rule" id="lc-rule">Coverage of 10 times income (₱12,000,000) would fund 18.1 of your 20 years.</p>
       </div>
     </section>
   </div>
@@ -188,8 +188,8 @@ style: |
 
 <section class="sect">
   <h2>How to use your results</h2>
-  <p>The shortfall is how much more your family would need today to fund every year you chose. More cover, more savings or fewer debts each close part of it.</p>
-  <p>On the chart, the red years are the ones your family would go without. A cover that funds every year leaves no red.</p>
+  <p>The shortfall is how much more your family would need today to fund every year you chose. More coverage, more savings or fewer debts each close part of it.</p>
+  <p>On the chart, the red years are the ones your family would go without. Coverage that funds every year leaves no red.</p>
   <p>Ten times income is a common rule of thumb. The last line shows how far it would go for your household, with your own numbers.</p>
 </section>
 
@@ -445,7 +445,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var reach = rule.yearsFunded === null ? 'would never run out over your ' + years + ' years.'
       : rule.yearsFunded >= years ? 'would fund all ' + years + ' of your years.'
         : 'would fund ' + oneDp(rule.yearsFunded) + ' of your ' + years + ' years.';
-    $('lc-rule').textContent = 'A cover of 10 times income (' + M.money(rule.cover) + ') ' + reach;
+    $('lc-rule').textContent = 'Coverage of 10 times income (' + M.money(rule.cover) + ') ' + reach;
   }
 
   root.addEventListener('steps:change', function (e) { if (e.detail && e.detail.index === 2) priceSpans(); });

@@ -409,8 +409,8 @@ describe('lifeNeed (computeLifeCoverage)', () => {
     const t = calc.coverageHorizonTiers(basis());
     assert.deepEqual(t.map((x) => x.value), [5, 10, 15, 20, 25]);
     close(t[3].need, 12088990.57, 0.01);
-    assert.equal(t[3].line, 'of cover · Until the children are independent');
-    assert.equal(t[4].line, 'of cover · Into a spouse\'s retirement');
+    assert.equal(t[3].line, 'of coverage · Until the children are independent');
+    assert.equal(t[4].line, 'of coverage · Into a spouse\'s retirement');
   });
 });
 

@@ -251,7 +251,7 @@
           incomeGrowthPct: basis.incomeGrowthPct,
           years: t.value,
         }),
-        line: 'of cover \u00B7 ' + HORIZON_BLURB[t.value],
+        line: 'of coverage \u00B7 ' + HORIZON_BLURB[t.value],
       };
     });
   }
@@ -779,7 +779,7 @@
       // lib/domain/coverage_tiers.dart:378, :396; coverage_assumption_sheets.dart:244-245
       replacement: {
         title: 'How much to replace',
-        subtitle: 'The share of household income the cover has to produce.',
+        subtitle: 'The share of household income the coverage has to produce.',
         default: 75,
         options: [
           tier(100, '100%', 'Replaces all of it'),
@@ -791,7 +791,7 @@
       // lib/domain/coverage_tiers.dart:75, :115; coverage_assumption_sheets.dart:88-89
       years: {
         title: 'For how long',
-        subtitle: 'The span the cover has to last. The last year empties it.',
+        subtitle: 'The span the coverage has to last. The last year empties it.',
         default: 20,
         options: LIFE_YEARS,
         blurb: HORIZON_BLURB,
@@ -799,7 +799,7 @@
       // lib/domain/coverage_tiers.dart:202, :221; coverage_assumption_sheets.dart:488-490
       investmentRate: {
         title: 'Return on the payout',
-        subtitle: 'What the proceeds earns each year while the family draws on it. A higher return means less cover to buy.',
+        subtitle: 'What the proceeds earns each year while the family draws on it. A higher return means less coverage to buy.',
         default: 7,
         options: [
           tier(2, '2%', 'Held in cash'),
