@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claryo: Paycheck System | Plan your paycheck. Secure your future.</title>
+<meta name="description" content="Plan your paycheck. Secure your financial future — in the right order.">
+<!-- The refreshed landing page at its preview address (_plan/website-refresh.md). It stays out of
+     search until it replaces index.html; then this line goes and the canonical, Open Graph and
+     JSON-LD blocks come over from that file. -->
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F5F2F8">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script>
+  // Motion only enhances: without `motion` the opening stays on Home and nothing fades (tech-website §5).
+  // `js` lets the header stand clear over the sky; without it the header keeps its own ground.
+  document.documentElement.classList.add('js');
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window && 'requestAnimationFrame' in window) {
+    document.documentElement.classList.add('motion');
+  }
+</script>
+<style>
+  @font-face { font-family: Figtree; font-weight: 400; font-display: swap; src: url("../assets/fonts/Figtree-Regular.woff2") format("woff2"), url("../assets/fonts/Figtree-Regular.ttf") format("truetype"); }
+  @font-face { font-family: Figtree; font-weight: 500; font-display: swap; src: url("../assets/fonts/Figtree-Medium.woff2") format("woff2"), url("../assets/fonts/Figtree-Medium.ttf") format("truetype"); }
+  @font-face { font-family: Figtree; font-weight: 600; font-display: swap; src: url("../assets/fonts/Figtree-SemiBold.woff2") format("woff2"), url("../assets/fonts/Figtree-SemiBold.ttf") format("truetype"); }
+  @font-face { font-family: Figtree; font-weight: 700; font-display: swap; src: url("../assets/fonts/Figtree-Bold.woff2") format("woff2"), url("../assets/fonts/Figtree-Bold.ttf") format("truetype"); }
+  @font-face { font-family: Figtree; font-weight: 800; font-display: swap; src: url("../assets/fonts/Figtree-ExtraBold.woff2") format("woff2"), url("../assets/fonts/Figtree-ExtraBold.ttf") format("truetype"); }
+
+  :root {
+    --ground: #F5F2F8;
+    --ink: #1B1830;
+    --body: #3D3A50;
+    --muted: #5E5A70;
+    --line: rgba(27, 24, 48, 0.12);
+    --card: #FFFFFF;
+    --edge: rgba(122, 117, 127, 0.42);   /* elevatedPanelDecoration's outline */
+    --purple: #7B6BAE;
+    --teal: #4DB6AC;
+    --peri: #7986CB;
+    --amber: #FFB74D;
+    --red: #CF2A2A;
+    --green: #1FA971;
+    --tag: #14202B;                      /* the open tab's name, and a household member's tag */
+    --out: cubic-bezier(0.215, 0.61, 0.355, 1);     /* Curves.easeOutCubic */
+    --inout: cubic-bezier(0.645, 0.045, 0.355, 1);  /* Curves.easeInOutCubic */
+    --gutter: 16px;
+    --shadow: 0 0 0 1px rgba(27, 24, 48, 0.06), 0 18px 40px -16px rgba(27, 24, 48, 0.22);
+  }
+  @media (min-width: 721px) { :root { --gutter: 32px; } }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 76px; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font-family: Figtree, system-ui, -apple-system, "Segoe UI", sans-serif;
+         font-size: 1.0625rem; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; }
+  p { margin: 0; }
+  img { display: block; max-width: 100%; height: auto; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
+
+  /* ── Header: the site's sticky bar. Over the opening's sky it stands clear until the page scrolls. ── */
+  .top { position: sticky; top: 0; z-index: 10; background: rgba(245, 242, 248, 0.96); border-bottom: 1px solid transparent; }
+  @supports ((-webkit-backdrop-filter: blur(12px)) or (backdrop-filter: blur(12px))) {
+    .top { background: rgba(245, 242, 248, 0.85); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  }
+  .js .top:not(.scrolled) { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .top.scrolled { border-bottom-color: var(--line); }
+  .top > .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.125rem; letter-spacing: -0.01em; text-decoration: none; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  .top nav { display: flex; align-items: center; gap: 20px; font-size: 0.9375rem; font-weight: 600; color: var(--body); }
+  .top nav a { text-decoration: none; white-space: nowrap; }
+  .top nav a:hover { color: var(--ink); }
+  @media (max-width: 879px) { .brand { padding: 6px 0; margin: -6px 0; } .top nav a { padding: 10px; margin: -10px; } }
+
+  /* ── Shared pieces ── */
+  section { padding: 56px 0; }
+  h2 { margin: 0; font-weight: 800; font-size: 2.75rem; line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
+  .sub { margin-top: 16px; font-size: 1.125rem; color: var(--body); max-width: 29em; }
+  .panel { background: var(--card); box-shadow: var(--shadow); }
+  /* A pillar's block, as the logo and the app's navigation draw it. White ink on all four, as the app has it. */
+  .blk { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 7px; color: #fff; font-weight: 700; font-size: 0.8125rem; line-height: 1; }
+  .budget { background: var(--purple); } .cashflow { background: var(--teal); } .protection { background: var(--peri); } .growth { background: var(--amber); }
+  .tick { flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--green); color: #fff; display: inline-grid; place-items: center; font-size: 11px; font-weight: 800; font-style: normal; }
+  @media (max-width: 720px) { section { padding: 36px 0; } h2 { font-size: 2rem; } .sub { font-size: 1.03125rem; } }
+
+  /* The launch list: a door, not a button (the live page's own; a door carries its caret). */
+  .notify { display: inline-flex; align-items: center; gap: 14px; max-width: 100%; padding: 14px 20px 14px 14px;
+            background: var(--card); border: 1px solid var(--edge); border-radius: 22px; color: var(--ink); text-decoration: none;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.11), 0 10px 33px rgba(0, 0, 0, 0.055); transition: box-shadow 150ms var(--out); }
+  .notify:hover { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14), 0 14px 40px rgba(0, 0, 0, 0.08); }
+  .notify:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+  .notify .nchip { flex: none; width: 44px; height: 44px; border-radius: 13.6px; background: var(--purple); color: #fff; display: grid; place-items: center; }
+  .notify .nchip svg { width: 22px; height: 22px; fill: currentColor; }
+  .notify .nw { display: grid; gap: 2px; min-width: 0; }
+  .notify .nw b { font-weight: 700; font-size: 1.0625rem; line-height: 1.3; letter-spacing: -0.01em; }
+  .notify .nw span { font-size: 0.9375rem; line-height: 1.35; color: var(--muted); }
+  .notify .ncar { flex: none; width: 18px; height: 18px; margin-left: 4px; fill: var(--muted); }
+  /* The stores' official badges, unmodified. Hidden until both listings are in production (founder, 2026-11-15). */
+  .stores { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; }
+  .stores img { display: block; width: auto; height: 40px; }
+  .stores .play { height: 59.52px; margin: -9.76px; }
+
+  /* ── 1. The opening: one phone turning through Home and the four tabs, the page on the open tab's sky ── */
+  .sky { position: relative; margin-top: -61px; padding: 61px 0 28px; }
+  .sky .tint, .sky::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+  .sky .tint { opacity: 0; }
+  .sky .tint.on { opacity: 1; }
+  .sky::after { background: linear-gradient(rgba(245, 242, 248, 0) 30%, rgba(245, 242, 248, 0.55) 78%, var(--ground) 100%); }
+  .hero { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 232px) minmax(98px, 1fr); column-gap: 14px; row-gap: 22px; align-items: center; padding-top: 8px; }
+  .words { grid-column: 1 / -1; }
+  .eyebrow { margin-bottom: 14px; font-weight: 700; font-size: 0.875rem; letter-spacing: 0.02em; color: var(--muted); }
+  h1 { margin: 0; font-weight: 800; font-size: 2.5rem; line-height: 1.02; letter-spacing: -0.035em; }
+  .lead { margin: 14px 0 20px; font-size: 1.0625rem; line-height: 1.45; color: var(--body); max-width: 30em; }
+
+  /* An iPhone's body round the app's own picture (founder, 2026-12-29). */
+  .iphone { position: relative; padding: 3.3%; border-radius: 17.6% / 8.3%; background: linear-gradient(140deg, #4A4A50, #1A1A1D 38%, #2C2C31 70%, #3E3E44);
+            box-shadow: 0 0 0 1px #0B0B0D, inset 0 0 0 1.5px rgba(255, 255, 255, 0.22), 0 34px 60px -20px rgba(27, 24, 48, 0.5); }
+  .iphone::before, .iphone::after { content: ""; position: absolute; width: 1.2%; border-radius: 2px; }
+  .iphone::before { left: -1.2%; top: 17%; height: 24%; background: linear-gradient(#2C2C31, #2C2C31) 0 0 / 100% 15% no-repeat, linear-gradient(#2C2C31, #2C2C31) 0 40% / 100% 30% no-repeat, linear-gradient(#2C2C31, #2C2C31) 0 100% / 100% 30% no-repeat; }
+  .iphone::after { right: -1.2%; top: 27%; height: 12%; background: #2C2C31; }
+  .screen { position: relative; aspect-ratio: 390 / 844; border-radius: 14.4% / 6.65%; overflow: hidden; background: #000; container-type: inline-size; }
+  .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+  .shot.on { opacity: 1; }
+  .island { position: absolute; z-index: 3; top: 1.35%; left: 50%; width: 31%; height: 4.1%; transform: translateX(-50%); border-radius: 999px; background: #000; }
+  .status { position: absolute; z-index: 3; top: 2.05%; left: 0; right: 0; padding: 0 8.4% 0 12.6%; display: flex; justify-content: space-between; align-items: center;
+            font-weight: 700; font-size: 10px; font-size: 4.2cqw; letter-spacing: -0.01em; color: var(--ink); line-height: 1; }
+  .status svg { height: 7px; height: 3.1cqw; width: auto; display: block; }
+
+  /* The blocks in the logo's own order, top to bottom. Home is not a block, so it stands apart. */
+  .stack { display: grid; gap: 8px; }
+  .stack button { -webkit-appearance: none; appearance: none; border: 0; margin: 0; cursor: pointer; position: relative; display: flex; align-items: center; justify-content: space-between;
+                  width: 100%; height: 36px; padding: 0 10px; border-radius: 9px; color: #fff; font: 700 0.84375rem Figtree, system-ui, sans-serif; text-align: left;
+                  box-shadow: 0 3px 8px rgba(27, 24, 48, 0.16); overflow: hidden; }
+  .stack button > * { position: relative; }
+  /* The open tab's block turns to the tag's ink, as the app names the open tab. */
+  .stack button::before { content: ""; position: absolute; inset: 0; background: var(--tag); opacity: 0; }
+  .stack .on::before { opacity: 1; }
+  .stack .on { transform: translateX(-6px); }
+  .stack button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .stack .car { display: none; width: 22px; height: 22px; border-radius: 50%; background: #fff; }
+  .stack .car svg { width: 12px; height: 12px; fill: var(--ink); margin: 5px; display: block; }
+  .stack .home { margin-top: 8px; width: 36px; padding: 0; justify-content: center; border-radius: 50%; background: #fff; color: var(--ink); }
+  .stack .home svg { width: 19px; height: 19px; }
+  .stack .home.on { color: #fff; transform: none; }
+  /* Every tab's line is in the page. With scripts only the open tab's shows. */
+  .says { display: none; margin-top: 14px; font-size: 0.875rem; line-height: 1.4; color: var(--body); }
+  .says p + p { margin-top: 8px; }
+  .js .says { min-height: 4.2em; }
+  .js .says p { display: none; margin: 0; }
+  .js .says p.on { display: block; }
+
+  @media (min-width: 721px) {
+    .sky { padding-bottom: 0; min-height: 800px; }
+    .hero { grid-template-columns: minmax(0, 1fr) 322px 190px; column-gap: 40px; padding-top: 10px; }
+    .words { grid-column: auto; }
+    .eyebrow { font-size: 0.875rem; }
+    h1 { font-size: 3.875rem; }
+    .lead { margin: 20px 0 28px; font-size: 1.1875rem; }
+    .stack { gap: 9px; }
+    .stack button { height: 44px; padding: 0 12px 0 16px; border-radius: 11px; font-size: 1.0625rem; }
+    .stack .car { display: block; }
+    .stack .on { transform: translateX(-10px); }
+    .stack .on .car { visibility: hidden; }
+    .stack .home { width: 44px; padding: 0; }
+    .stack .home svg { width: 22px; height: 22px; }
+    .says { display: block; }
+  }
+  @media (min-width: 721px) and (max-width: 1040px) { .hero { grid-template-columns: minmax(0, 1fr) 260px 160px; column-gap: 24px; } h1 { font-size: 3rem; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .motion .sky .tint { transition: opacity 400ms var(--inout); }
+    .motion .shot { transition: opacity 300ms var(--inout); }
+    .motion .stack button { transition: transform 300ms var(--inout); }
+    .motion .stack button::before { transition: opacity 300ms var(--inout); }
+  }
+
+  /* ── 2. The household and the order: the family free on the page's ground, feet on Home's card ── */
+  .who { display: grid; grid-template-columns: 1fr; align-items: center; }
+  .family { position: relative; width: 330px; max-width: 100%; margin: 18px auto 12px; }
+  .family::before { content: ""; position: absolute; left: 3%; right: 3%; bottom: -3%; height: 12%; border-radius: 50%; background: radial-gradient(closest-side, rgba(27, 24, 48, 0.20), rgba(27, 24, 48, 0)); }
+  .family img { position: relative; width: 100%; }
+  .steps { border-radius: 26px; padding: 18px 16px 8px; }
+  .steps .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .steps h3 { margin: 0; font-weight: 800; font-size: 1.375rem; letter-spacing: -0.02em; }
+  .dots { display: flex; gap: 7px; } .dots i { width: 11px; height: 11px; border-radius: 50%; border: 2.5px solid; } .dots .f { background: currentColor; }
+  .steps ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; }
+  .steps li { position: relative; display: grid; grid-template-columns: 30px 1fr auto; column-gap: 12px; align-items: center; min-height: 58px; }
+  .steps li::before { content: ""; position: absolute; left: 14px; top: 44px; width: 2px; height: 28px; background: #D5DCE3; }
+  .steps li:last-child::before { display: none; }
+  /* Home's step marks: done, not started (red), part way. */
+  .m { position: relative; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; font-weight: 800; font-size: 0.9375rem; box-shadow: 0 0 0 4px #fff; }
+  .m.ring { background: #fff; border: 5px solid var(--red); }
+  .m.part { background: conic-gradient(var(--c) calc(var(--p) * 1%), var(--t) 0); }
+  .m.part::after { content: ""; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+  .steps .n { font-weight: 700; font-size: 0.96875rem; line-height: 1.25; letter-spacing: -0.01em; }
+  .fig { font-size: 0.875rem; color: var(--muted); white-space: nowrap; }
+  .fig b { font-weight: 800; font-size: 1.1875rem; color: var(--ink); letter-spacing: -0.03em; margin-right: 3px; }
+  .steps .blk { display: none; }
+  @media (min-width: 721px) {
+    .who { grid-template-columns: minmax(0, 500px) 420px; justify-content: center; column-gap: 36px; }
+    .family { width: auto; margin: 0 0 14px; }
+    .steps { grid-column: 1 / -1; border-radius: 30px; padding: 22px 28px 24px; }
+    .steps ol { grid-template-columns: repeat(6, 1fr); }
+    .steps li { display: block; min-height: 0; padding-right: 14px; }
+    .steps li::before { left: 30px; right: 0; top: 14px; width: auto; height: 2px; }
+    .steps .n { display: block; margin: 12px 0 4px; min-height: 3.75em; }   /* three lines, so the figures stand level */
+    .fig { display: block; }
+    .steps .blk { display: inline-flex; margin-top: 10px; height: 24px; padding: 0 9px; border-radius: 6px; }
+  }
+
+  /* ── 3. A page for every question: five first screens, each fading out at the foot because the page goes on ── */
+  .centred { text-align: left; }
+  .row5 { margin: 22px calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter) 4px; display: grid; grid-template-columns: repeat(5, 236px); column-gap: 14px; align-items: start;
+          overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .row5::-webkit-scrollbar { display: none; }
+  .pg { margin: 0; display: grid; row-gap: 8px; justify-items: start; scroll-snap-align: start; scroll-margin-left: var(--gutter); }
+  .pg .q { font-weight: 800; font-size: 1.125rem; line-height: 1.22; letter-spacing: -0.02em; min-height: 2.5em; }
+  .pg .scr { display: block; width: 100%; margin-top: 4px; aspect-ratio: 780 / 1480; border-radius: 26px 26px 0 0; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(27, 24, 48, 0.10);
+             -webkit-mask-image: linear-gradient(#000 74%, transparent 99%); mask-image: linear-gradient(#000 74%, transparent 99%); }
+  .pg .scr img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  @media (min-width: 721px) {
+    .centred { text-align: center; } .centred .sub { margin-left: auto; margin-right: auto; }
+    .row5 { margin: 34px 0 0; padding: 0; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 22px; overflow: visible; }
+  }
+
+  /* ── 4. What changes: the worry, the figure, what Claryo shows. Then the household at the download. ── */
+  .two { margin: 22px auto 0; max-width: 1040px; border-radius: 26px; padding: 4px 18px 6px; }
+  .keys { display: none; }
+  .pair { display: grid; grid-template-columns: 62px 1fr; column-gap: 14px; align-items: start; padding: 14px 0; border-top: 1px solid var(--line); }
+  .keys + .pair { border-top: 0; }
+  .num { grid-row: 1 / span 2; grid-column: 1; margin-top: 3px; width: 62px; height: 62px; border-radius: 50%; display: grid; place-content: center; text-align: center; line-height: 1;
+         background: var(--t); box-shadow: 0 0 0 2px #fff, 0 0 0 4.5px var(--c); }
+  .num b { font-weight: 800; font-size: 1.1875rem; letter-spacing: -0.04em; }
+  .num span { margin-top: 3px; font-weight: 700; font-size: 0.53125rem; color: var(--body); }
+  .worry { grid-column: 2; color: #6F6C80; font-weight: 600; font-size: 0.9375rem; letter-spacing: -0.01em; }
+  .shows { grid-column: 2; margin-top: 6px; font-weight: 700; font-size: 1.03125rem; letter-spacing: -0.01em; line-height: 1.3; }
+  .shows .blk { display: none; }
+  .band { position: relative; margin: 60px auto 0; max-width: 1040px; border-radius: 26px; background: linear-gradient(#B9D6E8, #E4EEF2 70%, #F1F6F6); display: grid; grid-template-columns: 1fr; padding: 0 16px; }
+  .cast { width: 100%; max-width: 326px; margin: -44px auto 0; padding-bottom: 4px; }
+  .names { position: relative; height: 22px; margin-top: 6px; }
+  .names span { position: absolute; top: 0; transform: translateX(-50%); padding: 3px 6px; border-radius: 10px; background: var(--tag); color: #fff; font-weight: 700; font-size: 0.59375rem; line-height: 1.3; white-space: nowrap; }
+  .dl { padding: 12px 4px 24px; }
+  .dl h3 { margin: 0; font-weight: 800; font-size: 1.5625rem; letter-spacing: -0.025em; line-height: 1.1; }
+  .dl p { margin: 10px 0 18px; font-size: 1.0625rem; line-height: 1.45; }
+  .dl p b { font-weight: 800; }
+  @media (min-width: 721px) {
+    .two { margin-top: 26px; border-radius: 30px; padding: 6px 38px 8px; }
+    .keys { display: grid; grid-template-columns: 1fr 86px 1fr; column-gap: 30px; padding: 16px 0 6px; font-weight: 700; font-size: 0.875rem; letter-spacing: 0.02em; color: var(--muted); }
+    .keys :first-child { text-align: right; } .keys :last-child { color: var(--ink); }
+    .pair { grid-template-columns: 1fr 86px 1fr; column-gap: 30px; align-items: center; padding: 11px 0; }
+    .num { grid-row: auto; grid-column: 2; margin: 0; width: 86px; height: 86px; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--c); }
+    .num b { font-size: 1.5625rem; } .num span { font-size: 0.65625rem; }
+    .worry { grid-row: 1; grid-column: 1; text-align: right; font-size: 1.1875rem; }
+    .shows { grid-row: 1; grid-column: 3; margin: 0; font-size: 1.1875rem; }
+    .shows .blk { display: flex; width: -moz-fit-content; width: fit-content; margin-bottom: 6px; height: 22px; padding: 0 9px; font-size: 0.78125rem; }
+    .band { margin-top: 70px; border-radius: 30px; grid-template-columns: 372px 1fr; column-gap: 34px; align-items: end; padding: 0 44px; }
+    .cast { width: 372px; max-width: none; margin: -52px 0 0; padding-bottom: 14px; }
+    .names span { font-size: 0.6875rem; padding: 3px 8px; }
+    .dl { align-self: center; padding: 30px 0; }
+    .dl h3 { font-size: 1.875rem; }
+  }
+  @media (min-width: 721px) and (max-width: 940px) { .band { grid-template-columns: 300px 1fr; column-gap: 24px; padding: 0 28px; } .cast { width: 300px; } .names span { font-size: 0.59375rem; padding: 3px 6px; } }
+
+  /* ── 5. Questions: one list that opens in place, the price first and standing open ── */
+  .faq { display: grid; grid-template-columns: 1fr; row-gap: 22px; align-items: start; }
+  .side { display: contents; }
+  .ask { order: 3; }
+  .ask p { font-size: 1.0625rem; color: var(--body); margin-bottom: 18px; }
+  .mail { display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 22px; background: var(--tag); color: #fff; font-weight: 700; font-size: 0.9375rem; text-decoration: none; }
+  .mail:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+  .qs details { border-top: 1px solid var(--line); }
+  .qs details:last-child { border-bottom: 1px solid var(--line); }
+  .qs details:first-child { border-top: 0; }
+  .qs summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 15px 0; font-weight: 700; font-size: 1.03125rem; letter-spacing: -0.01em; line-height: 1.35; }
+  .qs details:first-child summary { padding-top: 6px; }
+  .qs summary::-webkit-details-marker { display: none; }
+  /* A plus in a chip; its upright bar lies down when the answer is open. */
+  .qs summary::after { content: ""; flex: none; width: 28px; height: 28px; border-radius: 50%;
+                       background: linear-gradient(var(--ink), var(--ink)) center / 11px 1.75px no-repeat, linear-gradient(var(--ink), var(--ink)) center / 1.75px 11px no-repeat, #ECE8F1; }
+  .qs details[open]:not(.closing) summary::after { background: linear-gradient(var(--ink), var(--ink)) center / 11px 1.75px no-repeat, #ECE8F1; }
+  .qs summary:focus-visible { outline: 2px solid var(--purple); outline-offset: 4px; border-radius: 4px; }
+  .qs .a { color: var(--body); font-size: 1rem; text-wrap: pretty; }
+  /* The bottom space is a block, not padding: border-box padding would stop the closing height short. */
+  .qs .a::after { content: ""; display: block; height: 18px; }
+  .qs .a p + p { margin-top: 10px; }
+  /* The price answer: the figure first, the sentence and its facts beside it. */
+  .cost { display: grid; grid-template-columns: 1fr; row-gap: 14px; align-items: center; padding-top: 2px; }
+  .price { line-height: 1; color: var(--ink); }
+  .price b { display: block; font-weight: 800; font-size: 3.375rem; letter-spacing: -0.045em; }
+  .price span { display: block; margin-top: 6px; font-weight: 700; font-size: 1rem; color: var(--muted); }
+  .facts { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 9px 10px; color: var(--ink); }
+  .facts li { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 0.84375rem; white-space: nowrap; }
+  @media (max-width: 349px) { .facts { grid-template-columns: 1fr; } }
+  @media (min-width: 721px) {
+    .faq { grid-template-columns: 300px 1fr; column-gap: 72px; row-gap: 0; }
+    .side { display: block; }
+    .ask { order: 0; } .ask p { margin: 14px 0 18px; }
+    .qs summary { padding: 17px 0; font-size: 1.125rem; }
+    .qs .a { padding-right: 46px; }
+    .cost { grid-template-columns: auto 1fr; column-gap: 34px; }
+    .price b { font-size: 4rem; }
+    .facts { display: flex; flex-wrap: wrap; gap: 9px 20px; }
+    .facts li { font-size: 0.9375rem; gap: 8px; }
+  }
+
+  /* ── Footer: three columns, two on a phone with Contact across ── */
+  footer { border-top: 1px solid var(--line); margin-top: 24px; padding: 40px 0 48px; color: var(--muted); font-size: 0.9375rem; }
+  footer .foot-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+  footer .contact { grid-column: 1 / -1; }
+  @media (min-width: 880px) { footer .foot-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } footer .contact { grid-column: auto; } }
+  footer h2 { margin: 0 0 12px; font-size: 0.9375rem; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; color: var(--ink); text-wrap: initial; }
+  footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  footer a { text-decoration: none; overflow-wrap: anywhere; }
+  footer a:hover { color: var(--ink); }
+  footer .legal { margin: 32px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
+  @media (max-width: 879px) { footer ul { gap: 0; } footer ul a { display: inline-block; padding: 10px 0; } }
+</style>
+</head>
+<body>
+<!-- Phosphor glyphs (MIT), the outlines the app draws. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="g-envelope" viewBox="0 0 1024 1024"><path d="M896 192H128Q115 192 105.5 201.5Q96 211 96 224V768Q96 795 114.5 813.5Q133 832 160 832H864Q891 832 909.5 813.5Q928 795 928 768V224Q928 211 918.5 201.5Q909 192 896 192ZM814 256 512 533 210 256ZM864 768H160V297L490 600Q495 604 500.5 606Q506 608 512 608Q518 608 523.5 606Q529 604 534 600L864 297Z"/></symbol>
+<symbol id="g-right" viewBox="0 0 1024 1024"><path d="M727 535L407 855Q402 859 396.5 861.5Q391 864 384 864Q371 864 361.5 854.5Q352 845 352 832Q352 825 354.5 819.5Q357 814 361 809L659 512L361 215Q357 210 354.5 204.5Q352 199 352 192Q352 179 361.5 169.5Q371 160 384 160Q391 160 396.5 162.5Q402 165 407 169L407 169L727 489Q731 494 733.5 499.5Q736 505 736 512Q736 519 733.5 524.5Q731 530 727 535L727 535Z"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="../assets/apple-touch-icon.png" alt="" width="32" height="32">Claryo</a>
+    <nav aria-label="Site">
+      <a href="../learn/">Learn</a>
+      <a href="../support/">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 1. The opening (approved mockup 1, way B). The pictures are the app's own renders; each is taken
+       again from the app as it stands before this page replaces index.html. -->
+  <div class="sky" id="opening">
+    <i class="tint" style="background:#FFEBC8"></i>
+    <i class="tint" style="background:#C9CEEA"></i>
+    <i class="tint" style="background:#BCE3DF"></i>
+    <i class="tint" style="background:#CEC7E1"></i>
+    <i class="tint on" style="background:#B9D6E7"></i>
+    <div class="wrap hero">
+      <div class="words">
+        <p class="eyebrow">The breadwinner's paycheck system</p>
+        <h1>Plan your paycheck. Secure your future.</h1>
+        <p class="lead">Have a plan before payday arrives. Then build these pillars in order: cash flow, protection, growth.</p>
+        <a class="notify" href="mailto:hello@claryoapp.com?subject=Tell%20me%20when%20Claryo%20launches"><span class="nchip"><svg aria-hidden="true"><use href="#g-envelope"/></svg></span><span class="nw"><b>Email me when Claryo launches</b><span>One email on launch day, nothing else.</span></span><svg class="ncar" aria-hidden="true"><use href="#g-right"/></svg></a>
+        <!-- Store badges hidden until both listings are in production (founder, 2026-11-15).
+             Uncomment to restore; each badge becomes an <a> once its listing is live.
+        <div class="stores">
+          <img src="../assets/badges/app-store.svg" width="120" height="40" alt="Download on the App Store">
+          <img class="play" src="../assets/badges/google-play.png" width="154" height="60" alt="Get it on Google Play">
+        </div>
+        -->
+      </div>
+
+      <div class="iphone">
+        <div class="screen">
+          <img class="shot" src="../assets/scene/growth.webp" width="780" height="1688" alt="The Growth tab: an orchard, and the days of the month the portfolio pays for">
+          <img class="shot" src="../assets/scene/protection.webp" width="780" height="1688" alt="The Protection tab: three rings round the house">
+          <img class="shot" src="../assets/scene/cash-flow.webp" width="780" height="1688" alt="The Cash Flow tab: income arriving as a waterfall">
+          <img class="shot" src="../assets/scene/budget.webp" width="780" height="1688" alt="The Budget tab: the month as stepped land">
+          <img class="shot on" src="../assets/scene/home.webp" width="780" height="1688" alt="Home: the household and its six steps">
+          <span class="island"></span>
+          <span class="status" aria-hidden="true">
+            <span>9:41</span>
+            <svg viewBox="0 0 66 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M31 2.2c2.6 0 5 1 6.8 2.7l-1.3 1.4a8 8 0 0 0-11 0l-1.3-1.4A9.900 9.900 0 0 1 31 2.2zm0 3.700c1.6 0 3 .6 4.100 1.600l-1.300 1.400a4.100 4.100 0 0 0-5.600 0l-1.300-1.400A6 6 0 0 1 31 5.900zm0 3.500c.700 0 1.300.3 1.800.700L31 12l-1.800-1.900c.500-.4 1.100-.7 1.800-.7z"/><rect x="43" y="0.5" width="20" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity="0.45"/><rect x="44.8" y="2.3" width="16.4" height="7.4" rx="1.8"/><rect x="64.3" y="4" width="1.7" height="4" rx="0.8" fill-opacity="0.45"/></svg>
+          </span>
+        </div>
+      </div>
+
+      <div class="side-blocks">
+        <!-- The logo's four blocks, top to bottom, then Home. Each shows its tab in the phone. -->
+        <div class="stack">
+          <button type="button" class="growth" aria-pressed="false"><span>Growth</span><span class="car" aria-hidden="true"><svg viewBox="0 0 1024 1024"><use href="#g-right"/></svg></span></button>
+          <button type="button" class="protection" aria-pressed="false"><span>Protection</span><span class="car" aria-hidden="true"><svg viewBox="0 0 1024 1024"><use href="#g-right"/></svg></span></button>
+          <button type="button" class="cashflow" aria-pressed="false"><span>Cash Flow</span><span class="car" aria-hidden="true"><svg viewBox="0 0 1024 1024"><use href="#g-right"/></svg></span></button>
+          <button type="button" class="budget" aria-pressed="false"><span>Budget</span><span class="car" aria-hidden="true"><svg viewBox="0 0 1024 1024"><use href="#g-right"/></svg></span></button>
+          <button type="button" class="home on" aria-pressed="true" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.500v-5.500h-5V20H5a1 1 0 0 1-1-1z"/></svg></button>
+        </div>
+        <div class="says">
+          <p>The orchard. How many days of the month your portfolio already pays for.</p>
+          <p>Three rings round the house. What gets through is what isn't covered yet.</p>
+          <p>Income comes in as a waterfall. Each stream is as wide as its share.</p>
+          <p>The month as land. Every payday is a pool that fills as you move the money.</p>
+          <p class="on">Your household, and the six steps in the order that matters.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- 2. The household and the order (approved mockup 2, way C). The card is Home's own: its title and
+         step names are the app's (kStepsTitle, stepName in lib/core/home_words.dart). -->
+    <section class="who" aria-labelledby="who">
+      <div>
+        <h2 id="who">Built for breadwinners</h2>
+        <p class="sub">You carry financial responsibility for a household, on one income or two. People depend on that income, and it is limited, so none of it can be left to chance. You decide where each paycheck goes before it arrives.</p>
+      </div>
+      <div class="family"><img src="../assets/scene/household.webp" width="815" height="465" loading="lazy" alt="A household of six: a grandmother, a father, a mother, a girl, a boy and their dog"></div>
+      <div class="steps panel">
+        <div class="head"><h3>Foundation first</h3><span class="dots" aria-hidden="true"><i class="f" style="color:var(--purple)"></i><i style="color:var(--teal)"></i><i class="f" style="color:var(--teal)"></i><i style="color:var(--peri)"></i><i class="f" style="color:var(--amber)"></i><i style="color:var(--amber)"></i></span></div>
+        <ol>
+          <li style="--c:var(--purple)"><span class="m" aria-hidden="true">✓</span><span class="n">Give every peso a job</span><span class="fig"><b>Planned</b></span><span class="blk budget">Budget</span></li>
+          <li><span class="m ring" aria-hidden="true"></span><span class="n">Clear consumer debt</span><span class="fig"><b>1.2</b>months of income</span><span class="blk cashflow">Cash Flow</span></li>
+          <li style="--c:var(--teal)"><span class="m" aria-hidden="true">✓</span><span class="n">Hold a 3 to 6 month emergency fund</span><span class="fig"><b>4.2</b>months held</span><span class="blk cashflow">Cash Flow</span></li>
+          <li style="--c:var(--red); --t:#F4D0D0; --p:80"><span class="m part" aria-hidden="true"></span><span class="n">Cover your household</span><span class="fig"><b>12</b>of 15 years</span><span class="blk protection">Protection</span></li>
+          <li style="--c:var(--amber)"><span class="m" aria-hidden="true">✓</span><span class="n">Invest 15% of your income</span><span class="fig"><b>18.8%</b></span><span class="blk growth">Growth</span></li>
+          <li style="--c:var(--amber); --t:#FFEFD8; --p:60"><span class="m part" aria-hidden="true"></span><span class="n">Let assets pay the bills</span><span class="fig"><b>18</b>of 30 days</span><span class="blk growth">Growth</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3. A page for every question (approved mockup 3, way A, with the Emergency Fund page for Cash Flow).
+         Each becomes a door to its Learn page when those pages exist; until then none is a link. -->
+    <section aria-labelledby="pages">
+      <div class="centred">
+        <h2 id="pages">A page for every question</h2>
+        <p class="sub">Every place on a tab opens. Five of the pages behind them.</p>
+      </div>
+      <div class="row5">
+        <figure class="pg"><span class="blk budget">Budget</span><figcaption class="q">Where does this paycheck go?</figcaption><span class="scr"><img src="../assets/scene/page-plan.webp" width="780" height="1688" loading="lazy" alt="A paycheck's plan: a gate and its five flows, to Save, Repay, Spend, Earmark and Invest"></span></figure>
+        <figure class="pg"><span class="blk cashflow">Cash Flow</span><figcaption class="q">How many months could we last?</figcaption><span class="scr"><img src="../assets/scene/page-emergency-fund.webp" width="780" height="1688" loading="lazy" alt="The Emergency Fund page: a pool with a gauge marked in months of expenses"></span></figure>
+        <figure class="pg"><span class="blk protection">Protection</span><figcaption class="q">How long is my family covered?</figcaption><span class="scr"><img src="../assets/scene/page-life-coverage.webp" width="780" height="1688" loading="lazy" alt="The life coverage page: the years the coverage funds, as a path round the house"></span></figure>
+        <figure class="pg"><span class="blk growth">Growth</span><figcaption class="q">What will this be worth?</figcaption><span class="scr"><img src="../assets/scene/page-projected-wealth.webp" width="780" height="1688" loading="lazy" alt="The projected wealth page: four trees, ten years apart"></span></figure>
+        <figure class="pg"><span class="blk growth">Growth</span><figcaption class="q">What holds my portfolio together?</figcaption><span class="scr"><img src="../assets/scene/page-portfolio.webp" width="780" height="1688" loading="lazy" alt="The investment portfolio page: a core and its satellites"></span></figure>
+      </div>
+    </section>
+
+    <!-- 4. What changes, then the download (approved mockup 4: B2's table, P3's figures, B3's download).
+         One household's figures here and in Home's card above. -->
+    <section aria-labelledby="change">
+      <div class="centred">
+        <h2 id="change">Know your household is covered</h2>
+        <p class="sub">Four worries a plan puts to rest.</p>
+      </div>
+      <div class="two panel">
+        <div class="keys" aria-hidden="true"><div>At 2 a.m.</div><div></div><div>In Claryo</div></div>
+        <div class="pair" style="--c:var(--purple); --t:#E7E4F0">
+          <p class="worry">Payday was Friday. Where did it go?</p>
+          <div class="num"><b>100%</b><span>planned</span></div>
+          <p class="shows"><span class="blk budget">Budget</span>Every job you gave it, before it arrived.</p>
+        </div>
+        <div class="pair" style="--c:var(--teal); --t:#DFF2F0">
+          <p class="worry">If I lost my job, how long do we have?</p>
+          <div class="num"><b>4.2</b><span>months</span></div>
+          <p class="shows"><span class="blk cashflow">Cash Flow</span>The months of expenses your emergency fund holds.</p>
+        </div>
+        <div class="pair" style="--c:var(--peri); --t:#E7E9F6">
+          <p class="worry">Would they be all right without me?</p>
+          <div class="num"><b>12</b><span>of 15 years</span></div>
+          <p class="shows"><span class="blk protection">Protection</span>The years your life coverage funds, against your goal.</p>
+        </div>
+        <div class="pair" style="--c:var(--amber); --t:#FFF2DF">
+          <p class="worry">Will I ever get to stop working?</p>
+          <div class="num"><b>18</b><span>of 30 days</span></div>
+          <p class="shows"><span class="blk growth">Growth</span>The days of each month your portfolio pays for.</p>
+        </div>
+      </div>
+
+      <div class="band panel">
+        <div class="cast">
+          <img src="../assets/scene/household.webp" width="815" height="465" loading="lazy" alt="The household: Nana, Michael, Maria, Mia, Leo and their dog Biscuit">
+          <div class="names" aria-hidden="true"><span style="left:10%">Nana</span><span style="left:25%">Michael</span><span style="left:41%">Maria</span><span style="left:56%">Mia</span><span style="left:71%">Leo</span><span style="left:88%">Biscuit</span></div>
+        </div>
+        <div class="dl">
+          <h3>Start with your next paycheck</h3>
+          <p><b>₱999, paid once.</b> No subscription, no in-app purchases, every feature open.</p>
+          <a class="notify" href="mailto:hello@claryoapp.com?subject=Tell%20me%20when%20Claryo%20launches"><span class="nchip"><svg aria-hidden="true"><use href="#g-envelope"/></svg></span><span class="nw"><b>Email me when Claryo launches</b><span>One email on launch day, nothing else.</span></span><svg class="ncar" aria-hidden="true"><use href="#g-right"/></svg></a>
+          <!-- Store badges hidden until both listings are in production (founder, 2026-11-15).
+               Uncomment to restore in place of the door above; each badge becomes an <a> once its listing is live.
+          <div class="stores">
+            <img src="../assets/badges/app-store.svg" width="120" height="40" alt="Download on the App Store">
+            <img class="play" src="../assets/badges/google-play.png" width="154" height="60" alt="Get it on Google Play">
+          </div>
+          -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Questions (approved mockup 5, build A1): every answer stays in the markup and opens in place. -->
+    <section class="faq" aria-labelledby="faq">
+      <div class="side">
+        <h2 id="faq">Questions</h2>
+        <div class="ask">
+          <p>Not answered here? Write to us and a person will reply.</p>
+          <a class="mail" href="mailto:hello@claryoapp.com">hello@claryoapp.com</a>
+        </div>
+      </div>
+      <div class="qs">
+        <details open>
+          <summary>How much does Claryo cost?</summary>
+          <div class="a">
+            <div class="cost">
+              <div class="price"><b>₱999</b><span>paid once</span></div>
+              <div>
+                <p>You pay once, when you download it. There's no free version or trial. Outside the Philippines, the App Store or Google Play shows your country's price.</p>
+                <ul class="facts">
+                  <li><i class="tick" aria-hidden="true">✓</i>No subscription</li>
+                  <li><i class="tick" aria-hidden="true">✓</i>No in-app purchases</li>
+                  <li><i class="tick" aria-hidden="true">✓</i>Every feature open</li>
+                  <li><i class="tick" aria-hidden="true">✓</i>Updates included</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary>How is Claryo different from a budgeting or expense-tracking app?</summary>
+          <div class="a">
+            <p>Most apps record each purchase after it happens. In Claryo, you plan each paycheck before it arrives and track your balances once a month, which keeps the bigger picture in view. You direct your money instead of letting it direct you.</p>
+            <p>Claryo also goes past the budget. It covers three pillars, built in order: Cash Flow (your emergency fund and debt), Protection (life, health and medical insurance) and Growth (your investments and the income they pay). Together they show whether all your household's financial bases are covered.</p>
+          </div>
+        </details>
+        <details>
+          <summary>If Claryo is for breadwinners, can I use it if I'm single or have no dependents?</summary>
+          <div class="a">
+            <p>Yes. To us, a breadwinner is anyone who takes responsibility for their household's financial future, and a household can be just you. If you put in the effort, think long-term and want to keep improving, Claryo is for you.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Can I use Claryo if my income is irregular?</summary>
+          <div class="a">
+            <p>Yes. We recommend a fixed payday schedule even when your income is irregular, because the same paycheck on the same days makes your plan consistent and predictable. An employer sets an employee's salary. If you're self-employed, you set your own.</p>
+            <p>Estimate what you'll earn this year and pay yourself the same amount each payday, sized to that estimate. When a month falls short, withdraw the difference from your emergency fund. When a large payment comes in, replenish the fund.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Do I need to know a lot about finance to use it?</summary>
+          <div class="a">
+            <p>No. Claryo tracks the few numbers that matter most to your household, in order: plan your paycheck first, then build Cash Flow, Protection and Growth one at a time, moving on as your understanding grows. Each tab also has a short tutorial. You don't need to know a lot today, but you will learn as you go.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Is my financial data safe?</summary>
+          <div class="a">
+            <p>Claryo never asks for bank logins, account or card numbers, or government IDs. There are no ads and no tracking, and your data is never sold. What you enter is stored on Supabase servers, encrypted in transit and at rest, and each account can read only its own data.</p>
+          </div>
+        </details>
+        <details>
+          <summary>How do I get help, report a bug or suggest a feature?</summary>
+          <div class="a">
+            <p>Email us at <a href="mailto:hello@claryoapp.com">hello@claryoapp.com</a>, or post on the feedback board in Settings › Support, where you can also vote on other people's posts. Other users can see board posts, but not who wrote them.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-cols">
+      <nav aria-labelledby="f-learn">
+        <h2 id="f-learn">Learn</h2>
+        <ul>
+          <li><a href="../learn/paycheck-plan/">One paycheck, five actions</a></li>
+          <li><a href="../learn/emergency-fund/">Four purposes for your cash</a></li>
+          <li><a href="../learn/paying-debt-down/">Four kinds of debt, paid in order</a></li>
+          <li><a href="../learn/life-insurance/">How much life coverage you need</a></li>
+          <li><a href="../learn/critical-illness/">How critical illness coverage is used</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-claryo">
+        <h2 id="f-claryo">Claryo</h2>
+        <ul>
+          <li><a href="../beta/">Beta</a></li>
+          <li><a href="../support/">Support</a></li>
+          <li><a href="../privacy/">Privacy Policy</a></li>
+          <li><a href="../terms/">Terms of Use</a></li>
+        </ul>
+      </nav>
+      <div class="contact">
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:hello@claryoapp.com">hello@claryoapp.com</a></li>
+          <li><a href="mailto:hello@claryoapp.com?subject=Tell%20me%20when%20Claryo%20launches">Email me when Claryo launches</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 Michael Lorenzo Ponce Sanchez</p>
+  </div>
+</footer>
+
+<script>
+// The opening's phone: a sanctioned loop of real tabs. It starts on Home, then climbs the logo from the
+// bottom (Budget, Cash Flow, Protection, Growth), 3.6s a tab, paused off screen and in a hidden window.
+// A block shows its tab at once. Without the motion class nothing turns by itself and nothing fades.
+(function () {
+  var root = document.getElementById('opening');
+  if (!root) return;
+  var sets = [root.querySelectorAll('.shot'), root.querySelectorAll('.stack button'), root.querySelectorAll('.tint'), root.querySelectorAll('.says p')];
+  var blocks = sets[1], order = [4, 3, 2, 1, 0], at = 0, timer = null, seen = true;
+  var motion = document.documentElement.classList.contains('motion');
+  function show(n) {
+    for (var s = 0; s < sets.length; s++) for (var k = 0; k < sets[s].length; k++) sets[s][k].classList.toggle('on', k === n);
+    for (var b = 0; b < blocks.length; b++) blocks[b].setAttribute('aria-pressed', b === n ? 'true' : 'false');
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function play() {
+    stop();
+    if (motion && seen && !document.hidden) timer = setInterval(function () { at = (at + 1) % order.length; show(order[at]); }, 3600);
+  }
+  for (var i = 0; i < blocks.length; i++) (function (k) {
+    blocks[k].addEventListener('click', function () { at = order.indexOf(k); show(k); play(); });
+  })(i);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; play(); }).observe(root);
+  document.addEventListener('visibilitychange', play);
+  play();
+})();
+</script>
+<script>
+// A question opens in place: the answer's height on easeOutCubic, its paragraphs rising 6 on the
+// 440 beat, 80 apart (ConceptRow). It closes on easeInCubic. A second tap mid-flight turns it from
+// where it stands. Without the motion class the native toggle runs.
+(() => {
+  const OUT = 'cubic-bezier(0.215, 0.61, 0.355, 1)';   // Curves.easeOutCubic
+  const IN = 'cubic-bezier(0.55, 0.055, 0.675, 0.19)'; // Curves.easeInCubic
+  document.querySelectorAll('.qs details').forEach(d => {
+    const a = d.querySelector('.a');
+    const ps = [...a.querySelectorAll('p, .price, .facts')];
+    let run = null;
+    // Each piece's opacity as it stands, before its animations are dropped.
+    const settle = () => ps.map(p => { const o = getComputedStyle(p).opacity; p.getAnimations().forEach(x => x.cancel()); return o; });
+    d.querySelector('summary').addEventListener('click', e => {
+      if (!document.documentElement.classList.contains('motion')) return;
+      e.preventDefault();
+      const opening = !d.open || d.classList.contains('closing');
+      const from = d.open ? a.getBoundingClientRect().height : 0;
+      if (run) { run.cancel(); run = null; }
+      const fades = settle();
+      a.style.overflow = 'hidden';
+      if (opening) {
+        d.classList.remove('closing');
+        d.open = true;
+        const to = a.getBoundingClientRect().height;
+        const anim = run = a.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: 300, easing: OUT });
+        ps.forEach((p, i) => p.animate(
+          from === 0
+            ? [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }]
+            : [{ opacity: fades[i] }, { opacity: 1 }],
+          { duration: from === 0 ? 440 : 250, delay: from === 0 ? 80 + 80 * i : 0, easing: OUT, fill: 'backwards' }));
+        // A finish event can land after a newer tap has taken over; only the current run settles.
+        anim.onfinish = () => { if (run !== anim) return; a.style.overflow = ''; run = null; };
+      } else {
+        d.classList.add('closing');
+        ps.forEach((p, i) => p.animate([{ opacity: fades[i] }, { opacity: 0 }], { duration: 150, easing: IN, fill: 'forwards' }));
+        const anim = run = a.animate([{ height: `${from}px` }, { height: '0px' }], { duration: 250, easing: IN, fill: 'forwards' });
+        anim.onfinish = () => {
+          if (run !== anim) return;
+          d.open = false;
+          d.classList.remove('closing');
+          settle();
+          anim.cancel();
+          a.style.overflow = '';
+          run = null;
+        };
+      }
+    });
+  });
+})();
+</script>
+<script>
+(function () {
+  var top = document.querySelector('.top');
+  if (!top) return;
+  function on() { top.classList.toggle('scrolled', window.pageYOffset > 4); }
+  on();
+  window.addEventListener('scroll', on, { passive: true });
+})();
+</script>
+</body>
+</html>

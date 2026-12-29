@@ -1,0 +1,9 @@
+{
+  "title": "Mockup 3 · Which Cash Flow page goes in the row",
+  "note": "The founder asked what could stand in place of the consumer debt page, and to see the Emergency Fund and Earmarks pages. All three as they would sit in the approved row, each under a question. The questions are Claude's placeholders. The pictures are the latest designs in the run folders: Emergency Fund and Consumer Debt from run 10's final mockups, Earmarks from run 10's cases.",
+  "desktop_h": 800,
+  "phone_h": 700,
+  "ways": [
+    {"key": "a", "label": "Consumer Debt, Emergency Fund, Earmarks", "says": "Consumer Debt: every debt in one hole, in months of income. Emergency Fund: one pool with a gauge, in months of expenses. Earmarks: a flagged pool for each thing the household is saving for."}
+  ]
+}

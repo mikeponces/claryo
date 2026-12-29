@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mockup 4 · B1 · Night and day</title>
+<link rel="stylesheet" href="../../shared/mock.css">
+<style>
+  .card { box-shadow: 0 0 0 1px rgba(27, 24, 48, 0.06), 0 18px 40px -16px rgba(27, 24, 48, 0.22); }
+  .mk { flex: none; width: 26px; height: 26px; border-radius: 8px; background: var(--c); color: #fff; display: inline-grid; place-items: center; font-size: 14px; font-weight: 800; font-style: normal; }
+  .dl.mid { margin-top: 36px; text-align: center; } .dl.mid .badges { justify-content: center; }
+  @media (max-width: 720px) { .dl h3 { font-size: 25px; } .dl.mid { text-align: left; margin-top: 28px; } .dl.mid .badges { justify-content: flex-start; } }
+
+  .sec { padding-top: 40px; }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  .head { display: grid; grid-template-columns: 1fr 1fr; align-items: end; }
+  .head .words { padding: 0 34px 28px 0; }
+  .fam { justify-self: end; width: 236px; margin: 0 44px 8px 0; }
+  .two { position: relative; border-radius: 30px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; }
+  .two::before, .two::after { content: ""; position: absolute; top: 0; bottom: 0; width: 50%; }
+  .two::before { left: 0; background:
+      radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 78% 9%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 46% 30%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 88% 52%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 64% 76%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 93% 90%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 30% 94%, #fff 50%, transparent 51%),
+      linear-gradient(#0E1728, #1A2947 62%, #263A5F); }
+  .two::after { right: 0; background: linear-gradient(#B9D6E8, #E4EEF2 58%, #F4F8F8); }
+  .two > * { position: relative; z-index: 1; padding: 20px 34px; display: flex; align-items: center; gap: 12px; font-size: 19px; letter-spacing: -0.01em; line-height: 1.3; }
+  .n { color: rgba(255, 255, 255, 0.92); font-weight: 600; border-top: 1px solid rgba(255, 255, 255, 0.13); }
+  .d { font-weight: 700; border-top: 1px solid rgba(27, 24, 48, 0.10); }
+  .two .k { border-top: 0; padding-top: 18px; padding-bottom: 14px; font-weight: 700; font-size: 14px; letter-spacing: 0.02em; }
+  .k.n { color: rgba(255, 255, 255, 0.72); } .k.d { color: var(--ink); }
+  .moon { width: 15px; height: 15px; border-radius: 50%; box-shadow: inset -5px -2px 0 0 #F2E3B6; transform: rotate(-28deg); }
+  .sun { width: 13px; height: 13px; border-radius: 50%; background: #FFB74D; box-shadow: 0 0 0 4px rgba(255, 183, 77, 0.3); margin: 0 3px; }
+  @media (max-width: 720px) {
+    .sec { padding-top: 30px; }
+    .head { grid-template-columns: 1fr; } .head .words { padding: 0 0 6px; }
+    .fam { justify-self: center; width: 190px; margin: 6px 0 10px; }
+    .two { grid-template-columns: 1fr; border-radius: 26px; } .two::before, .two::after { display: none; }
+    .two .k { display: none; }
+    .two > * { padding: 14px 20px; font-size: 16.5px; border: 0; align-items: flex-start; }
+    .n { background: #17243F; padding-top: 16px !important; } .d { background: #E4EEF2; padding-bottom: 16px !important; }
+    .n:not(.k) ~ .n { border-top: 3px solid var(--ground); }
+  }
+</style>
+</head>
+<body>
+<section class="sec"><div class="wrap">
+  <div class="head">
+    <div class="words">
+      <h2 class="t">Know your household is covered</h2>
+      <p class="p">Four worries a plan puts to rest.</p>
+    </div>
+    <div class="fam"><img src="../../02-order/img/family-cut.png" alt="The Sanchez family: Mia, Michael, Maria and Leo"></div>
+  </div>
+  <div class="two card">
+    <div class="k n"><i class="moon"></i>At 2 a.m.</div><div class="k d"><i class="sun"></i>In Claryo</div>
+    <div class="n">“Payday was Friday. Where did it go?”</div><div class="d" style="--c:var(--purple)"><i class="mk">✓</i>Every job you gave it, before it arrived.</div>
+    <div class="n">“If I lost my job, how long do we have?”</div><div class="d" style="--c:var(--teal)"><i class="mk">✓</i>The months of expenses your emergency fund holds.</div>
+    <div class="n">“Would they be all right without me?”</div><div class="d" style="--c:var(--peri)"><i class="mk">✓</i>The years your life coverage funds, against your goal.</div>
+    <div class="n">“Will I ever get to stop working?”</div><div class="d" style="--c:var(--amber)"><i class="mk">✓</i>The days of each month your portfolio pays for.</div>
+  </div>
+  <div class="dl mid">
+      <h3>Start with your next paycheck</h3>
+      <p><b>₱999, paid once.</b> No subscription, no in-app purchases, every feature open.</p>
+      <div class="badges"><img src="../../../../assets/badges/app-store.svg" alt="Download on the App Store"><img src="../img/google-play-trim.png" alt="Get it on Google Play"></div>
+    </div>
+</div></section>
+</body>
+</html>

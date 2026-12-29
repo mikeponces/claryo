@@ -1,0 +1,24 @@
+{
+  "title": "Mockup 3 · The drilldown pages",
+  "note": "Three ways to show five pages from behind the tabs: a paycheck's plan, consumer debt, life coverage, projected wealth, and the portfolio's core and satellites. Each as a 1280 by 800 desktop window and a 390 by 844 phone. Every word here is Claude's placeholder, for the copy pass. The pictures are stand-ins from runs 9 and 10.",
+  "ways": [
+    {
+      "key": "a",
+      "label": "A · Five in a row",
+      "says": "All five side by side in the app's order, each under its pillar and its question. Each screen fades out at the foot, because the page goes on. Nothing moves. On a phone the row is swiped sideways inside the section.",
+      "tag": "Approved 2026-12-29"
+    },
+    {
+      "key": "b",
+      "label": "B · One at a time",
+      "says": "The five questions as a list beside one iPhone. It turns by itself through the five, and the open question shows one line about its page. A tap on a question jumps there. The pictures are large enough to read.",
+      "desktop": "?at=1",
+      "phone": "?at=2"
+    },
+    {
+      "key": "c",
+      "label": "C · The paycheck leads",
+      "says": "The plan page stands large with its words, because Claryo is a paycheck system. The other four stand beside it, smaller, two by two. Nothing moves, and all five are on screen at once."
+    }
+  ]
+}

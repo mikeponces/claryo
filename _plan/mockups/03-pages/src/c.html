@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mockup 3 · C · The paycheck leads</title>
+<link rel="stylesheet" href="../../shared/mock.css">
+<link rel="stylesheet" href="pages.css">
+<style>
+  .sec { display: grid; grid-template-columns: 524px 1fr; column-gap: 44px; align-items: start; }
+  /* The plan page leads, large, because Claryo is a paycheck system. The other four stand beside it. */
+  .lead { display: grid; grid-template-columns: 1fr 288px; column-gap: 24px; align-items: start; }
+  .lead .q { font-size: 23px; margin-top: 22px; } .lead .says { margin-top: 8px; }
+  .lead .blk { margin-top: 26px; }
+  .four { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 24px; }
+  .four .pg { grid-template-columns: 132px 1fr; column-gap: 16px; row-gap: 0; align-items: start; align-content: start; }
+  .four .scr { grid-row: 1 / span 3; margin: 0; border-radius: 18px 18px 0 0; }
+  .four .blk { margin-top: 18px; } .four .q { margin-top: 8px; font-size: 16.5px; } .four .says { margin-top: 6px; font-size: 13.5px; }
+  @media (max-width: 720px) {
+    .sec { grid-template-columns: 1fr; row-gap: 28px; }
+    .lead { grid-template-columns: 1fr; }
+    .lead .pg { margin-top: 0; } .lead .scr { width: 264px; margin: 18px auto 0; }
+    .four { gap: 22px 12px; }
+    .four .pg { grid-template-columns: 1fr; row-gap: 6px; }
+    .four .scr { grid-row: auto; order: 3; margin-top: 6px; }
+    .four .blk { margin-top: 0; } .four .q { margin-top: 0; font-size: 15px; } .four .says { display: none; }
+  }
+</style>
+</head>
+<body>
+<section class="sec">
+  <div class="lead">
+    <div>
+      <h2 class="t">A page for every question</h2>
+      <p class="p">Every place on a tab opens. Five of the pages behind them.</p>
+      <a class="pg" href="#" style="row-gap:0"><span class="blk budget">Budget</span><span class="q">Where does this paycheck go?</span><span class="says">Each paycheck flows to Save, Repay, Spend, Earmark and Invest. Tick each one as you move the money.</span></a>
+    </div>
+    <span class="scr" style="margin:0"><img src="../img/plan.webp" alt="A paycheck's plan: the gate and its five flows"></span>
+  </div>
+  <div class="four">
+    <a class="pg" href="#"><span class="scr"><img src="../img/debt.webp" alt="Consumer debt: every debt in one hole"></span><span class="blk cash">Cash Flow</span><span class="q">What is the fastest way out of debt?</span><span class="says">Every debt in one hole, sorted by size and cost.</span></a>
+    <a class="pg" href="#"><span class="scr"><img src="../img/life.webp" alt="Life coverage: the years it funds"></span><span class="blk protect">Protection</span><span class="q">How long is my family covered?</span><span class="says">Year by year, how far coverage and savings carry them.</span></a>
+    <a class="pg" href="#"><span class="scr"><img src="../img/wealth.webp" alt="Projected wealth: four trees, ten years apart"></span><span class="blk growth">Growth</span><span class="q">What will this be worth?</span><span class="says">Change one setting and the trees change with it.</span></a>
+    <a class="pg" href="#"><span class="scr"><img src="../img/core.webp" alt="The investment portfolio: a core and its satellites"></span><span class="blk growth">Growth</span><span class="q">What holds my portfolio together?</span><span class="says">A core you rely on, and the satellites around it.</span></a>
+  </div>
+</section>
+</body>
+</html>

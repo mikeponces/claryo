@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mockup 2 · A · The household and the app's card</title>
+<link rel="stylesheet" href="../../shared/mock.css">
+<style>
+  .sec { display: grid; grid-template-columns: 0.92fr 1fr; column-gap: 64px; align-items: center; }
+  .tile { margin-top: 28px; max-width: 430px; }
+  .card { background: #fff; border-radius: 30px; padding: 24px 28px 14px; box-shadow: 0 0 0 1px rgba(27, 24, 48, 0.06), 0 18px 40px -16px rgba(27, 24, 48, 0.22); }
+  .card header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .card h3 { margin: 0; font-weight: 800; font-size: 22px; letter-spacing: -0.02em; }
+  .dots { display: flex; gap: 7px; } .dots i { width: 11px; height: 11px; border-radius: 50%; border: 2.5px solid; } .dots .f { background: currentColor; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { position: relative; }
+  li a { display: grid; grid-template-columns: 30px 1fr auto 98px 14px; column-gap: 14px; align-items: center; min-height: 62px; }
+  li + li::before { content: ""; position: absolute; left: 14px; top: -15px; height: 30px; width: 2px; background: #D5DCE3; }
+  .n { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
+  .blk { justify-self: start; height: 26px; padding: 0 10px; font-size: 13px; border-radius: 7px; box-shadow: none; }
+  .go { color: #8A8799; font-size: 20px; }
+  @media (max-width: 720px) {
+    .sec { grid-template-columns: 1fr; row-gap: 24px; }
+    .tile { margin-top: 20px; max-width: none; }
+    .card { border-radius: 26px; padding: 18px 16px 8px; }
+    li a { grid-template-columns: 30px 1fr auto; column-gap: 12px; min-height: 58px; }
+    .n { font-size: 15.5px; } .blk, .go { display: none; }
+  }
+</style>
+</head>
+<body>
+<section class="sec">
+  <div>
+    <h2 class="t">Built for breadwinners</h2>
+    <p class="p">You carry financial responsibility for a household, on one income or two. People depend on that income, and it is limited, so none of it can be left to chance. You decide where each paycheck goes before it arrives.</p>
+    <div class="tile"><img src="../../01-opening/img/family.webp" alt="The Sanchez family: Mia, Michael, Maria and Leo"></div>
+  </div>
+  <div class="card">
+    <header><h3>First things first</h3><span class="dots" aria-hidden="true"><i class="f" style="color:var(--purple)"></i><i style="color:var(--teal)"></i><i class="f" style="color:var(--teal)"></i><i style="color:var(--peri)"></i><i class="f" style="color:var(--amber)"></i><i style="color:var(--amber)"></i></span></header>
+    <ol>
+      <li style="--c:var(--purple)"><a href="#"><span class="m">✓</span><span class="n">Give every dollar a job</span><span class="fig"><b>Planned</b></span><span class="blk budget">Budget</span><span class="go">›</span></a></li>
+      <li><a href="#"><span class="m ring"></span><span class="n">Clear consumer debt</span><span class="fig"><b>1.2</b>months of income</span><span class="blk cash">Cash Flow</span><span class="go">›</span></a></li>
+      <li style="--c:var(--teal)"><a href="#"><span class="m">✓</span><span class="n">Hold 3 to 6 months of cash</span><span class="fig"><b>6.0</b>months held</span><span class="blk cash">Cash Flow</span><span class="go">›</span></a></li>
+      <li style="--c:var(--red); --p:80"><a href="#"><span class="m part"></span><span class="n">Cover your household</span><span class="fig"><b>12</b>of 15 years</span><span class="blk protect">Protection</span><span class="go">›</span></a></li>
+      <li style="--c:var(--amber)"><a href="#"><span class="m">✓</span><span class="n">Invest 15% of your income</span><span class="fig"><b>18.8%</b></span><span class="blk growth">Growth</span><span class="go">›</span></a></li>
+      <li style="--c:var(--amber); --p:20"><a href="#"><span class="m part"></span><span class="n">Let assets pay the bills</span><span class="fig"><b>6</b>of 30 days</span><span class="blk growth">Growth</span><span class="go">›</span></a></li>
+    </ol>
+  </div>
+</section>
+</body>
+</html>

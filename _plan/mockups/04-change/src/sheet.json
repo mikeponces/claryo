@@ -1,0 +1,9 @@
+{
+  "title": "Mockup 4 · What changes, then the download",
+  "note": "Three ways to make the emotional close: the worries a plan puts to rest, then the download with the price, 999 pesos, paid once. Each as a 1280 by 800 desktop window and a 390 by 844 phone. Every word is Claude's placeholder, drawn from the philosophy's own lines. The store badges are the stores' official artwork.",
+  "ways": [
+    {"key": "a", "label": "A · Worries, crossed off", "says": "Each worry stands struck through, with what replaces it under a green check, the app's own mark for done. The download sits beside the list in one white card."},
+    {"key": "b", "label": "B · Without a plan, with Claryo", "says": "One white card, two columns: the worry on the left, what replaces it on the right. It echoes today's Where did it go against Where will it go. The download is centred under it."},
+    {"key": "c", "label": "C · The household, at rest", "tag": "Claude's pick", "says": "The page turns to night. The family stands at rest in the middle, the four worries and what replaces them in a row under their feet, each on its pillar's colour, and the download on the same sky. The household is the reason, so they close the page."}
+  ]
+}

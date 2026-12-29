@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mockup 3 · B · One at a time</title>
+<link rel="stylesheet" href="../../shared/mock.css">
+<link rel="stylesheet" href="pages.css">
+<style>
+  .sec { display: grid; grid-template-columns: minmax(0, 520px) 300px; justify-content: center; column-gap: 88px; align-items: center; }
+  .list { margin-top: 26px; display: grid; }
+  .list button { all: unset; cursor: pointer; display: grid; grid-template-columns: 96px 1fr; column-gap: 16px; align-items: start; padding: 15px 0; border-top: 1px solid var(--line); }
+  .list button:last-child { border-bottom: 1px solid var(--line); }
+  .list .blk { justify-self: start; height: 26px; padding: 0 10px; font-size: 13px; border-radius: 7px; box-shadow: none; opacity: 0.45; transition: opacity 300ms var(--inout); }
+  .list .q { color: #8A8799; transition: color 300ms var(--inout); }
+  .list .says { grid-column: 2; max-height: 0; overflow: hidden; opacity: 0; transition: max-height 300ms var(--inout), opacity 300ms var(--inout), margin 300ms var(--inout); }
+  .list .on .blk { opacity: 1; } .list .on .q { color: var(--ink); }
+  .list .on .says { max-height: 4.5em; opacity: 1; margin-top: 5px; }
+
+  .iphone { position: relative; padding: 3.3%; border-radius: 17.6% / 8.3%; background: linear-gradient(140deg, #4A4A50, #1A1A1D 38%, #2C2C31 70%, #3E3E44); box-shadow: 0 0 0 1px #0B0B0D, inset 0 0 0 1.5px rgba(255, 255, 255, 0.22), 0 34px 60px -20px rgba(27, 24, 48, 0.5); }
+  .iphone::before, .iphone::after { content: ""; position: absolute; width: 1.2%; border-radius: 2px; }
+  .iphone::before { left: -1.2%; top: 17%; height: 24%; background: linear-gradient(#2C2C31, #2C2C31) 0 0 / 100% 15% no-repeat, linear-gradient(#2C2C31, #2C2C31) 0 40% / 100% 30% no-repeat, linear-gradient(#2C2C31, #2C2C31) 0 100% / 100% 30% no-repeat; }
+  .iphone::after { right: -1.2%; top: 27%; height: 12%; background: #2C2C31; }
+  .screen { position: relative; aspect-ratio: 390 / 844; border-radius: 14.4% / 6.65%; overflow: hidden; background: #000; }
+  .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity 300ms var(--inout); }
+  .shot.on { opacity: 1; }
+  .island { position: absolute; z-index: 3; top: 1.35%; left: 50%; width: 31%; height: 4.1%; transform: translateX(-50%); border-radius: 999px; background: #000; }
+
+  @media (max-width: 720px) {
+    .sec { grid-template-columns: 1fr; row-gap: 26px; }
+    .iphone { width: 250px; margin: 0 auto; order: 2; }
+    .list { margin-top: 18px; }
+    .list button { grid-template-columns: 84px 1fr; column-gap: 12px; padding: 12px 0; }
+    .q { font-size: 16.5px; }
+  }
+</style>
+</head>
+<body>
+<section class="sec">
+  <div>
+    <h2 class="t">A page for every question</h2>
+    <p class="p">Every place on a tab opens. Five of the pages behind them.</p>
+    <div class="list" id="list">
+      <button class="on"><span class="blk budget">Budget</span><span class="q">Where does this paycheck go?</span><span class="says">Each paycheck flows to Save, Repay, Spend, Earmark and Invest. Tick each one as you move the money.</span></button>
+      <button><span class="blk cash">Cash Flow</span><span class="q">What is the fastest way out of debt?</span><span class="says">Every debt in one hole, sorted by size and cost. Claryo names the one to pay off first.</span></button>
+      <button><span class="blk protect">Protection</span><span class="q">How long is my family covered?</span><span class="says">Year by year, how far your coverage and savings would carry them.</span></button>
+      <button><span class="blk growth">Growth</span><span class="q">What will this be worth?</span><span class="says">Change one setting and the trees change with it.</span></button>
+      <button><span class="blk growth">Growth</span><span class="q">What holds my portfolio together?</span><span class="says">A core you rely on, and the satellites around it.</span></button>
+    </div>
+  </div>
+  <div class="iphone">
+    <div class="screen" id="stage">
+      <img class="shot on" src="../img/plan.webp" alt="A paycheck's plan: the gate and its five flows">
+      <img class="shot" src="../img/debt.webp" alt="Consumer debt: every debt in one hole">
+      <img class="shot" src="../img/life.webp" alt="Life coverage: the years it funds">
+      <img class="shot" src="../img/wealth.webp" alt="Projected wealth: four trees, ten years apart">
+      <img class="shot" src="../img/core.webp" alt="The investment portfolio: a core and its satellites">
+      <span class="island"></span>
+    </div>
+  </div>
+</section>
+<script>
+  // Mockup only: turns by itself, 4.2s a page; a tap on a question jumps there.
+  (function () {
+    var shots = document.querySelectorAll('#stage .shot'), rows = document.querySelectorAll('#list button');
+    var at = 0, timer;
+    function show(n) { at = n % rows.length; shots.forEach(function (s, k) { s.classList.toggle('on', k === at); }); rows.forEach(function (r, k) { r.classList.toggle('on', k === at); }); }
+    function play() { clearInterval(timer); timer = setInterval(function () { show(at + 1); }, 4200); }
+    rows.forEach(function (r, k) { r.addEventListener('click', function () { show(k); play(); }); });
+    var q = new URLSearchParams(location.search).get('at');
+    if (q !== null) show(+q); else if (matchMedia('(prefers-reduced-motion: no-preference)').matches) play();
+  })();
+</script>
+</body>
+</html>

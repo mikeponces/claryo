@@ -1,0 +1,9 @@
+{
+  "title": "Mockup 1 · The landing page's opening",
+  "note": "Three ways to open the page, each as a 1280 by 800 desktop window and a 390 by 844 phone. The pictures are the app's own, from the runs' folders. The words are today's hero copy, unchanged.",
+  "ways": [
+    {"key": "a", "label": "A · The household first", "says": "The family stands on Home's sky with no phone round them. Under them is the app's own card, First things first: six steps in order, each a link to its part of the page."},
+    {"key": "b", "label": "B · The app, turning", "tag": "Approved 2026-12-29", "says": "One iPhone, and the logo's blocks beside it in the logo's own order: Growth, Protection, Cash Flow, Budget, with Home apart. It starts on Home and climbs from Budget to Growth by itself, and the page takes each tab's sky. A tap on a block jumps there.", "desktop": "?at=0", "phone": "?at=3"},
+    {"key": "c", "label": "C · All five, side by side", "says": "Home in the middle with the four tabs round it, all at once on the site's plain ground. Nothing moves."}
+  ]
+}

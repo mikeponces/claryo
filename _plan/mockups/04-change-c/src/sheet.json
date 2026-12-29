@@ -1,0 +1,11 @@
+{
+  "title": "Mockup 4 · The table with other pictures, and the household at the download",
+  "note": "The founder picked B2's table and B3's download, asked for pictures that are not the dashboards, and named the household: dad, mom, a small child, a bigger child, one grandparent and one dog. Three kinds of picture for the rows. The download is the same in all three. Each as a 1280 wide desktop window and a 390 wide phone. Words: Abby's. Pictures: stand-ins cut from the run sheets.",
+  "desktop_h": 990,
+  "phone_h": 1180,
+  "ways": [
+    {"key": "p1", "label": "P1 · The household", "says": "Each worry gets the face it belongs to: dad at payday, mom for the months you could last, the children for who you protect, grandmother for the day work stops. The same six stand at the download."},
+    {"key": "p2", "label": "P2 · One thing from each place", "says": "One drawn thing in place of a whole dashboard: the paycheck's gate and its flows, the emergency fund's pool, the house, the tree."},
+    {"key": "p3", "label": "P3 · The figure itself", "says": "The picture is the number the answer talks about, in its own unit: planned, months, years, days. These are the sample household's figures."}
+  ]
+}

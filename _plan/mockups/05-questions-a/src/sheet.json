@@ -1,0 +1,10 @@
+{
+  "title": "Mockup 5 · Way A, built better",
+  "note": "The founder picked way A, one list with the price first, and left the door open to a better build. Two builds. In both the price answer now leads with the figure, and there is a way to ask what the list leaves out. Each as a 1280 wide desktop window and a 390 wide phone. The six answers are today's site, word for word; the price answer is Abby's, with its four facts lifted out into ticks.",
+  "desktop_h": 860,
+  "phone_h": 1100,
+  "ways": [
+    {"key": "a1", "label": "A1 · The list, finished", "says": "The same list on the page's own ground. The price answer opens on the figure with its four facts beside it. The empty space under the heading becomes a way to write to us."},
+    {"key": "a2", "label": "A2 · The list in one panel", "says": "The list sits in one white panel with hairline rows, the way the app holds its own rows, with the heading centred above it. The way to write to us sits under the panel."}
+  ]
+}

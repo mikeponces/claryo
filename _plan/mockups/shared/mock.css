@@ -1,0 +1,78 @@
+/* MOCKUP ONLY. Not site code. Pictures are the app's own renders from docs/runs. */
+@font-face { font-family: Figtree; font-weight: 400; src: url(../../../assets/fonts/Figtree-Regular.woff2) format('woff2'); }
+@font-face { font-family: Figtree; font-weight: 500; src: url(../../../assets/fonts/Figtree-Medium.woff2) format('woff2'); }
+@font-face { font-family: Figtree; font-weight: 600; src: url(../../../assets/fonts/Figtree-SemiBold.woff2) format('woff2'); }
+@font-face { font-family: Figtree; font-weight: 700; src: url(../../../assets/fonts/Figtree-Bold.woff2) format('woff2'); }
+@font-face { font-family: Figtree; font-weight: 800; src: url(../../../assets/fonts/Figtree-ExtraBold.woff2) format('woff2'); }
+
+:root {
+  --ground: #F5F2F8; --ink: #1B1830; --muted: #5E5A70; --card: #FFFFFF;
+  --line: rgba(27, 24, 48, 0.12);
+  --purple: #7B6BAE; --teal: #4DB6AC; --peri: #7986CB; --amber: #FFB74D; --red: #CF2A2A;
+  --tag: #14202B;
+  --inout: cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: Figtree, system-ui, sans-serif; color: var(--ink); background: var(--ground); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+/* Header: the logo's blocks are the navigation. */
+.top { position: relative; z-index: 5; height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; max-width: 1240px; margin: 0 auto; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; letter-spacing: -0.02em; }
+.brand img { width: 30px; height: 30px; border-radius: 8px; }
+.nav { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; }
+.nav .plain { padding: 0 8px; color: var(--ink); }
+.blk { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 9px; color: #fff; font-weight: 700; font-size: 14.5px; box-shadow: 0 2px 6px rgba(27, 24, 48, 0.14); }
+.blk.budget { background: var(--purple); } .blk.cash { background: var(--teal); }
+.blk.protect { background: var(--peri); } .blk.growth { background: var(--amber); }
+.blk.home { background: #fff; color: var(--ink); }
+
+/* Words */
+.eyebrow { margin: 0 0 14px; font-weight: 700; font-size: 14px; letter-spacing: 0.02em; color: var(--muted); }
+h1 { margin: 0; font-weight: 800; font-size: 62px; line-height: 1.02; letter-spacing: -0.035em; }
+.lead { margin: 20px 0 28px; font-size: 19px; line-height: 1.45; color: #3D3A50; max-width: 30em; }
+.notify { display: inline-flex; align-items: center; gap: 12px; height: 54px; padding: 0 22px 0 8px; border-radius: 27px; background: var(--tag); color: #fff; font-weight: 700; font-size: 16px; }
+.notify i { width: 38px; height: 38px; border-radius: 50%; background: rgba(255, 255, 255, 0.14); display: grid; place-items: center; font-style: normal; }
+
+/* A real tab, as the app draws it */
+.phone { border-radius: 13.5% / 6.2%; overflow: hidden; box-shadow: 0 0 0 1px rgba(27, 24, 48, 0.10), 0 24px 48px -12px rgba(27, 24, 48, 0.28); background: #fff; aspect-ratio: 780 / 1688; }
+.phone img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 720px) {
+  .top { padding: 0 16px; }
+  .nav .blk { display: none; }
+  h1 { font-size: 40px; }
+  .lead { font-size: 17px; margin: 14px 0 20px; }
+  .notify { height: 50px; font-size: 15px; }
+}
+
+/* A section under the opening, on the site's plain ground. */
+.sec { max-width: 1240px; margin: 0 auto; padding: 56px 32px; }
+.t { margin: 0; font-weight: 800; font-size: 44px; line-height: 1.05; letter-spacing: -0.03em; }
+.p { margin: 16px 0 0; font-size: 18px; line-height: 1.5; color: #3D3A50; max-width: 29em; }
+.tile { border-radius: 28px; overflow: hidden; box-shadow: 0 0 0 1px rgba(27, 24, 48, 0.06), 0 18px 40px -18px rgba(27, 24, 48, 0.25); }
+.tile img { width: 100%; }
+
+/* Home's step marks: done, not started (red), part way. */
+.m { flex: none; position: relative; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; font-weight: 800; font-size: 15px; }
+.m.ring { background: transparent; border: 5px solid var(--red); }
+.m.part { background: conic-gradient(var(--c) calc(var(--p) * 1%), color-mix(in srgb, var(--c) 22%, #fff) 0); }
+.m.part::after { content: ""; width: 18px; height: 18px; border-radius: 50%; background: var(--hole, #fff); }
+.fig { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.fig b { font-weight: 800; font-size: 19px; color: var(--ink); letter-spacing: -0.03em; margin-right: 3px; }
+
+@media (max-width: 720px) {
+  .sec { padding: 36px 16px; }
+  .t { font-size: 32px; }
+  .p { font-size: 16.5px; }
+}
+
+/* The download: the stores' own badges, a price line over them. */
+.dl h3 { margin: 0; font-weight: 800; font-size: 30px; letter-spacing: -0.025em; line-height: 1.1; }
+.dl p { margin: 10px 0 18px; font-size: 17px; line-height: 1.45; }
+.dl p b { font-weight: 800; }
+.badges { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.badges img { height: 46px; width: auto; }
+.tick { flex: none; width: 26px; height: 26px; border-radius: 50%; background: #1FA971; color: #fff; display: inline-grid; place-items: center; font-size: 14px; font-weight: 800; }

@@ -1,0 +1,22 @@
+{
+  "title": "Mockup 2 · Under the opening: the household and the order",
+  "note": "Three ways to draw the section right under the opening, each as a 1280 by 800 desktop window and a 390 by 844 phone. The heading and paragraph are today's Built for breadwinners words, unchanged. The steps and their figures are Home's own.",
+  "ways": [
+    {
+      "key": "a",
+      "label": "A · The family and the app's card",
+      "says": "The family on the left under the words. On the right, Home's own card as the app draws it: six steps down a line, each with its figure and its tab's block. Each step is a link to its part of the page."
+    },
+    {
+      "key": "b",
+      "label": "B · The household stands on the logo",
+      "says": "The family on top, the logo's four blocks under them like floors, numbered from the bottom. Each block's steps sit beside it. It says in one picture that the logo is the order, and each block is a door to its part of the page."
+    },
+    {
+      "key": "c",
+      "label": "C · A path across",
+      "says": "Words and the family side by side, then the six steps in one line across the page, left to right. The family stands free on the page's ground, with no box, close beside the words and with their feet on the card. On a phone it folds into the same list as A.",
+      "tag": "Approved 2026-12-29"
+    }
+  ]
+}

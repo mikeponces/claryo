@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mockup 1 · A · The household first</title>
+<link rel="stylesheet" href="../../shared/mock.css">
+<style>
+  .sky { background: linear-gradient(#B0D0E4 0%, #C6DCE8 46%, #D6E6EE 74%, var(--ground) 100%); padding-bottom: 56px; overflow: hidden; }
+  .hero { max-width: 1240px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: 1.02fr 0.98fr; align-items: end; column-gap: 24px; }
+  .words { align-self: center; padding: 28px 0 40px; }
+  .family { position: relative; justify-self: center; width: 100%; max-width: 540px; margin-bottom: -6px; }
+  .family::before { content: ""; position: absolute; inset: -16% -18% 0; background: radial-gradient(ellipse 50% 50% at 50% 52%, rgba(255, 249, 236, 0.9), rgba(255, 249, 236, 0.5) 45%, rgba(255, 249, 236, 0) 100%); }
+  .family img { position: relative; width: 100%;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent), linear-gradient(transparent, #000 2.5%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent), linear-gradient(transparent, #000 2.5%); mask-composite: intersect; }
+
+  /* The app's own card, "First things first": the page's table of contents. */
+  .steps { position: relative; z-index: 2; grid-column: 1 / -1; background: rgba(250, 253, 255, 0.94); border-radius: 30px; padding: 22px 28px 24px; box-shadow: 0 0 0 1px rgba(27, 24, 48, 0.06), 0 18px 40px -16px rgba(27, 24, 48, 0.22); }
+  .steps header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .steps h2 { margin: 0; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
+  .dots { display: flex; gap: 7px; }
+  .dots i { width: 11px; height: 11px; border-radius: 50%; border: 2.5px solid; }
+  .dots .f { background: currentColor; }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; }
+  li { position: relative; padding: 0 14px 0 0; }
+  li a { display: block; }
+  li::before { content: ""; position: absolute; left: 34px; right: 0; top: 16px; height: 2px; background: #D5DCE3; }
+  li:last-child::before { display: none; }
+  .m { position: relative; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; font-weight: 800; font-size: 17px; box-shadow: 0 0 0 4px #FAFDFF; }
+  .m.ring { background: #FAFDFF; border: 5px solid var(--red); }
+  .m.part { background: conic-gradient(var(--c) calc(var(--p) * 1%), color-mix(in srgb, var(--c) 22%, #fff) 0); }
+  .m.part::after { content: ""; width: 20px; height: 20px; border-radius: 50%; background: #FAFDFF; }
+  .n { margin: 12px 0 4px; min-height: 2.5em; font-weight: 700; font-size: 15.5px; line-height: 1.25; letter-spacing: -0.01em; }
+  .v { font-size: 14px; color: var(--muted); }
+  .v b { font-weight: 800; font-size: 22px; color: var(--ink); letter-spacing: -0.03em; margin-right: 3px; }
+  .w { margin-top: 8px; display: inline-flex; height: 22px; align-items: center; padding: 0 9px; border-radius: 6px; font-size: 12px; font-weight: 700; color: #fff; background: var(--c); }
+
+  @media (max-width: 720px) {
+    .sky { padding-bottom: 28px; }
+    .hero { grid-template-columns: 1fr; padding: 0 16px; }
+    .words { padding: 12px 0 4px; }
+    .family { max-width: 330px; }
+    .steps { border-radius: 26px; padding: 18px 18px 8px; }
+    ol { grid-template-columns: 1fr; }
+    li { display: block; padding: 0 0 14px; }
+    li a { display: grid; grid-template-columns: 34px 1fr auto; column-gap: 12px; align-items: center; }
+    li::before { left: 16px; right: auto; top: 34px; bottom: 0; width: 2px; height: auto; }
+    .n { margin: 0; min-height: 0; }
+    .v { text-align: right; }
+    .v b { font-size: 17px; }
+    .w { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="sky">
+  <div class="top">
+    <a class="brand" href="#"><img src="../../../../assets/icon-512.png" alt="">Claryo</a>
+    <nav class="nav">
+      <a class="blk budget" href="#">Budget</a><a class="blk cash" href="#">Cash Flow</a><a class="blk protect" href="#">Protection</a><a class="blk growth" href="#">Growth</a>
+      <a class="plain" href="#">Learn</a><a class="plain" href="#">Support</a>
+    </nav>
+  </div>
+
+  <div class="hero">
+    <div class="words">
+      <p class="eyebrow">The breadwinner's paycheck system</p>
+      <h1>Plan your paycheck. Secure your future.</h1>
+      <p class="lead">Have a plan before payday arrives. Then build these pillars in order: cash reserves, protection, growth.</p>
+      <a class="notify" href="#"><i>✉</i>Email me when Claryo launches</a>
+    </div>
+
+    <div class="family"><img src="../img/family.webp" alt="The Sanchez family: Mia, Michael, Maria and Leo"></div>
+
+    <section class="steps">
+      <header>
+        <h2>First things first</h2>
+        <span class="dots" aria-hidden="true">
+          <i class="f" style="color:var(--purple)"></i><i style="color:var(--teal)"></i><i class="f" style="color:var(--teal)"></i><i style="color:var(--peri)"></i><i class="f" style="color:var(--amber)"></i><i style="color:var(--amber)"></i>
+        </span>
+      </header>
+      <ol>
+        <li style="--c:var(--purple)"><a href="#"><span class="m">✓</span><p class="n">Give every dollar a job</p><p class="v" style="margin:0"><b>Planned</b></p><span class="w">Budget</span></a></li>
+        <li style="--c:var(--teal)"><a href="#"><span class="m ring"></span><p class="n">Clear consumer debt</p><p class="v" style="margin:0"><b>1.2</b>months of income</p><span class="w">Cash Flow</span></a></li>
+        <li style="--c:var(--teal)"><a href="#"><span class="m">✓</span><p class="n">Hold 3 to 6 months of cash</p><p class="v" style="margin:0"><b>6.0</b>months held</p><span class="w">Cash Flow</span></a></li>
+        <li style="--c:var(--red); --p:80"><a href="#"><span class="m part"></span><p class="n">Cover your household</p><p class="v" style="margin:0"><b>12</b>of 15 years</p><span class="w" style="background:var(--peri)">Protection</span></a></li>
+        <li style="--c:var(--amber)"><a href="#"><span class="m">✓</span><p class="n">Invest 15% of your income</p><p class="v" style="margin:0"><b>18.8%</b></p><span class="w">Growth</span></a></li>
+        <li style="--c:var(--amber); --p:20"><a href="#"><span class="m part"></span><p class="n">Let assets pay the bills</p><p class="v" style="margin:0"><b>6</b>of 30 days</p><span class="w">Growth</span></a></li>
+      </ol>
+    </section>
+  </div>
+</div>
+</body>
+</html>

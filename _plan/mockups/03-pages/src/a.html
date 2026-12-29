@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mockup 3 · A · Five in a row</title>
+<link rel="stylesheet" href="../../shared/mock.css">
+<link rel="stylesheet" href="pages.css">
+<style>
+  .head { text-align: center; } .head .p { margin-left: auto; margin-right: auto; }
+  .row { margin-top: 34px; display: grid; grid-template-columns: repeat(5, 1fr); column-gap: 22px; align-items: start; }
+  .q { min-height: 2.5em; }
+  @media (max-width: 720px) {
+    .head { text-align: left; }
+    /* a swipe row inside the section; the page itself never scrolls sideways */
+    .row { margin: 22px -16px 0; padding: 0 16px; grid-template-columns: repeat(5, 236px); column-gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .row > * { scroll-snap-align: start; scroll-margin-left: 16px; }
+  }
+</style>
+</head>
+<body>
+<section class="sec">
+  <div class="head">
+    <h2 class="t">A page for every question</h2>
+    <p class="p">Every place on a tab opens. Five of the pages behind them.</p>
+  </div>
+  <div class="row">
+    <a class="pg" href="#"><span class="blk budget">Budget</span><span class="q">Where does this paycheck go?</span><span class="scr"><img src="../img/plan.webp" alt="A paycheck's plan: the gate and its five flows"></span></a>
+    <a class="pg" href="#"><span class="blk cash">Cash Flow</span><span class="q">How many months could we last?</span><span class="scr"><img src="../img/fund.webp" alt="Emergency Fund: a pool with a gauge marked in months"></span></a>
+    <a class="pg" href="#"><span class="blk protect">Protection</span><span class="q">How long is my family covered?</span><span class="scr"><img src="../img/life.webp" alt="Life coverage: the years it funds"></span></a>
+    <a class="pg" href="#"><span class="blk growth">Growth</span><span class="q">What will this be worth?</span><span class="scr"><img src="../img/wealth.webp" alt="Projected wealth: four trees, ten years apart"></span></a>
+    <a class="pg" href="#"><span class="blk growth">Growth</span><span class="q">What holds my portfolio together?</span><span class="scr"><img src="../img/core.webp" alt="The investment portfolio: a core and its satellites"></span></a>
+  </div>
+</section>
+</body>
+</html>

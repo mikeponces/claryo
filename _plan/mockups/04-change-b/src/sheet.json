@@ -1,0 +1,11 @@
+{
+  "title": "Mockup 4 · Way B, with more personality",
+  "note": "The founder picked way B, the two columns, and asked for more personality. Three places to put it: in the table's two skies, in the app's own drawings, or in the download. Each as a 1280 wide desktop window and a 390 wide phone. The words are Abby's, her pick of three sets. The drawings are stand-ins cut from the run sheets.",
+  "desktop_h": 880,
+  "phone_h": 1180,
+  "ways": [
+    {"key": "b1", "label": "B1 · Night and day", "says": "The two columns become two skies. On the left the worry, as the thought that keeps a breadwinner awake. On the right the same household by day, each answer under its pillar's block. The family stands on the day side."},
+    {"key": "b2", "label": "B2 · The four places", "says": "Each row turns on its tab's own drawing: the land, the island, the house, the orchard. The worry sits on the left, the answer on the right under its pillar's name."},
+    {"key": "b3", "label": "B3 · The household at the door", "says": "The table stays as you picked it, with the pillar blocks for marks. The personality moves to the download: the family stands in it, on Home's sky, beside the price and the badges."}
+  ]
+}

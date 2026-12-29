@@ -1,0 +1,9 @@
+{
+  "title": "Mockup 5 · Questions, and the price",
+  "note": "Three ways to lay out the questions with the price, 999 pesos, paid once. Each as a 1280 by 800 desktop window and a 390 by 844 phone. The six questions and their answers are today's site, word for word. Only the price answer is new, and it is a placeholder.",
+  "ways": [
+    {"key": "a", "label": "A · One list, the price first", "says": "Today's pattern: one list of questions that open on a tap. The price is the first question and stands open, so it is read without a tap."},
+    {"key": "b", "label": "B · Everything open", "says": "The price in a strip across the top with its five facts. Under it every answer stands open in two columns, so nothing needs a tap. It is the longest of the three."},
+    {"key": "c", "label": "C · The price in its own card", "tag": "Claude's pick", "says": "The price leaves the list and stands in its own card under the heading: the figure large, its five facts under it. The other six questions open on a tap beside it, the first one standing open."}
+  ]
+}

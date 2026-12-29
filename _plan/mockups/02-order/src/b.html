@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mockup 2 · B · The household stands on the logo</title>
+<link rel="stylesheet" href="../../shared/mock.css">
+<style>
+  .sec { display: grid; grid-template-columns: 330px 1fr; column-gap: 56px; align-items: center; }
+  /* The family on top; the logo's four blocks under them, read from the bottom up. */
+  .tower { display: grid; grid-template-columns: 372px 1fr; column-gap: 26px; row-gap: 8px; align-items: center; }
+  .tile { border-radius: 28px 28px 14px 14px; }
+  .who { font-size: 15px; color: var(--muted); line-height: 1.4; }
+  .who b { display: block; font-weight: 800; font-size: 19px; color: var(--ink); letter-spacing: -0.02em; }
+  .floor { display: flex; align-items: center; gap: 14px; height: 78px; padding: 0 20px; border-radius: 16px; color: #fff; font-weight: 800; font-size: 25px; letter-spacing: -0.02em; box-shadow: 0 3px 10px rgba(27, 24, 48, 0.14); }
+  .floor i { flex: none; width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 255, 255, 0.9); color: var(--ink); font-style: normal; font-size: 15px; display: grid; place-items: center; }
+  .floor::after { content: "›"; margin-left: auto; width: 24px; height: 24px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; font-size: 17px; line-height: 1; padding-bottom: 2px; box-sizing: border-box; }
+  .does { display: grid; gap: 7px; --hole: var(--ground); }
+  .does span.r { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; letter-spacing: -0.01em; white-space: nowrap; }
+  .does .m { width: 24px; height: 24px; font-size: 12px; } .does .m.ring { border-width: 4px; } .does .m.part::after { width: 14px; height: 14px; }
+  .does .fig { margin-left: auto; } .does .fig b { font-size: 16px; }
+  @media (max-width: 720px) {
+    .sec { grid-template-columns: 1fr; row-gap: 24px; }
+    .tower { grid-template-columns: 132px 1fr; column-gap: 12px; row-gap: 8px; }
+    .tile { grid-column: 1 / -1; border-radius: 26px 26px 12px 12px; }
+    .who { display: none; }
+    .floor { height: 74px; padding: 0 12px; gap: 8px; font-size: 16.5px; border-radius: 14px; }
+    .floor i { width: 22px; height: 22px; font-size: 12px; } .floor::after { display: none; }
+    .does span.r { font-size: 13.5px; gap: 7px; flex-wrap: wrap; row-gap: 0; white-space: normal; }
+    .does .fig { margin-left: 31px; flex-basis: 100%; font-size: 12.5px; } .does .fig b { font-size: 13.5px; }
+    .does { gap: 5px; }
+  }
+</style>
+</head>
+<body>
+<section class="sec">
+  <div>
+    <h2 class="t">Built for breadwinners</h2>
+    <p class="p">You carry financial responsibility for a household, on one income or two. People depend on that income, and it is limited, so none of it can be left to chance. You decide where each paycheck goes before it arrives.</p>
+  </div>
+  <div class="tower">
+    <div class="tile"><img src="../../01-opening/img/family.webp" alt="The Sanchez family: Mia, Michael, Maria and Leo"></div>
+    <p class="who"><b>First things first</b>Your household stands on four blocks. Start at the bottom.</p>
+
+    <a class="floor" href="#" style="background:var(--amber)"><i>4</i>Growth</a>
+    <div class="does">
+      <span class="r" style="--c:var(--amber)"><span class="m">✓</span>Invest 15% of your income<span class="fig"><b>18.8%</b></span></span>
+      <span class="r" style="--c:var(--amber); --p:20"><span class="m part"></span>Let assets pay the bills<span class="fig"><b>6</b>of 30 days</span></span>
+    </div>
+
+    <a class="floor" href="#" style="background:var(--peri)"><i>3</i>Protection</a>
+    <div class="does">
+      <span class="r" style="--c:var(--red); --p:80"><span class="m part"></span>Cover your household<span class="fig"><b>12</b>of 15 years</span></span>
+    </div>
+
+    <a class="floor" href="#" style="background:var(--teal)"><i>2</i>Cash Flow</a>
+    <div class="does">
+      <span class="r"><span class="m ring"></span>Clear consumer debt<span class="fig"><b>1.2</b>months of income</span></span>
+      <span class="r" style="--c:var(--teal)"><span class="m">✓</span>Hold 3 to 6 months of cash<span class="fig"><b>6.0</b>months held</span></span>
+    </div>
+
+    <a class="floor" href="#" style="background:var(--purple)"><i>1</i>Budget</a>
+    <div class="does">
+      <span class="r" style="--c:var(--purple)"><span class="m">✓</span>Give every dollar a job<span class="fig"><b>Planned</b></span></span>
+    </div>
+  </div>
+</section>
+</body>
+</html>

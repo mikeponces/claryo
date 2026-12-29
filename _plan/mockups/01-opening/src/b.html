@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mockup 1 · B · The app, turning</title>
+<link rel="stylesheet" href="../../shared/mock.css">
+<style>
+  /* The page stands on the open tab's sky. */
+  .sky { position: relative; min-height: 800px; background-color: var(--s1); transition: background-color 400ms var(--inout); }
+  .sky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(245, 242, 248, 0) 30%, rgba(245, 242, 248, 0.55) 78%, var(--ground) 100%); pointer-events: none; }
+  .sky > * { position: relative; z-index: 2; }
+  .hero { max-width: 1240px; margin: 0 auto; padding: 10px 32px 0; display: grid; grid-template-columns: 1fr 322px 190px; column-gap: 40px; align-items: center; }
+
+  /* An iPhone's body round the app's own picture (founder, 2026-12-29). */
+  .iphone { position: relative; padding: 3.3%; border-radius: 17.6% / 8.3%; background: linear-gradient(140deg, #4A4A50, #1A1A1D 38%, #2C2C31 70%, #3E3E44); box-shadow: 0 0 0 1px #0B0B0D, inset 0 0 0 1.5px rgba(255, 255, 255, 0.22), 0 34px 60px -20px rgba(27, 24, 48, 0.5); }
+  .iphone::before, .iphone::after { content: ""; position: absolute; width: 1.2%; border-radius: 2px; }
+  .iphone::before { left: -1.2%; top: 17%; height: 24%; background: linear-gradient(#2C2C31, #2C2C31) 0 0 / 100% 15% no-repeat, linear-gradient(#2C2C31, #2C2C31) 0 40% / 100% 30% no-repeat, linear-gradient(#2C2C31, #2C2C31) 0 100% / 100% 30% no-repeat; }
+  .iphone::after { right: -1.2%; top: 27%; height: 12%; background: #2C2C31; }
+  .screen { position: relative; aspect-ratio: 390 / 844; border-radius: 14.4% / 6.65%; overflow: hidden; background: #000; container-type: inline-size; }
+  .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 300ms var(--inout); }
+  .shot.on { opacity: 1; }
+  .island { position: absolute; z-index: 3; top: 1.35%; left: 50%; width: 31%; height: 4.1%; transform: translateX(-50%); border-radius: 999px; background: #000; }
+  .status { position: absolute; z-index: 3; top: 2.05%; left: 0; right: 0; padding: 0 8.4% 0 12.6%; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 4.2cqw; letter-spacing: -0.01em; color: var(--ink); }
+  .status svg { height: 3.1cqw; width: auto; display: block; }
+
+  /* The blocks in the logo's own order, top to bottom. Home is not a block, so it stands apart. */
+  .stack { display: grid; gap: 9px; }
+  .stack button { all: unset; cursor: pointer; display: flex; align-items: center; justify-content: space-between; height: 44px; padding: 0 12px 0 16px; border-radius: 11px; color: #fff; font: 700 17px Figtree, sans-serif; box-shadow: 0 3px 8px rgba(27, 24, 48, 0.16); transition: transform 300ms var(--inout), background-color 300ms var(--inout); }
+  .stack button::after { content: "›"; width: 22px; height: 22px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; font-size: 16px; line-height: 1; padding-bottom: 2px; box-sizing: border-box; }
+  .stack .on { background: var(--tag) !important; transform: translateX(-10px); }
+  .stack .on::after { visibility: hidden; }
+  .stack .home { margin-top: 8px; width: 44px; padding: 0; justify-content: center; border-radius: 50%; background: #fff; color: var(--ink); }
+  .stack .home::after { display: none; }
+  .stack .home svg { width: 22px; height: 22px; }
+  .stack .home.on { color: #fff; transform: none; }
+  .says { margin: 14px 0 0; font-size: 14px; line-height: 1.4; color: #3D3A50; min-height: 4.2em; }
+
+  @media (max-width: 720px) {
+    .sky { min-height: 0; padding-bottom: 28px; }
+    .hero { grid-template-columns: 232px 1fr; column-gap: 14px; row-gap: 20px; padding: 8px 16px 0; }
+    .words { grid-column: 1 / -1; }
+    .stack { gap: 8px; }
+    .stack button { height: 36px; padding: 0 10px; font-size: 13.5px; border-radius: 9px; }
+    .stack button::after { display: none; }
+    .stack .on { transform: translateX(-6px); }
+    .stack .home { width: 36px; padding: 0; }
+    .stack .home svg { width: 19px; height: 19px; }
+    .says { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="sky" id="sky" style="--s1:#B9D6E7">
+  <div class="top">
+    <a class="brand" href="#"><img src="../../../../assets/icon-512.png" alt="">Claryo</a>
+    <nav class="nav"><a class="plain" href="#">Learn</a><a class="plain" href="#">Support</a></nav>
+  </div>
+
+  <div class="hero">
+    <div class="words">
+      <p class="eyebrow">The breadwinner's paycheck system</p>
+      <h1>Plan your paycheck. Secure your future.</h1>
+      <p class="lead">Have a plan before payday arrives. Then build these pillars in order: cash reserves, protection, growth.</p>
+      <a class="notify" href="#"><i>✉</i>Email me when Claryo launches</a>
+    </div>
+
+    <div class="iphone">
+      <div class="screen" id="stage">
+        <img class="shot" src="../img/growth.webp" alt="Growth: the orchard">
+        <img class="shot" src="../img/protect-red.webp" alt="Protection: three rings round the house">
+        <img class="shot" src="../img/cash.webp" alt="Cash Flow: income as a waterfall">
+        <img class="shot" src="../img/budget.webp" alt="Budget: the month as stepped land">
+        <img class="shot on" src="../img/home.webp" alt="Home: the household and its six steps">
+        <span class="island"></span>
+        <span class="status" aria-hidden="true">
+          <span>9:41</span>
+          <svg viewBox="0 0 66 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M31 2.2c2.6 0 5 1 6.800 2.700l-1.300 1.400a8 8 0 0 0-11 0l-1.300-1.400A9.900 9.900 0 0 1 31 2.200zm0 3.700c1.600 0 3 .6 4.100 1.600l-1.300 1.400a4.100 4.100 0 0 0-5.600 0l-1.300-1.400A6 6 0 0 1 31 5.900zm0 3.500c.700 0 1.300.3 1.800.700L31 12l-1.800-1.900c.500-.4 1.100-.7 1.800-.7z"/><rect x="43" y="0.500" width="20" height="11" rx="3.200" fill="none" stroke="currentColor" stroke-opacity="0.45"/><rect x="44.800" y="2.300" width="16.400" height="7.400" rx="1.800"/><rect x="64.300" y="4" width="1.700" height="4" rx="0.800" fill-opacity="0.45"/></svg>
+        </span>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="stack" id="stack">
+        <button style="background:var(--amber)" data-sky="#FFEBC8" data-says="The orchard. How many days of the month your portfolio already pays for.">Growth</button>
+        <button style="background:var(--peri)" data-sky="#C9CEEA" data-says="Three rings round the house. What gets through is what isn't covered yet.">Protection</button>
+        <button style="background:var(--teal)" data-sky="#BCE3DF" data-says="Income comes in as a waterfall. Each stream is as wide as its share.">Cash Flow</button>
+        <button style="background:var(--purple)" data-sky="#CEC7E1" data-says="The month as land. Every payday is a pool that fills as you move the money.">Budget</button>
+        <button class="home on" aria-label="Home" data-sky="#B9D6E7" data-says="Your household, and the six steps in the order that matters."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10.500 12 4l8 6.500V19a1 1 0 0 1-1 1h-4.500v-5.500h-5V20H5a1 1 0 0 1-1-1z"/></svg></button>
+      </div>
+      <p class="says" id="says">Your household, and the six steps in the order that matters.</p>
+    </div>
+  </div>
+</div>
+<script>
+  // Mockup only. Starts on Home, then climbs the logo from the bottom: Budget, Cash Flow,
+  // Protection, Growth. 3.6s a tab; a tap on a block jumps there.
+  (function () {
+    var sky = document.getElementById('sky'), says = document.getElementById('says');
+    var shots = document.querySelectorAll('#stage .shot'), blocks = document.querySelectorAll('#stack button');
+    var order = [4, 3, 2, 1, 0], at = 0, timer;
+    function show(n) {
+      shots.forEach(function (s, k) { s.classList.toggle('on', k === n); });
+      blocks.forEach(function (b, k) { b.classList.toggle('on', k === n); });
+      sky.style.setProperty('--s1', blocks[n].dataset.sky);
+      says.textContent = blocks[n].dataset.says;
+    }
+    function step(p) { at = p % order.length; show(order[at]); }
+    function play() { clearInterval(timer); timer = setInterval(function () { step(at + 1); }, 3600); }
+    blocks.forEach(function (b, k) { b.addEventListener('click', function () { at = order.indexOf(k); show(k); play(); }); });
+    var q = new URLSearchParams(location.search).get('at');
+    if (q !== null) step(+q); else if (matchMedia('(prefers-reduced-motion: no-preference)').matches) play();
+  })();
+</script>
+</body>
+</html>

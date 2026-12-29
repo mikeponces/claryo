@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mockup 2 · C · A path across</title>
+<link rel="stylesheet" href="../../shared/mock.css">
+<style>
+  /* The family stands free on the page's ground, close beside the words, feet on the card (founder, 2026-12-29). */
+  .sec { display: grid; grid-template-columns: minmax(0, 500px) 400px; justify-content: center; column-gap: 36px; row-gap: 0; align-items: center; }
+  .family { position: relative; margin-bottom: 14px; }
+  .family::before { content: ""; position: absolute; left: 4%; right: 4%; bottom: 12.5%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgba(27, 24, 48, 0.20), rgba(27, 24, 48, 0)); }
+  .family img { position: relative; width: 100%; }
+  .card { grid-column: 1 / -1; background: #fff; border-radius: 30px; padding: 22px 28px 24px; box-shadow: 0 0 0 1px rgba(27, 24, 48, 0.06), 0 18px 40px -16px rgba(27, 24, 48, 0.22); }
+  .card header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .card h3 { margin: 0; font-weight: 800; font-size: 22px; letter-spacing: -0.02em; }
+  .dots { display: flex; gap: 7px; } .dots i { width: 11px; height: 11px; border-radius: 50%; border: 2.5px solid; } .dots .f { background: currentColor; }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); }
+  li { position: relative; padding-right: 14px; }
+  li a { display: block; }
+  li::before { content: ""; position: absolute; left: 30px; right: 0; top: 14px; height: 2px; background: #D5DCE3; }
+  li:last-child::before { display: none; }
+  .m { box-shadow: 0 0 0 4px #fff; }
+  .n { display: block; margin: 12px 0 4px; min-height: 2.5em; font-weight: 700; font-size: 15.5px; line-height: 1.25; letter-spacing: -0.01em; }
+  .fig { display: block; }
+  .blk { margin-top: 10px; height: 24px; padding: 0 9px; font-size: 12.5px; border-radius: 6px; box-shadow: none; }
+  @media (max-width: 720px) {
+    .sec { grid-template-columns: 1fr; row-gap: 0; }
+    .family { width: 300px; max-width: 100%; margin: 18px auto 12px; }
+    .card { border-radius: 26px; padding: 18px 16px 8px; }
+    ol { grid-template-columns: 1fr; }
+    li { padding: 0; }
+    li a { display: grid; grid-template-columns: 30px 1fr auto; column-gap: 12px; align-items: center; min-height: 58px; }
+    li::before { left: 14px; right: auto; top: 44px; width: 2px; height: 28px; }
+    .n { margin: 0; min-height: 0; } .blk { display: none; }
+  }
+</style>
+</head>
+<body>
+<section class="sec">
+  <div>
+    <h2 class="t">Built for breadwinners</h2>
+    <p class="p">You carry financial responsibility for a household, on one income or two. People depend on that income, and it is limited, so none of it can be left to chance. You decide where each paycheck goes before it arrives.</p>
+  </div>
+  <div class="family"><img src="../img/family-cut.png" alt="The Sanchez family: Mia, Michael, Maria and Leo"></div>
+  <div class="card">
+    <header><h3>First things first</h3><span class="dots" aria-hidden="true"><i class="f" style="color:var(--purple)"></i><i style="color:var(--teal)"></i><i class="f" style="color:var(--teal)"></i><i style="color:var(--peri)"></i><i class="f" style="color:var(--amber)"></i><i style="color:var(--amber)"></i></span></header>
+    <ol>
+      <li style="--c:var(--purple)"><a href="#"><span class="m">✓</span><span class="n">Give every dollar a job</span><span class="fig"><b>Planned</b></span><span class="blk budget">Budget</span></a></li>
+      <li><a href="#"><span class="m ring"></span><span class="n">Clear consumer debt</span><span class="fig"><b>1.2</b>months of income</span><span class="blk cash">Cash Flow</span></a></li>
+      <li style="--c:var(--teal)"><a href="#"><span class="m">✓</span><span class="n">Hold 3 to 6 months of cash</span><span class="fig"><b>6.0</b>months held</span><span class="blk cash">Cash Flow</span></a></li>
+      <li style="--c:var(--red); --p:80"><a href="#"><span class="m part"></span><span class="n">Cover your household</span><span class="fig"><b>12</b>of 15 years</span><span class="blk protect">Protection</span></a></li>
+      <li style="--c:var(--amber)"><a href="#"><span class="m">✓</span><span class="n">Invest 15% of your income</span><span class="fig"><b>18.8%</b></span><span class="blk growth">Growth</span></a></li>
+      <li style="--c:var(--amber); --p:20"><a href="#"><span class="m part"></span><span class="n">Let assets pay the bills</span><span class="fig"><b>6</b>of 30 days</span><span class="blk growth">Growth</span></a></li>
+    </ol>
+  </div>
+</section>
+</body>
+</html>

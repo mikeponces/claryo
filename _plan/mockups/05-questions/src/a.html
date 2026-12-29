@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mockup 5 · A · One list, the price first</title>
+<link rel="stylesheet" href="../../shared/mock.css">
+<style>
+  .qa p { margin: 0 0 10px; font-size: 16px; line-height: 1.5; color: #3D3A50; }
+  details { border-top: 1px solid var(--line); } details:last-child { border-bottom: 1px solid var(--line); }
+  summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 17px 0; font-weight: 700; font-size: 18px; letter-spacing: -0.01em; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; flex: none; width: 28px; height: 28px; border-radius: 50%; background: #E9E5EF; display: grid; place-items: center; font-weight: 500; font-size: 19px; }
+  details[open] summary::after { content: "–"; }
+  details .qa { padding: 0 46px 10px 0; }
+  .price { font-weight: 800; font-size: 76px; letter-spacing: -0.045em; line-height: 1; }
+  .once { font-weight: 700; font-size: 19px; margin-left: 8px; letter-spacing: -0.01em; }
+  .facts { list-style: none; margin: 0; padding: 0; }
+  .facts li { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16.5px; }
+  @media (max-width: 720px) { summary { font-size: 16.5px; padding: 15px 0; } details .qa { padding-right: 0; } .price { font-size: 60px; } }
+
+  .sec { display: grid; grid-template-columns: 300px 1fr; column-gap: 72px; align-items: start; }
+  @media (max-width: 720px) { .sec { grid-template-columns: 1fr; row-gap: 18px; } }
+</style>
+</head>
+<body>
+<section class="sec">
+  <div><h2 class="t">Questions</h2></div>
+  <div>
+    <details open><summary>How much does Claryo cost?</summary><div class="qa"><p>₱999, paid once when you download it. Every feature is open from the first launch. There's no subscription, no in-app purchases, and no free version or trial. Updates are included.</p></div></details>
+    <details><summary>How is Claryo different from a budgeting or expense-tracking app?</summary><div class="qa"><p>Most apps record each purchase after it happens. In Claryo, you plan each paycheck before it arrives and track your balances once a month, which keeps the bigger picture in view. You direct your money instead of letting it direct you.</p><p>Claryo also goes past the budget. It covers three pillars, built in order: Cash Flow (your cash reserves and debt), Protection (life, health and medical insurance) and Growth (your investments and the income they pay). Together they show whether all your household's financial bases are covered.</p></div></details>
+    <details><summary>If Claryo is for breadwinners, can I use it if I'm single or have no dependents?</summary><div class="qa"><p>Yes. To us, a breadwinner is anyone who takes responsibility for their household's financial future, and a household can be just you. If you put in the effort, think long-term and want to keep improving, Claryo is for you.</p></div></details>
+    <details><summary>Can I use Claryo if my income is irregular?</summary><div class="qa"><p>Yes. We recommend a fixed payday schedule even when your income is irregular, because the same paycheck on the same days makes your plan consistent and predictable. An employer sets an employee's salary. If you're self-employed, you set your own.</p><p>Estimate what you'll earn this year and pay yourself the same amount each payday, sized to that estimate. When a month falls short, withdraw the difference from your cash reserves. When a large payment comes in, replenish your reserves again.</p></div></details>
+    <details><summary>Do I need to know a lot about finance to use it?</summary><div class="qa"><p>No. Claryo tracks the few numbers that matter most to your household, in order: plan your paycheck first, then build Cash Flow, Protection and Growth one at a time, moving on as your understanding grows. Each tab also has a short tutorial. You don't need to know a lot today, but you will learn as you go.</p></div></details>
+    <details><summary>Is my financial data safe?</summary><div class="qa"><p>Claryo never asks for bank logins, account or card numbers, or government IDs. There are no ads and no tracking, and your data is never sold. What you enter is stored on Supabase servers, encrypted in transit and at rest, and each account can read only its own data.</p></div></details>
+    <details><summary>How do I get help, report a bug or suggest a feature?</summary><div class="qa"><p>Email us at hello@claryoapp.com, or post on the feedback board in Settings › Support, where you can also vote on other people's posts. Other users can see board posts, but not who wrote them.</p></div></details>
+  </div>
+</section>
+</body>
+</html>

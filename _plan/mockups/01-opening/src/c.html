@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mockup 1 · C · All five, side by side</title>
+<link rel="stylesheet" href="../../shared/mock.css">
+<style>
+  .hero { max-width: 1240px; margin: 0 auto; padding: 22px 32px 0; text-align: center; }
+  h1 { font-size: 56px; }
+  .lead { margin: 16px auto 22px; }
+  .row { margin-top: 34px; display: flex; justify-content: center; align-items: flex-start; gap: 22px; }
+  .row figure { margin: 0; flex: none; }
+  .row figcaption { margin-bottom: 10px; display: flex; justify-content: center; }
+  .w1 { width: 168px; margin-top: 78px !important; } .w2 { width: 204px; margin-top: 38px !important; } .w3 { width: 244px; }
+
+  @media (max-width: 720px) {
+    .hero { padding: 8px 16px 28px; }
+    h1 { font-size: 38px; }
+    .row { flex-wrap: wrap; gap: 14px 12px; margin-top: 24px; }
+    .w3 { width: 230px; order: -1; flex-basis: 100%; display: grid; justify-items: center; }
+    .w3 .phone { width: 230px; }
+    .w1, .w2 { width: calc(50% - 6px); margin-top: 0 !important; }
+  }
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="brand" href="#"><img src="../../../../assets/icon-512.png" alt="">Claryo</a>
+  <nav class="nav">
+    <a class="blk budget" href="#">Budget</a><a class="blk cash" href="#">Cash Flow</a><a class="blk protect" href="#">Protection</a><a class="blk growth" href="#">Growth</a>
+    <a class="plain" href="#">Learn</a><a class="plain" href="#">Support</a>
+  </nav>
+</div>
+
+<div class="hero">
+  <p class="eyebrow">The breadwinner's paycheck system</p>
+  <h1>Plan your paycheck. Secure your future.</h1>
+  <p class="lead">Have a plan before payday arrives. Then build these pillars in order: cash reserves, protection, growth.</p>
+  <a class="notify" href="#"><i>✉</i>Email me when Claryo launches</a>
+
+  <div class="row">
+    <figure class="w1"><figcaption><span class="blk budget">Budget</span></figcaption><div class="phone"><img src="../img/budget.webp" alt="Budget"></div></figure>
+    <figure class="w2"><figcaption><span class="blk cash">Cash Flow</span></figcaption><div class="phone"><img src="../img/cash.webp" alt="Cash Flow"></div></figure>
+    <figure class="w3"><figcaption><span class="blk home">Home</span></figcaption><div class="phone"><img src="../img/home.webp" alt="Home"></div></figure>
+    <figure class="w2"><figcaption><span class="blk protect">Protection</span></figcaption><div class="phone"><img src="../img/protect-red.webp" alt="Protection"></div></figure>
+    <figure class="w1"><figcaption><span class="blk growth">Growth</span></figcaption><div class="phone"><img src="../img/growth.webp" alt="Growth"></div></figure>
+  </div>
+</div>
+</body>
+</html>
