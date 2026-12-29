@@ -7,16 +7,21 @@ layout: default
   the sky, the closing line and the previous and next lesson, then the script. Front matter: title (in
   title case), description, lead, pillar (home, budget, cash, protect, growth), pill, ratio (the
   pictures' width / height), closing, order (the lessons' sequence), cover (its tile's picture), doc: false, play: true.
+  A pillar's sky is its tab's by day, and at night the middle of the app's night sky (scene_sky.dart).
 {%- endcomment -%}
 {%- case page.pillar -%}
-  {%- when 'budget' -%}{%- assign sky = '#CEC7E1' -%}
-  {%- when 'cash' -%}{%- assign sky = '#BCE3DF' -%}
-  {%- when 'protect' -%}{%- assign sky = '#C9CEEA' -%}
-  {%- when 'growth' -%}{%- assign sky = '#FFEBC8' -%}
-  {%- else -%}{%- assign sky = '#B9D6E7' -%}
+  {%- when 'budget' -%}{%- assign sky = '#CEC7E1' -%}{%- assign night = '#1B1432' -%}
+  {%- when 'cash' -%}{%- assign sky = '#BCE3DF' -%}{%- assign night = '#14322F' -%}
+  {%- when 'protect' -%}{%- assign sky = '#C9CEEA' -%}{%- assign night = '#141932' -%}
+  {%- when 'growth' -%}{%- assign sky = '#FFEBC8' -%}{%- assign night = '#322614' -%}
+  {%- else -%}{%- assign sky = '#B9D6E7' -%}{%- assign night = '#132340' -%}
 {%- endcase %}
-<style>body { background: linear-gradient({{ sky }}, #EFEDF5 440px, #F5F2F8 760px) no-repeat #F5F2F8; }</style>
-<article class="walk c-{{ page.pillar | default: 'home' }}" style="--sky: {{ sky }}">
+<style>
+  :root { --sky: {{ sky }}; --sky-fade: #EFEDF5; }
+  :root[data-theme="dark"] { --sky: {{ night }}; --sky-fade: #10162A; }
+  body { background: linear-gradient(var(--sky), var(--sky-fade) 440px, var(--ground) 760px) no-repeat var(--ground); }
+</style>
+<article class="walk c-{{ page.pillar | default: 'home' }}">
   <p class="pill">{{ page.pill | escape }}</p>
   <h1>{{ page.title | escape }}</h1>
   <p class="lead">{{ page.lead | escape }}</p>

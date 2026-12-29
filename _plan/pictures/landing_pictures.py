@@ -1,0 +1,61 @@
+"""The landing page's pictures of the app (index.html), by day or at night: the phone's five screens,
+the five pages, and the household's two scenes, each a still and an eight-second film.
+
+    python3 -I _plan/pictures/landing_pictures.py [--night] <screens folder> <learn folder> <mocks folder>
+
+The three folders are what the app's picture tests wrote: website_screens_test, website_learn_test and
+website_mocks_test (README.md here says how to run them, and how to draw them at night). By day the
+pictures go to assets/scene/; with --night to the same names under assets/scene/night/, where
+assets/js/theme.js looks for them. Needs Pillow, and ffmpeg for the films.
+"""
+import os, subprocess, sys, tempfile
+from PIL import Image
+
+NIGHT = '--night' in sys.argv
+SCREENS, LEARN, MOCKS = [a for a in sys.argv[1:] if a != '--night'][:3]
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+OUT = os.path.join(ROOT, 'assets', 'scene', *(['night'] if NIGHT else []))
+PHONE = (0, 0, 780, 1688)   # a bare phone at 2x
+
+# name on the site: (folder, the test's picture). A page taller than a phone is cut at the phone's foot.
+STILLS = {
+    'home': (LEARN, 'home-site'),
+    'budget': (SCREENS, 'budget'),
+    'cash-flow': (SCREENS, 'cash-flow'),
+    'protection': (SCREENS, 'protection'),
+    'growth': (SCREENS, 'growth'),
+    'page-plan': (SCREENS, 'page-plan'),
+    'page-life-coverage': (SCREENS, 'page-life-coverage'),
+    'page-emergency-fund': (MOCKS, 'fund-site'),
+    'page-projected-wealth': (MOCKS, 'wealth-1-2'),   # 15% of income invested, 30 years
+    'page-portfolio': (MOCKS, 'portfolio-0'),         # the core picked
+}
+# name on the site: (the test's folder of 96 whole-phone frames, the scene's rows in a frame, frames
+# at the end that ease back into the first). The walk loops by itself: eight seconds is a whole number
+# of everyone's paces. The couch has no fixed beat.
+FILMS = {
+    'walking': ('film-walking', (250, 724), 0),
+    'at-home': ('film-at-home', (330, 730), 16),
+}
+
+os.makedirs(OUT, exist_ok=True)
+for name, (folder, src) in STILLS.items():
+    im = Image.open(os.path.join(folder, src + '.png')).convert('RGB').crop(PHONE)
+    im.save(os.path.join(OUT, name + '.webp'), quality=86, method=6)
+
+for name, (folder, (top, foot), ease) in FILMS.items():
+    frames = sorted(f for f in os.listdir(os.path.join(SCREENS, folder)) if f.endswith('.png'))
+    scene = lambda f: Image.open(os.path.join(SCREENS, folder, f)).convert('RGB').crop((0, top, 780, foot))
+    first = scene(frames[0])
+    first.save(os.path.join(OUT, name + '.webp'), quality=86, method=6)
+    with tempfile.TemporaryDirectory() as cut:
+        for i, f in enumerate(frames):
+            left = len(frames) - i   # frames to go, this one counted
+            im = scene(f) if left > ease else Image.blend(scene(f), first, 1 - left / (ease + 1))
+            im.save(os.path.join(cut, f'f{i:04d}.png'))
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '12', '-i', os.path.join(cut, 'f%04d.png'),
+                        '-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-crf', '27',
+                        '-pix_fmt', 'yuv420p', '-movflags', '+faststart', os.path.join(OUT, name + '.mp4')], check=True)
+
+for f in sorted(os.listdir(OUT)):
+    if os.path.isfile(os.path.join(OUT, f)): print(f'{f:28} {os.path.getsize(os.path.join(OUT, f)) // 1024:4} KB')

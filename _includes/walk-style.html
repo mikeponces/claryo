@@ -2,8 +2,8 @@
   /* A Learn page with levers (_layouts/walk.html): the app's own drawing on one side, a walk of steps
      and, on most pages, free levers on the other. Every picture is the app's, drawn for one state of
      one household by the app repo's test/report_pictures/website_*_test.dart. */
-  .walk { --tag: #14202B; --body: #3D3A50; --inout: cubic-bezier(0.645, 0.045, 0.355, 1); }
-  .c-home { --pill: #14202B; } .c-budget { --pill: #7B6BAE; } .c-cash { --pill: #4DB6AC; --pill-ink: #1B1830; } .c-protect { --pill: #7986CB; --pill-ink: #1B1830; } .c-growth { --pill: #FFB74D; --pill-ink: #1B1830; }
+  .walk { --inout: cubic-bezier(0.645, 0.045, 0.355, 1); }
+  .c-home { --pill: var(--tag); --pill-ink: var(--on-tag); } .c-budget { --pill: #7B6BAE; } .c-cash { --pill: #4DB6AC; --pill-ink: #1B1830; } .c-protect { --pill: #7986CB; --pill-ink: #1B1830; } .c-growth { --pill: #FFB74D; --pill-ink: #1B1830; }
   main { max-width: none; padding-top: 28px; }
   .walk .pill { display: inline-flex; align-items: center; height: 28px; padding: 0 11px; border-radius: 8px; background: var(--pill); color: var(--pill-ink, #fff); font-weight: 700; font-size: 0.875rem; line-height: 1; margin: 0 0 14px; }
   .bench { margin-top: 8px; display: grid; grid-template-columns: 1fr; row-gap: 20px; align-items: center; }
@@ -22,8 +22,8 @@
   .live .st.on { display: block; }
   .live .st p { min-height: 4.6em; }
   .walknav { margin-top: 18px; display: flex; align-items: center; gap: 12px; }
-  .walknav button { -webkit-appearance: none; appearance: none; border: 0; cursor: pointer; height: 46px; padding: 0 20px; border-radius: 23px; font: 700 0.96875rem Figtree, system-ui, sans-serif; background: var(--tag); color: #fff; }
-  .walknav .prev { background: #E7E3EE; color: var(--ink); }
+  .walknav button { -webkit-appearance: none; appearance: none; border: 0; cursor: pointer; height: 46px; padding: 0 20px; border-radius: 23px; font: 700 0.96875rem Figtree, system-ui, sans-serif; background: var(--tag); color: var(--on-tag); }
+  .walknav .prev { background: var(--chip); color: var(--ink); }
   .walknav button:disabled { opacity: 0.4; cursor: default; }
   .walknav button:focus-visible, .seg button:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
   .walknav .stepno { font-size: 0.90625rem; color: var(--muted); font-weight: 600; }
@@ -32,15 +32,15 @@
   .lever { display: grid; grid-template-columns: 1fr; row-gap: 8px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
   .free .over + .lever { border-top: 0; }
   .lever b { font-weight: 800; font-size: 1.0625rem; letter-spacing: -0.015em; }
-  .seg { display: inline-flex; flex-wrap: wrap; padding: 3px; border-radius: 14px; background: #E7E3EE; gap: 2px; justify-self: start; }
+  .seg { display: inline-flex; flex-wrap: wrap; padding: 3px; border-radius: 14px; background: var(--chip); gap: 2px; justify-self: start; }
   .seg button { -webkit-appearance: none; appearance: none; border: 0; background: none; cursor: pointer; padding: 8px 11px; border-radius: 11px; font: 700 0.84375rem Figtree, system-ui, sans-serif; color: var(--body); white-space: nowrap; }
-  .seg button[aria-pressed="true"] { background: var(--tag); color: #fff; }
+  .seg button[aria-pressed="true"] { background: var(--tag); color: var(--on-tag); }
   .free .note { margin: 6px 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--muted); max-width: 34em; }
   .walk .back { margin: 44px 0 0; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); }
   .walk .back a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
   /* Previous and next lesson: two doors, each with the lesson's tile picture. */
   .lessons { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .lesson { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 10px 16px 10px 10px; background: #fff; border: 1px solid var(--edge); border-radius: 22px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); color: var(--ink); text-decoration: none; }
+  .lesson { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 10px 16px 10px 10px; background: var(--card); border: 1px solid var(--edge); border-radius: 22px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); color: var(--ink); text-decoration: none; }
   .lesson.next { justify-content: flex-end; padding: 10px 10px 10px 16px; text-align: right; }
   .lesson.all { padding: 10px 18px; }
   .lesson img { flex: none; width: 74px; height: 56px; object-fit: cover; border-radius: 13px; }

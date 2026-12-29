@@ -578,6 +578,21 @@ Copying the app again overwrites all four; they are listed here so they can be p
 
 **The picture tests' masters are in the copy**, at `~/.cache/claryo-pictures/app/test/report_pictures/website_*.dart` (`website_kit`, `website_screens_test`, `website_protection_test`, `website_learn_test`, `website_mocks_test`). The app repo's ignored folder holds an older set of three. They should be copied there once run 10 has ended, since a cache folder is not a safe home.
 
+### The dark theme (2026-12-30)
+
+The founder's ask: *"we dont have any screen that shows a version in dark mode. im thinking we add a toggle somewhere in our header row and the whole site (and the phone displays of course) will change into dark mode."*
+
+- **A switch in the header, on every page**: a moon by day, a sun at night, after Learn and Support. The choice is kept in the browser (`localStorage`, key `theme`) and holds across pages. The site opens light for anyone who has not chosen. Following the device's own setting on a first visit is not built.
+- **The whole site turns**: the landing page, Learn and every lesson, Support, Beta, the legal pages and the 404 page. The dark colours are the app's own at night (`scene_tokens.dart`): its night ink, its light tag with dark ink, the blocks sunk towards the sky, and each tab's night sky behind the opening and behind a lesson.
+- **Every picture of the app has a night twin**, drawn by the same picture tests in the app's dark theme: the phone's five screens, the five pages, the household's two stills and both films, and every Learn picture and tile. 149 files, 6.7 MB, under `assets/scene/night/` at the same paths as the day pictures. `assets/js/theme.js` turns a picture's address when the theme turns. `_tests/night.test.mjs` fails when a picture has no twin or a twin of another size.
+- **How it turns**: the other theme's pictures on screen are fetched first, then the page crossfades over 300ms on `easeInOutCubic` where the browser has view transitions. Reduce motion, or a browser without them, changes at once. A page that opens dark keeps its pictures unseen until the night ones are in, so no day picture flashes.
+- **With scripts off** the switch does not show and the page is light.
+- **How the night pictures were taken**: `_plan/pictures/README.md`. Two switches were added to the copy's `website_kit.dart`: `WEBSITE_DARK` and `WEBSITE_TODAY`. The second was needed because the tests drew today's date into the pictures; the night pictures are dated 2026-12-29, the day the day pictures were drawn. Run 10 was not paused.
+- **New files**: `assets/js/theme.js`, `assets/scene/night/`, `_tests/night.test.mjs`, `_plan/pictures/landing_pictures.py` (the landing page's pictures had no script before), `_plan/pictures/README.md`. `walk_pages.py` takes `--night`.
+- **Still to do in the app repo, after run 10**: the `tech-website` skill says *Light only*; it needs this section's rules. The copy's picture tests still need a safe home there.
+
+Checked (2026-12-30): the landing page top to bottom at 1200 and 375 wide in both themes; in dark, the Learn list, four lessons and Support; the switch both ways on the landing page and on a lesson; both films change with the theme and keep playing; no sideways scroll, no console errors; `night.test.mjs` (3), `links.test.mjs` (33) and `calc_math.test.mjs` (101) pass; the build serves `index.html` byte for byte. **Not checked:** iPhone Safari, Firefox, reduce motion, Beta, the legal pages and the 404 page one by one (they share Support's layout), and how the crossfade feels: the preview ran in a pane that was not on screen, where a fade only moves when a frame is drawn.
+
 ## Landing page — to settle one section at a time
 
 The section list and each section's state are under *Approved mockups* and *Mockups in review*. Known from the start:
@@ -609,7 +624,7 @@ From the app repo's `tech-website` skill:
 - No third-party requests, no analytics, no tracking.
 - Every word a visitor reads is real text in the HTML. The page works with JavaScript off.
 - Reduce motion shows the finished page.
-- Light only today. Day and night skies would change this for the drawings.
+- Light by default, with a dark theme the visitor turns on from the header (2026-12-30, *The dark theme* below). Every picture of the app has a night twin.
 - Animate `transform` and `opacity` only.
 - Agents never commit or push this repo. The founder does.
 

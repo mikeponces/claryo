@@ -34,6 +34,18 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <script>
+  // The visitor's chosen theme, set before first paint; assets/js/theme.js runs the header's switch.
+  // `night-wait` keeps the day pictures unseen until their night twins are in.
+  try {
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      document.documentElement.classList.add('night-wait');
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0D1120');
+      setTimeout(function () { document.documentElement.classList.remove('night-wait'); }, 4000);
+    }
+  } catch (e) {}
+</script>
+<script>
   // Motion only enhances: without `motion` the opening stays on Home and nothing fades (tech-website §5).
   // `js` lets the header stand clear over the sky; without it the header keeps its own ground.
   document.documentElement.classList.add('js');
@@ -50,11 +62,14 @@
 
   :root {
     --ground: #F5F2F8;
+    --ground-rgb: 245, 242, 248;         /* the ground again, for the header and the sky's fade */
     --ink: #1B1830;
     --body: #3D3A50;
     --muted: #5E5A70;
     --line: rgba(27, 24, 48, 0.12);
     --card: #FFFFFF;
+    --chip: #ECE8F1;                     /* a recessed chip or track */
+    --rule: #D5DCE3;                     /* the line that joins Home's steps */
     --edge: rgba(122, 117, 127, 0.42);   /* elevatedPanelDecoration's outline */
     --purple: #7B6BAE;
     --teal: #4DB6AC;
@@ -63,11 +78,34 @@
     --red: #CF2A2A;
     --green: #1FA971;
     --tag: #14202B;                      /* the open tab's name, and a household member's tag */
+    --on-tag: #FFFFFF;
+    --inset: rgba(27, 24, 48, 0.10);     /* a picture's own edge */
     --out: cubic-bezier(0.215, 0.61, 0.355, 1);     /* Curves.easeOutCubic */
     --inout: cubic-bezier(0.645, 0.045, 0.355, 1);  /* Curves.easeInOutCubic */
     --gutter: 16px;
     --shadow: 0 0 0 1px rgba(27, 24, 48, 0.06), 0 18px 40px -16px rgba(27, 24, 48, 0.22);
   }
+  /* The dark theme: the app's own at night (scene_tokens.dart). The tag turns light with dark ink, as the
+     app's does. Each picture of the app has a night twin under assets/scene/night/ (assets/js/theme.js). */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ground: #0D1120;
+    --ground-rgb: 13, 17, 32;
+    --ink: #F2F6FC;
+    --body: #C8CFDF;
+    --muted: #9AA3BA;
+    --line: rgba(255, 255, 255, 0.12);
+    --card: #171D33;
+    --chip: #262D49;
+    --rule: #33405E;
+    --edge: rgba(170, 182, 214, 0.26);
+    --red: #E5484D;
+    --tag: #F2F6FC;
+    --on-tag: #12222F;
+    --inset: rgba(255, 255, 255, 0.10);
+    --shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 18px 40px -16px rgba(0, 0, 0, 0.6);
+  }
+  .night-wait img[src*="assets/scene/"] { opacity: 0 !important; }   /* not visibility: a hidden lazy picture is never fetched */
   @media (min-width: 721px) { :root { --gutter: 32px; } }
 
   * { box-sizing: border-box; }
@@ -80,9 +118,9 @@
   .wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
 
   /* ── Header: the site's sticky bar. Over the opening's sky it stands clear until the page scrolls. ── */
-  .top { position: sticky; top: 0; z-index: 10; background: rgba(245, 242, 248, 0.96); border-bottom: 1px solid transparent; }
+  .top { position: sticky; top: 0; z-index: 10; background: rgba(var(--ground-rgb), 0.96); border-bottom: 1px solid transparent; }
   @supports ((-webkit-backdrop-filter: blur(12px)) or (backdrop-filter: blur(12px))) {
-    .top { background: rgba(245, 242, 248, 0.85); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+    .top { background: rgba(var(--ground-rgb), 0.85); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
   }
   .js .top:not(.scrolled) { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .top.scrolled { border-bottom-color: var(--line); }
@@ -93,6 +131,18 @@
   .top nav a { text-decoration: none; white-space: nowrap; }
   .top nav a:hover { color: var(--ink); }
   @media (max-width: 879px) { .brand { padding: 6px 0; margin: -6px 0; } .top nav a { padding: 10px; margin: -10px; } }
+  /* The theme's switch: a moon by day, a sun at night. Hidden until assets/js/theme.js can run it. */
+  .mode { -webkit-appearance: none; appearance: none; border: 0; background: none; padding: 0; margin: -6px -12px -6px -8px; width: 44px; height: 44px; border-radius: 50%;
+          display: grid; place-items: center; color: inherit; cursor: pointer; }
+  .mode[hidden] { display: grid; visibility: hidden; }   /* its place is kept, so the links do not move when it arrives */
+  .mode:hover { color: var(--ink); }
+  .mode:focus-visible { outline: 2px solid var(--purple); outline-offset: -4px; }
+  .mode svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .mode .sun, [data-theme="dark"] .mode .moon { display: none; }
+  [data-theme="dark"] .mode .sun { display: block; }
+  @media (prefers-reduced-motion: no-preference) {
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 300ms; animation-timing-function: var(--inout); }
+  }
 
   /* ── Shared pieces ── */
   section { padding: 56px 0; }
@@ -125,9 +175,10 @@
   /* ── 1. The opening: one phone turning through Home and the four tabs, the page on the open tab's sky ── */
   .sky { position: relative; margin-top: -61px; padding: 61px 0 28px; }
   .sky .tint, .sky::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
-  .sky .tint { opacity: 0; }
+  .sky .tint { opacity: 0; background: var(--day); }
+  [data-theme="dark"] .sky .tint { background: var(--night); }
   .sky .tint.on { opacity: 1; }
-  .sky::after { background: linear-gradient(rgba(245, 242, 248, 0) 30%, rgba(245, 242, 248, 0.55) 78%, var(--ground) 100%); }
+  .sky::after { background: linear-gradient(rgba(var(--ground-rgb), 0) 30%, rgba(var(--ground-rgb), 0.55) 78%, var(--ground) 100%); }
   .hero { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 232px) minmax(98px, 1fr); column-gap: 14px; row-gap: 22px; align-items: center; padding-top: 8px; }
   .words { grid-column: 1 / -1; }
   .eyebrow { margin-bottom: 14px; font-weight: 700; font-size: 0.875rem; letter-spacing: 0.02em; color: var(--muted); }
@@ -153,17 +204,21 @@
   .stack button { -webkit-appearance: none; appearance: none; border: 0; margin: 0; cursor: pointer; position: relative; display: flex; align-items: center; justify-content: space-between;
                   width: 100%; height: 36px; padding: 0 10px; border-radius: 9px; color: #fff; font: 700 0.84375rem Figtree, system-ui, sans-serif; text-align: left;
                   box-shadow: 0 3px 8px rgba(27, 24, 48, 0.16); overflow: hidden; }
+  /* At night the app's blocks sink towards the sky (logo_blocks.dart), and Home's button is its night card. */
+  [data-theme="dark"] .stack .growth { background: #826E52; } [data-theme="dark"] .stack .protection { background: #46588B; }
+  [data-theme="dark"] .stack .cashflow { background: #326D7D; } [data-theme="dark"] .stack .budget { background: #474C7E; }
+  [data-theme="dark"] .stack .home:not(.on) { background: #22365A; }
   .stack button > * { position: relative; }
   /* The open tab's block turns to the tag's ink, as the app names the open tab. */
   .stack button::before { content: ""; position: absolute; inset: 0; background: var(--tag); opacity: 0; }
   .stack .on::before { opacity: 1; }
-  .stack .on { transform: translateX(-6px); }
+  .stack .on { transform: translateX(-6px); color: var(--on-tag); }
   .stack button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   .stack .car { display: none; width: 22px; height: 22px; border-radius: 50%; background: #fff; }
-  .stack .car svg { width: 12px; height: 12px; fill: var(--ink); margin: 5px; display: block; }
-  .stack .home { margin-top: 8px; width: 36px; padding: 0; justify-content: center; border-radius: 50%; background: #fff; color: var(--ink); }
+  .stack .car svg { width: 12px; height: 12px; fill: #1B1830; margin: 5px; display: block; }   /* white with dark ink in both themes, as the app's */
+  .stack .home { margin-top: 8px; width: 36px; padding: 0; justify-content: center; border-radius: 50%; background: var(--card); color: var(--ink); }
   .stack .home svg { width: 19px; height: 19px; }
-  .stack .home.on { color: #fff; transform: none; }
+  .stack .home.on { color: var(--on-tag); transform: none; }
   /* Every tab's line is in the page. With scripts only the open tab's shows. */
   .says { display: none; margin-top: 14px; font-size: 0.875rem; line-height: 1.4; color: var(--body); }
   .says p + p { margin-top: 8px; }
@@ -212,7 +267,7 @@
   @media (prefers-reduced-motion: no-preference) { .motion .scene video { transition: opacity 300ms var(--inout); } }
   /* A member's tag, as Home draws it, placed by a share of the picture's width. */
   .names { position: relative; height: 22px; margin-top: 6px; }
-  .names span { position: absolute; top: 0; transform: translateX(-50%); padding: 3px 6px; border-radius: 10px; background: var(--tag); color: #fff; font-weight: 700; font-size: 0.59375rem; line-height: 1.3; white-space: nowrap; }
+  .names span { position: absolute; top: 0; transform: translateX(-50%); padding: 3px 6px; border-radius: 10px; background: var(--tag); color: var(--on-tag); font-weight: 700; font-size: 0.59375rem; line-height: 1.3; white-space: nowrap; }
   .who .names span { font-size: 0.75rem; padding: 3px 9px; }
   .steps { border-radius: 26px; padding: 18px 16px 8px; }
   .steps .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
@@ -221,13 +276,15 @@
   /* Stacked, the list climbs from Budget at the foot, as the logo's blocks do (founder, 2026-12-29); its source order stays the order to build in. */
   .steps ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column-reverse; }
   .steps li { position: relative; display: grid; grid-template-columns: 30px 1fr auto; column-gap: 12px; align-items: center; min-height: 58px; }
-  .steps li::before { content: ""; position: absolute; left: 14px; top: 44px; width: 2px; height: 28px; background: #D5DCE3; }
+  .steps li::before { content: ""; position: absolute; left: 14px; top: 44px; width: 2px; height: 28px; background: var(--rule); }
   .steps li:first-child::before { display: none; }
   /* Home's step marks: done, not started (red), part way. */
-  .m { position: relative; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; font-weight: 800; font-size: 0.9375rem; box-shadow: 0 0 0 4px #fff; }
-  .m.ring { background: #fff; border: 5px solid var(--red); }
+  .m { position: relative; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; font-weight: 800; font-size: 0.9375rem; box-shadow: 0 0 0 4px var(--card); }
+  .m.ring { background: var(--card); border: 5px solid var(--red); }
   .m.part { background: conic-gradient(var(--c) calc(var(--p) * 1%), var(--t) 0); }
-  .m.part::after { content: ""; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+  .m.part::after { content: ""; width: 18px; height: 18px; border-radius: 50%; background: var(--card); }
+  /* A tint under its colour: --t by day, --tn at night (the colour at 24% over the card). */
+  [data-theme="dark"] .m.part { background: conic-gradient(var(--c) calc(var(--p) * 1%), var(--tn) 0); }
   .steps a.n { color: inherit; text-decoration: none; }
   .steps a.n:hover { text-decoration: underline; text-underline-offset: 3px; }
   .steps a.n:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; border-radius: 4px; }
@@ -261,7 +318,7 @@
   }
   .pg:focus-visible { outline: 2px solid var(--purple); outline-offset: 6px; border-radius: 12px; }
   .pg .q { display: block; font-weight: 800; font-size: 1.125rem; line-height: 1.22; letter-spacing: -0.02em; min-height: 2.5em; }
-  .pg .scr { display: block; width: 100%; margin-top: 4px; aspect-ratio: 780 / 1480; border-radius: 26px 26px 0 0; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(27, 24, 48, 0.10);
+  .pg .scr { display: block; width: 100%; margin-top: 4px; aspect-ratio: 780 / 1480; border-radius: 26px 26px 0 0; overflow: hidden; box-shadow: inset 0 0 0 1px var(--inset);
              -webkit-mask-image: linear-gradient(#000 74%, transparent 99%); mask-image: linear-gradient(#000 74%, transparent 99%); }
   .pg .scr img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
   @media (min-width: 721px) {
@@ -275,13 +332,16 @@
   .pair { display: grid; grid-template-columns: 62px 1fr; column-gap: 14px; align-items: start; padding: 14px 0; border-top: 1px solid var(--line); }
   .keys + .pair { border-top: 0; }
   .num { grid-row: 1 / span 2; grid-column: 1; margin-top: 3px; width: 62px; height: 62px; border-radius: 50%; display: grid; place-content: center; text-align: center; line-height: 1;
-         background: var(--t); box-shadow: 0 0 0 2px #fff, 0 0 0 4.5px var(--c); }
+         background: var(--t); box-shadow: 0 0 0 2px var(--card), 0 0 0 4.5px var(--c); }
+  [data-theme="dark"] .num { background: var(--tn); }
+  [data-theme="dark"] .worry { color: var(--muted); }
   .num b { font-weight: 800; font-size: 1.1875rem; letter-spacing: -0.04em; }
   .num span { margin-top: 3px; font-weight: 700; font-size: 0.53125rem; color: var(--body); }
   .worry { grid-column: 2; color: #6F6C80; font-weight: 600; font-size: 0.9375rem; letter-spacing: -0.01em; }
   .shows { grid-column: 2; margin-top: 6px; font-weight: 700; font-size: 1.03125rem; letter-spacing: -0.01em; line-height: 1.3; }
   .shows .blk { display: none; }
   .band { position: relative; margin: 60px auto 0; max-width: 1040px; border-radius: 26px; background: linear-gradient(#B9D6E8, #E4EEF2 70%, #F1F6F6); display: grid; grid-template-columns: 1fr; padding: 0 16px; }
+  [data-theme="dark"] .band { background: linear-gradient(#0F1B35, #12213D 70%, #15264A); }   /* Home's sky at night, as its picture has it */
   .cast { width: 100%; max-width: 340px; margin: 14px auto 0; padding-bottom: 4px; }
   .dl { padding: 12px 4px 24px; }
   .dl h3 { margin: 0; font-weight: 800; font-size: 1.5625rem; letter-spacing: -0.025em; line-height: 1.1; }
@@ -292,7 +352,7 @@
     .keys { display: grid; grid-template-columns: 1fr 86px 1fr; column-gap: 30px; padding: 16px 0 6px; font-weight: 700; font-size: 0.875rem; letter-spacing: 0.02em; color: var(--muted); }
     .keys :first-child { text-align: right; } .keys :last-child { color: var(--ink); }
     .pair { grid-template-columns: 1fr 86px 1fr; column-gap: 30px; align-items: center; padding: 11px 0; }
-    .num { grid-row: auto; grid-column: 2; margin: 0; width: 86px; height: 86px; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--c); }
+    .num { grid-row: auto; grid-column: 2; margin: 0; width: 86px; height: 86px; box-shadow: 0 0 0 3px var(--card), 0 0 0 6px var(--c); }
     .num b { font-size: 1.5625rem; } .num span { font-size: 0.65625rem; }
     .worry { grid-row: 1; grid-column: 1; text-align: right; font-size: 1.1875rem; }
     .shows { grid-row: 1; grid-column: 3; margin: 0; font-size: 1.1875rem; }
@@ -310,7 +370,7 @@
   .side { display: contents; }
   .ask { order: 3; }
   .ask p { font-size: 1.0625rem; color: var(--body); margin-bottom: 18px; }
-  .mail { display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 22px; background: var(--tag); color: #fff; font-weight: 700; font-size: 0.9375rem; text-decoration: none; }
+  .mail { display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 22px; background: var(--tag); color: var(--on-tag); font-weight: 700; font-size: 0.9375rem; text-decoration: none; }
   .mail:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
   .qs details { border-top: 1px solid var(--line); }
   .qs details:last-child { border-bottom: 1px solid var(--line); }
@@ -320,8 +380,8 @@
   .qs summary::-webkit-details-marker { display: none; }
   /* A plus in a chip; its upright bar lies down when the answer is open. */
   .qs summary::after { content: ""; flex: none; width: 28px; height: 28px; border-radius: 50%;
-                       background: linear-gradient(var(--ink), var(--ink)) center / 11px 1.75px no-repeat, linear-gradient(var(--ink), var(--ink)) center / 1.75px 11px no-repeat, #ECE8F1; }
-  .qs details[open]:not(.closing) summary::after { background: linear-gradient(var(--ink), var(--ink)) center / 11px 1.75px no-repeat, #ECE8F1; }
+                       background: linear-gradient(var(--ink), var(--ink)) center / 11px 1.75px no-repeat, linear-gradient(var(--ink), var(--ink)) center / 1.75px 11px no-repeat, var(--chip); }
+  .qs details[open]:not(.closing) summary::after { background: linear-gradient(var(--ink), var(--ink)) center / 11px 1.75px no-repeat, var(--chip); }
   .qs summary:focus-visible { outline: 2px solid var(--purple); outline-offset: 4px; border-radius: 4px; }
   .qs .a { color: var(--body); font-size: 1rem; text-wrap: pretty; }
   /* The bottom space is a block, not padding: border-box padding would stop the closing height short. */
@@ -373,6 +433,10 @@
     <nav aria-label="Site">
       <a href="learn/">Learn</a>
       <a href="support/">Support</a>
+      <button type="button" class="mode" aria-pressed="false" aria-label="Dark mode" hidden>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.790A9 9 0 1 1 11.210 3 7 7 0 0 0 21 12.790z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2.200M12 19.300v2.200M2.500 12h2.200M19.300 12h2.200M5.300 5.300l1.550 1.550M17.150 17.150l1.550 1.550M5.300 18.700l1.550-1.550M17.150 6.850l1.550-1.550"/></svg>
+      </button>
     </nav>
   </div>
 </header>
@@ -380,13 +444,14 @@
 <main>
   <!-- 1. The opening (approved mockup 1, way B). The four tabs' pictures are the app's own, taken on
        2026-12-29 by the app repo's test/report_pictures/website_screens_test.dart for this page's one
-       household, in pesos. Every figure the page states in its own words is the app's for that household. -->
+       household, in pesos. Every figure the page states in its own words is the app's for that household.
+       Each tint is its tab's sky: by day, and at night the middle of the app's night sky (scene_sky.dart). -->
   <div class="sky" id="opening">
-    <i class="tint" style="background:#FFEBC8"></i>
-    <i class="tint" style="background:#C9CEEA"></i>
-    <i class="tint" style="background:#BCE3DF"></i>
-    <i class="tint" style="background:#CEC7E1"></i>
-    <i class="tint on" style="background:#B9D6E7"></i>
+    <i class="tint" style="--day:#FFEBC8; --night:#322614"></i>
+    <i class="tint" style="--day:#C9CEEA; --night:#141932"></i>
+    <i class="tint" style="--day:#BCE3DF; --night:#14322F"></i>
+    <i class="tint" style="--day:#CEC7E1; --night:#1B1432"></i>
+    <i class="tint on" style="--day:#B9D6E7; --night:#132340"></i>
     <div class="wrap hero">
       <div class="words">
         <p class="eyebrow">The breadwinner's paycheck system</p>
@@ -458,9 +523,9 @@
           <li style="--c:var(--purple)"><span class="m" aria-hidden="true">✓</span><a class="n" href="learn/paycheck/">Give every peso a job</a><span class="fig"><b>Planned</b></span><span class="blk budget">Budget</span></li>
           <li><span class="m ring" aria-hidden="true"></span><a class="n" href="learn/debt/">Clear consumer debt</a><span class="fig"><b>1.2</b>months of income</span><span class="blk cashflow">Cash Flow</span></li>
           <li style="--c:var(--teal)"><span class="m" aria-hidden="true">✓</span><a class="n" href="learn/emergency-fund/">Hold a 3 to 6 month emergency fund</a><span class="fig"><b>4.2</b>months</span><span class="blk cashflow">Cash Flow</span></li>
-          <li style="--c:var(--red); --t:#F4D0D0; --p:80"><span class="m part" aria-hidden="true"></span><a class="n" href="learn/protection/">Protect your household</a><span class="fig"><b>12</b>of 15 years</span><span class="blk protection">Protection</span></li>
+          <li style="--c:var(--red); --t:#F4D0D0; --tn:#482739; --p:80"><span class="m part" aria-hidden="true"></span><a class="n" href="learn/protection/">Protect your household</a><span class="fig"><b>12</b>of 15 years</span><span class="blk protection">Protection</span></li>
           <li style="--c:var(--amber)"><span class="m" aria-hidden="true">✓</span><a class="n" href="learn/projected-wealth/">Invest 15% of your income</a><span class="fig"><b>15.8%</b></span><span class="blk growth">Growth</span></li>
-          <li style="--c:var(--amber); --t:#FFEFD8; --p:20"><span class="m part" aria-hidden="true"></span><a class="n" href="learn/portfolio-income/">Let assets pay the bills</a><span class="fig"><b>6</b>of 30 days</span><span class="blk growth">Growth</span></li>
+          <li style="--c:var(--amber); --t:#FFEFD8; --tn:#4F4239; --p:20"><span class="m part" aria-hidden="true"></span><a class="n" href="learn/portfolio-income/">Let assets pay the bills</a><span class="fig"><b>6</b>of 30 days</span><span class="blk growth">Growth</span></li>
         </ol>
       </div>
     </section>
@@ -490,22 +555,22 @@
       </div>
       <div class="two panel">
         <div class="keys" aria-hidden="true"><div>At 2 a.m.</div><div></div><div>With our system</div></div>
-        <div class="pair" style="--c:var(--purple); --t:#E7E4F0">
+        <div class="pair" style="--c:var(--purple); --t:#E7E4F0; --tn:#2F3051">
           <p class="worry">Payday was Friday. Where did it go?</p>
           <div class="num"><b>100%</b><span>planned</span></div>
           <p class="shows"><span class="blk budget">Budget</span>Claryo shows how much of each paycheck you gave a job.</p>
         </div>
-        <div class="pair" style="--c:var(--teal); --t:#DFF2F0">
+        <div class="pair" style="--c:var(--teal); --t:#DFF2F0; --tn:#244250">
           <p class="worry">If I lost my job, how long do we have?</p>
           <div class="num"><b>4.2</b><span>months</span></div>
           <p class="shows"><span class="blk cashflow">Cash Flow</span>Claryo counts the months your emergency fund would last.</p>
         </div>
-        <div class="pair" style="--c:var(--peri); --t:#E7E9F6">
+        <div class="pair" style="--c:var(--peri); --t:#E7E9F6; --tn:#2F3658">
           <p class="worry">Would they be all right without me?</p>
           <div class="num"><b>12</b><span>of 15 years</span></div>
           <p class="shows"><span class="blk protection">Protection</span>Claryo counts the years your life coverage supports them.</p>
         </div>
-        <div class="pair" style="--c:var(--amber); --t:#FFF2DF">
+        <div class="pair" style="--c:var(--amber); --t:#FFF2DF; --tn:#4F4239">
           <p class="worry">Will I ever get to stop working?</p>
           <div class="num"><b>6</b><span>of 30 days</span></div>
           <p class="shows"><span class="blk growth">Growth</span>Claryo counts the days a month your assets pay the bills.</p>
@@ -753,5 +818,6 @@
   window.addEventListener('scroll', on, { passive: true });
 })();
 </script>
+<script defer src="assets/js/theme.js"></script>
 </body>
 </html>

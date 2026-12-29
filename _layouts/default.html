@@ -14,6 +14,18 @@
 {%- endif %}
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F5F2F8">
+<script>
+  // The visitor's chosen theme, set before first paint; assets/js/theme.js runs the header's switch.
+  // `night-wait` keeps the day pictures unseen until their night twins are in. As in index.html.
+  try {
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      document.documentElement.classList.add('night-wait');
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0D1120');
+      setTimeout(function () { document.documentElement.classList.remove('night-wait'); }, 4000);
+    }
+  } catch (e) {}
+</script>
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 <meta property="og:title" content="{{ page_title | escape }} — Claryo: Paycheck System">
 <meta property="og:description" content="{{ page_desc | escape }}">
@@ -40,15 +52,37 @@
 
   :root {
     --ground: #F5F2F8;
+    --ground-rgb: 245, 242, 248;         /* the ground again, for the header */
     --ink: #1B1830;
+    --body: #3D3A50;
     --muted: #5E5A70;
     --line: rgba(27, 24, 48, 0.12);
     --card: #FFFFFF;
     --edge: rgba(122, 117, 127, 0.42);   /* elevatedPanelDecoration's outline */
     --hair: rgba(122, 117, 127, 0.35);   /* sheetListHairline */
     --purple: #7B6BAE;
+    --chip: #E7E3EE;                     /* a recessed chip or track */
+    --tag: #14202B;                      /* the app's tag: what is open or chosen */
+    --on-tag: #FFFFFF;
     --gutter: 16px;
   }
+  /* The dark theme, as in index.html: the app's own at night, the tag light with dark ink. */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ground: #0D1120;
+    --ground-rgb: 13, 17, 32;
+    --ink: #F2F6FC;
+    --body: #C8CFDF;
+    --muted: #9AA3BA;
+    --line: rgba(255, 255, 255, 0.12);
+    --card: #171D33;
+    --edge: rgba(170, 182, 214, 0.26);
+    --hair: rgba(170, 182, 214, 0.22);
+    --chip: #262D49;
+    --tag: #F2F6FC;
+    --on-tag: #12222F;
+  }
+  .night-wait img[src*="assets/scene/"] { opacity: 0 !important; }   /* not visibility: a hidden lazy picture is never fetched */
   @media (min-width: 640px) { :root { --gutter: 32px; } }
 
   * { box-sizing: border-box; }
@@ -70,10 +104,10 @@
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 var(--gutter); }
 
   /* ── Header: a full-bleed sticky bar; its hairline appears once the page scrolls ── */
-  .top { position: sticky; top: 0; z-index: 10; background: rgba(245, 242, 248, 0.96);
+  .top { position: sticky; top: 0; z-index: 10; background: rgba(var(--ground-rgb), 0.96);
          border-bottom: 1px solid transparent; }
   @supports ((-webkit-backdrop-filter: blur(12px)) or (backdrop-filter: blur(12px))) {
-    .top { background: rgba(245, 242, 248, 0.85); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+    .top { background: rgba(var(--ground-rgb), 0.85); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
   }
   .top.scrolled { border-bottom-color: var(--line); }
   .top > .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -94,6 +128,18 @@
     .top nav a { padding: 10px; margin: -10px; }
   }
   @media (max-width: 359px) { .top nav { gap: 14px; font-size: 0.875rem; } }
+  /* The theme's switch: a moon by day, a sun at night. Hidden until assets/js/theme.js can run it. */
+  .mode { -webkit-appearance: none; appearance: none; border: 0; background: none; padding: 0; margin: -6px -12px -6px -8px; width: 44px; height: 44px; border-radius: 50%;
+          display: grid; place-items: center; color: inherit; cursor: pointer; }
+  .mode[hidden] { display: grid !important; visibility: hidden; }   /* its place is kept, so the links do not move when it arrives */
+  .mode:hover { color: var(--ink); }
+  .mode:focus-visible { outline: 2px solid var(--purple); outline-offset: -4px; }
+  .mode svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .mode .sun, [data-theme="dark"] .mode .moon { display: none; }
+  [data-theme="dark"] .mode .sun { display: block; }
+  @media (prefers-reduced-motion: no-preference) {
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 300ms; animation-timing-function: cubic-bezier(0.645, 0.045, 0.355, 1); }
+  }
 
   /* ── The page: one readable column ── */
   main { max-width: 760px; padding: 40px 0 72px; }
@@ -185,6 +231,10 @@
     <nav aria-label="Site">
       <a href="{{ '/learn/' | relative_url }}"{% if page.url contains '/learn/' %} aria-current="page"{% endif %}>Learn</a>
       <a href="{{ '/support/' | relative_url }}"{% if page.url contains '/support/' %} aria-current="page"{% endif %}>Support</a>
+      <button type="button" class="mode" aria-pressed="false" aria-label="Dark mode" hidden>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.790A9 9 0 1 1 11.210 3 7 7 0 0 0 21 12.790z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2.200M12 19.300v2.200M2.500 12h2.200M19.300 12h2.200M5.300 5.300l1.550 1.550M17.150 17.150l1.550 1.550M5.300 18.700l1.550-1.550M17.150 6.850l1.550-1.550"/></svg>
+      </button>
     </nav>
   </div>
 </header>
@@ -236,5 +286,6 @@
   window.addEventListener('scroll', on, { passive: true });
 })();
 </script>
+<script defer src="{{ '/assets/js/theme.js' | relative_url }}"></script>
 </body>
 </html>

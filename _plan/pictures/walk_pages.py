@@ -1,7 +1,11 @@
 """Writes the Learn pages with levers (learn/<slug>/index.html, layout: walk) and their pictures
 (assets/scene/<slug>/p-<state>.webp) from the specs below.
 
-    python3 -I _plan/pictures/walk_pages.py <folder with the built pages' PNGs> <folder with the mockups' PNGs> <folder with Protection's PNGs> <folder with Budget's PNGs>
+    python3 -I _plan/pictures/walk_pages.py [--night] <folder with the built pages' PNGs> <folder with the mockups' PNGs> <folder with Protection's PNGs> <folder with Budget's PNGs>
+
+With --night the folders hold the same tests' pictures drawn in the app's dark theme (README.md here
+says how). Only pictures are written then, each to its day picture's path under assets/scene/night/,
+where assets/js/theme.js looks for it; the pages are the same for both themes.
 
 The words live HERE: change a step's words in its spec and run this again, never in the page.
 The pictures are the app's own, drawn by the app repo's test/report_pictures/website_learn_test.dart,
@@ -12,7 +16,9 @@ import os, sys
 from PIL import Image
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
-LEARN, MOCKS, PROTECT, BUDGET = (sys.argv[1:5] + [None, None, None, None])[:4]
+NIGHT = '--night' in sys.argv
+LEARN, MOCKS, PROTECT, BUDGET = ([a for a in sys.argv[1:] if a != '--night'] + [None, None, None, None])[:4]
+SCENE = os.path.join(ROOT, 'assets', 'scene', *(['night'] if NIGHT else []))
 OWN = 'You set this one yourself. Change a lever, or go back to the walk.'
 
 def stops(n): return [str(i) for i in range(n)]
@@ -340,7 +346,9 @@ def card_of(im, h):
     """Home's steps card, cut from 12px over its top edge. The card stands lower the fewer lines it has,
     so a fixed band would cut the household's feet in above it; the sky under it is carried down instead."""
     mid = im.width // 2
-    top = next(y for y in range(500, im.height) if all(c >= v for c, v in zip(im.getpixel((mid, y)), (240, 246, 248)))) - 12
+    # The card is the lightest thing under the household by day; at night it is one flat colour (#22365A).
+    card = (lambda c: all(abs(a - b) <= 2 for a, b in zip(c, (0x22, 0x36, 0x5A)))) if NIGHT else (lambda c: all(a >= b for a, b in zip(c, (240, 246, 248))))
+    top = next(y for y in range(500, im.height) if card(im.getpixel((mid, y)))) - 12
     return band(im, top, h)
 
 def band(im, top, h):
@@ -357,7 +365,7 @@ def write(page):
     kind, pattern = page['src']
     x0, y0, x1, y1 = page['crop']
     w, h = x1 - x0, y1 - y0
-    out = os.path.join(ROOT, 'assets', 'scene', slug)
+    out = os.path.join(SCENE, slug)
     if SRC[kind]:
         os.makedirs(out, exist_ok=True)
         for key in page['states']:
@@ -378,6 +386,9 @@ def write(page):
             wide.paste(cut, (side, 0))
             cut = wide
         cut.resize((640, 480), Image.LANCZOS).save(os.path.join(out, 'cover.webp'), quality=82, method=6)
+    if NIGHT:
+        print(f'{slug:22} {len(page["states"]):3} night pictures {sum(os.path.getsize(os.path.join(out, f)) for f in os.listdir(out)) // 1024:5} KB')
+        return
     url = lambda key: "{{ '/assets/scene/%s/p-%s.webp' | relative_url }}" % (slug, key)
     first = page['steps'][0][0]
     shots = '\n'.join(
