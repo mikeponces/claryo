@@ -83,7 +83,100 @@ Still open inside it: the four figures must be the same household's figures as e
 
 Still open inside it: the price answer's last sentence depends on open decision F. The retired words in today's answers are listed under *Mockups in review*, mockup 5, for the copy pass. 
 
-## The build — at a preview address (2026-12-29)
+## The build — at the root (2026-12-29)
+
+**The page is `index.html` now** (founder, 2026-12-29: *"move it to root and apply these fixes"*). It was first built at `next/index.html`, a call Claude made without asking; the founder deployed it there, looked, and moved it. `next/` is gone, the old page is in git history, and the iPad strip left with it. What follows under *First built at a preview address* is the record of that first build; where it disagrees with this part, this part is the page.
+
+**His five fixes, as built**
+
+1. **Home's card in the phone matches the card under the opening.** Home is now drawn in the page, as an SVG on a 390-point screen, where it was an older picture. Same title, same six step names, same figures. The other four tabs are still pictures.
+2. **The family of four stands in section 2**, the same four as in the phone. The grandmother and the dog stand only at the download. The four's name tags are drawn by the page: the older picture had tagged the boy Mia and the girl Leo, so the page tags the boy Leo and the girl Mia, as the download does.
+3. **Built for breadwinners is about the paycheck system** (his words: *"we talk about the paycheck system here, not just the planning of a paycheck. it's about knowing where the next peso should go and planning ahead of time as well"*). Abby's paragraph, her pick of three: *"You carry financial responsibility for a household, on one income or two. With a paycheck system, you settle two things ahead of time: what each paycheck does before it arrives, and where the next peso goes. The six steps below are the order."*
+4. **Section 4 talks about the system** (his words: *"four worries our system puts to rest. I think we should talk more about system, and plan is secondary. 'every job you gave it, before it arrived' - what kind of slop is that?"*). The line under the heading is his: *Four worries our system puts to rest.* The right-hand column is labelled *With our system*. Abby rewrote all four right-hand lines as whole sentences with Claryo as the subject, her pick of two sets: *Claryo shows how much of each paycheck you gave a job. / Claryo counts the months your emergency fund would last. / Claryo counts the years your life coverage supports them. / Claryo counts the days a month your assets pay the bills.* The lesson for the copy pass: no fragments, no lines a reader has to solve.
+5. **Every question starts closed.**
+
+**Abby's other versions** (not used). Paragraph: *"…That income is limited, so you run it through a system. You plan each paycheck before it arrives, and six steps, in order, show where the next peso goes."* and one that names the order in words. Section 4, with the reader as the subject: heading *Know where your household stands*, label *With the system*, lines *You give every peso a job before payday. / You see how many months your emergency fund would last. / You see how many years your life coverage supports them. / You see how many days a month your assets pay the bills.* Her caution stands: the heading says *covered* over a sample that shows 12 of 15 years.
+
+**The sweep of the landing page's code and assets** (his ask: *"a full sweep cleanup of our landing page codebase"*)
+
+- The old page went whole: 3,016 lines became 736, 287 KB became 59 KB. With it went its second copy of the currency script, its sprite of some forty glyphs, the motion script and the iPad strip.
+- Every rule in the new page's stylesheet matches something in the page, except the store badges' three rules, which are kept on purpose beside the commented-out badges. No id is unused.
+- Every file under `assets/` is referred to by a page, apart from the fonts' licence. `assets/scene/home.webp` went with fix 1; `family.webp` came in.
+- The first load is now 416 KB before fonts.
+- One comment the move made untrue was corrected (`_includes/glyphs.html` said its glyphs were copies of the landing page's sprite).
+- The two whole-page pictures of the preview were removed from `_plan/pictures/`.
+- Checked after the sweep: the Pages build serves `index.html` byte for byte; `links.test.mjs` passes on all 20 pages; `calc_math.test.mjs` passes (101), both run again after the word change; 1280 and 390 wide render with no sideways scroll and no console errors.
+- Not touched in that pass: the shared header and footer, the guides, the 404 page and the tool pages. Tools left them later the same day (below).
+
+**"Cover" left the website** (founder, 2026-12-29: *"I hate the 'cover' your household. it's supposed to be 'protect'. cover is such an awkward word … 'covered' is fine"*). The rule: never the bare word. The verb is *protect*, the noun is *coverage*, and *covered* stays.
+
+- Landing page: *Cover your household* became *Protect your household* in the phone's card and in section 2; *It covers three pillars* became *It has three pillars*.
+- Other pages, one line each: the life insurance guide (*the adult they protect*), the emergency fund guide (*would pay for*), the emergency fund calculator's description (*holds*), the critical illness calculator (*the part nothing pays for*), the life coverage calculator (*A short span to protect*, *A long span to protect*).
+- Left alone: the address `/tools/life-cover/` (public, linked from outside), and code comments and names.
+- The app still says *Cover your household*. Its sweep is on the Lens refactor sweep session's agenda, to run after run 10 closes, with the rule going into Abby's file. Until then the site is ahead of the app on this word.
+
+**The order of the six steps** (founder, 2026-12-29: *"the order of the timeline is incorrect - it must be budget below, to follow the logo"*). This is what his earlier *"order of the timeline is wrong"* meant. Wherever the steps stand in a column, Budget is at the foot and they climb to Growth, as the logo's blocks do: in the phone's Home card, and in section 2's card at phone width. Across a desktop the card still reads left to right from Budget. The source order of the list stays the order to build in. The app's own Home stands the same way today.
+
+**The six recommendations, answered** (founder, 2026-12-29: okay to five, and *"i think php is fine"*)
+
+1. **Tools is out of the rest of the site.** The shared header reads Learn and Support, the footer has three columns, the guides have no door to a calculator, and the 404 page lists Home and Learn. Each of the seven tool addresses is now a small plain page that forwards to its guide (emergency fund, life coverage, critical illness, debt payoff) or to Learn (investment rate, projected wealth, the tools index); they are `noindex` and out of the sitemap. `_layouts/tool.html` is gone. `calc-math.js` and its tests stay, and three guides still load it. The calculators' styles in `_includes/steps-style.html` and the form half of `steps.js` are left in place for when the calculators return.
+2. **Six of the nine pictures are retaken from the app** (2026-12-29, evening; founder: *"do it here and if you can, can you ask run 10 to pause for a bit"*). Run 10 held for about twenty minutes and was released. See *The pictures, retaken* below. The other three wait for run 10 to build their pages.
+3. **The link preview picture is redrawn** (`_og/og-image.html` → `assets/og-image.png`): Home's sky, the same words, and the family of four where the four blocks stood.
+4. **`_plan/mockups/` is trimmed from 39 MB to 6.3 MB.** Kept: each folder's `src/` and `img/`, `shared/`, `build.py`, and the decision sheets, now `sheet.jpg`. Removed and ignored by git: the built pages and the `pictures/` the sheets are laid out from; `build.py <folder>` makes them again (checked on `05-questions-a`). Where this plan names a spec such as `01-opening/b.html`, build its folder to get the file. The 39 MB stays in the repo's history.
+5. **The page stays in pesos for every visitor** (*"i think php is fine"*). This settles open decision F and the currency question: ₱999 and *peso* for everyone, no currency script on the landing page. The guides keep theirs.
+6. **Section 3's words are Abby's**, her pick of two sets: the line *Every place drawn on a tab opens its own page. Here are five of them.* and the questions *Where will this paycheck go? / Is our emergency fund big enough? / How long is my family covered? / What could my investments grow to? / What is my portfolio made of?* The heading stayed. Her other set: *Each question has its own page*, with *Where does this paycheck go? / How many months do we have saved? / Do I have enough life coverage? / What will my investments be worth? / What am I invested in?*
+
+One more retired name went with the guides' layout: its line about the app said *cash reserves, protection and growth* and now says *cash flow, protection and growth*.
+
+Checked after all of it: the Pages build serves `index.html` byte for byte and leaves `_plan/` out; `links.test.mjs` passes on all 20 pages; `calc_math.test.mjs` passes (101); at 1280 and 390 wide the steps stand in the new order with no sideways scroll and no console errors; `/tools/life-cover/` lands on the life insurance guide.
+
+### The pictures, retaken (2026-12-29)
+
+**How.** One new test in the app repo, `test/report_pictures/website_screens_test.dart` (that folder is ignored by git, so it shows in no diff; it is meant to stay). It opens the app's own router on one invented household and writes each screen as a bare 780×1688 phone. Nothing else in the app repo was touched. To take them again:
+
+1. `python3 -I _plan/pictures/peso_fonts.py <app repo>/assets/google_fonts <fonts folder>` (needs fontTools). Figtree has no peso sign and a Flutter test has no system font to fall back on, so "₱" drew as a blank box. The script makes copies of the five font files with a peso sign built from the font's own P and two bars. A phone draws the sign from its own system font, so the pictures' peso sign is close to a phone's, not identical.
+2. In the app repo: `flutter test --dart-define=REPORT_PICTURES=<folder> --dart-define=WEBSITE_FONTS=<fonts folder> test/report_pictures/website_screens_test.dart`.
+3. Convert the PNGs to WebP at quality 86 into `assets/scene/`, then `python3 -I _plan/pictures/cut_households.py <folder>` for the two family pictures.
+
+**The household**, in pesos: Marco (first drawn as Michael) and Maria, their daughter Mia and son Leo. Two paychecks of ₱60,000 a month, every one planned, and ₱16,800 a month from a rental flat, shares and bonds. ₱336,000 in the emergency fund, ₱164,000 owed on a car loan and a card, a ₱9.66M life policy against a goal of 15 years.
+
+**What the app works out for them, and what the page now says in its own words** (Home's card in the phone, section 2's card, section 4's circles):
+
+| Step | The app's figure |
+|---|---|
+| Give every peso a job | Planned |
+| Clear consumer debt | 1.2 months of income |
+| Hold a 3 to 6 month emergency fund | 4.2 months of expenses |
+| Protect your household | 12 of 15 years |
+| Invest 15% of your income | 15.8% |
+| Let assets pay the bills | 6 of 30 days |
+
+Two figures changed on the page to match: investing was 18.8% and is 15.8%, and the days were 18 of 30 and are 6 of 30. Six days suits a household that still owes on a card; eighteen did not.
+
+**Retaken, from the app as it stands:** the Budget, Cash Flow, Protection and Growth tabs, a paycheck's page, and the life coverage page. **Also from the app now:** the family of four and the household of six are cut from the app's own Home (`family.webp`, `household.webp`), where they were stand-ins joined from older pictures. The six are the same four with a grandmother and the dog; both children are the size the app draws them, so there is no "small child".
+
+**Not retaken:** the Emergency Fund, projected wealth and investment portfolio pictures. Their Scene designs exist only as run 10's mockups; the app's own pages are still the older design (run 10 items 21, 27 and 28, pending). They stay as the mockup pictures, in dollars, until those pages are built. So two of the five page pictures are in pesos and three in dollars.
+
+**The app's Home already lists Budget at the foot and Growth at the top**, which is the order the founder asked the page for. The app's Home still says *Cover your household* and titles the household by the display name; the page's drawn Home says *Protect your household* and *Sanchez Family*.
+
+**Title case** (founder, by relay from the Lens refactor sweep session, 2026-12-29: page titles with each word capitalized, applied to the app, and to the website now if possible). Every app page title on the website is inside a picture, so it changes when the app's title does and the test is run again. Told to the sweep session: *Emergency Fund*, *Investment Portfolio*, *Your Projected Wealth*, *Your Life Coverage* (with a name, *Michael's Life Coverage*). Open: whether the website's own guide titles go to title case now or follow the app's walks.
+
+Checked after the retake: the Pages build serves `index.html` byte for byte; `links.test.mjs` passes on all 20 pages; `calc_math.test.mjs` passes (101); 1280 and 390 wide, no sideways scroll, no console errors, no broken picture. The first load is 400 KB before fonts.
+
+### The household's three pictures, two of them moving (2026-12-29, late)
+
+The founder's ask: *"can the built for breadwinners family be in the background of them walking. and the download family be in the couch? so that we showcase all family backgrounds? and can they move? if not it's fine"*. And: *"find another name for 'michael'"*, then *"Marco"*.
+
+- **Marco, not Michael,** in every picture and every tag. The surname stays Sanchez; he asked only for the first name. The footer's copyright line is his own name and is untouched.
+- **The page now shows all three of Home's pictures of the household.** The portrait is in the phone's Home (the four). *Walking together* is beside *Built for breadwinners* (the four; the app draws it for up to four). *At home*, on the couch, is at the download (the four, a grandmother and the dog; the app draws it for up to seven).
+- **They move.** Each scene is a still (`walking.webp`, `at-home.webp`) and eight seconds of the app's own drawing at rest as a silent loop (`walking.mp4` 168 KB, `at-home.mp4` 103 KB). The loop is fetched only when its picture nears the screen and only with motion; once it plays it takes the still's place, and it stops off screen. Reduce motion, no scripts, or a phone that will not play it all keep the still. Eight seconds is five of the adults' paces and eight of the children's, so the walk loops with no jump; the couch has no fixed beat, so its last frames ease back into the first.
+- **Each scene fades into the page at its edges,** so neither stands in a box. The household no longer rises over the download band's top edge, as approved mockup 4 had it: a scene with its own room does not overhang cleanly. The cut-out of the six is gone from the page (`household.webp` deleted); the cut-out of the four stays for the phone and the link preview.
+- **How the films are made:** the same test writes 96 whole-phone frames of each (`film-walking/`, `film-at-home/` under the pictures folder); each scene is cropped out (walking: rows 250 to 724 of the 2x frame; at home: rows 330 to 730) and encoded with `ffmpeg -framerate 12 … -c:v libx264 -preset slow -tune animation -crf 27 -pix_fmt yuv420p -movflags +faststart`.
+- **Run 10 held a second time** (about fifteen minutes) and was released. It suggested a copy of the app outside the repo for any further retakes, so that it need not stop a builder; that copy is not set up yet.
+
+Checked: both loops load, play and give way to the still off screen (read from the page in the browser at 1280 and 390 wide); no sideways scroll, no console errors; the Pages build serves `index.html` byte for byte; `links.test.mjs` passes on all 20 pages; `calc_math.test.mjs` passes (101). The first load is still 400 KB before fonts; all pictures and both loops together are 1.0 MB. Not checked: an iPhone's Safari, where a silent autoplaying loop is the usual risk, and how the motion feels.
+
+### First built at a preview address
 
 The founder asked for the landing page to be built so he can deploy and observe, with Learn and the rest parked until the landing page is good. **It is built at `next/index.html`, served at `claryoapp.com/next/`,** and the live `index.html` is untouched. The preview is marked `noindex`, is linked from nowhere and is not in the sitemap.
 
@@ -124,11 +217,11 @@ Why a preview address and not the live page: the gate's own rule says every pict
 - The Pages build publishes `next/index.html` byte for byte. `links.test.mjs` passes on all 21 pages, the new one included. `calc_math.test.mjs` passes (101).
 - Not checked: reduce motion and scripts off (reasoned from the CSS, not seen), Safari on an iPhone, and how the motion feels. Those are the founder's on the deployed page.
 
-**Before it replaces `index.html`**
+**Still owed, now that it is the live page**
 
 1. Every picture retaken from the app as it stands, with the household of six and one set of figures, in pesos or with no currency in view.
 2. The site's currency script, if any figure with a currency is left in the page's own text.
-3. The canonical, Open Graph and JSON-LD blocks come over from the live page, `noindex` goes, and the `../` in every path goes.
+3. ~~The canonical, Open Graph and JSON-LD blocks come over, `noindex` goes, and the `../` in every path goes.~~ Done with the move.
 4. Tools leaves the rest of the site (see *Removing Tools*), and the layout's header and footer change to match this page's.
 5. The copy pass with Abby: section 3's heading, line and five questions are still Claude's placeholders.
 6. The `tech-website` skill in the app repo is brought up to date, once no run is executing there.

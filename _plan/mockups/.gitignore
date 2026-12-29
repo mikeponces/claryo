@@ -1,0 +1,4 @@
+# Made by build.py from src/ and img/: one self-contained page per way, and the pictures each sheet
+# is laid out from. Run `python3 -I _plan/mockups/build.py <folder>` to make them again.
+/*/*.html
+pictures/

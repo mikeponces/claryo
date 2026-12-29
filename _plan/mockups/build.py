@@ -5,7 +5,10 @@
 For each folder: every src/*.html becomes ONE self-contained file beside src/ (stylesheet,
 fonts and pictures inlined), so it opens whole from the file pane, a browser or a server.
 Then Chrome takes a picture of each way at 1280x800 and 390x844 and they are laid out on
-sheet.png, the decision sheet.
+sheet.jpg, the decision sheet.
+
+Only src/, img/ and each sheet.jpg are kept in git (see .gitignore): the built pages and the pictures
+the sheets are laid out from are made again by running this.
 """
 import base64, json, mimetypes, os, re, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageFont
@@ -96,7 +99,7 @@ def sheet(folder, spec):
             shoot('file://' + os.path.join(folder, way['key'] + '.html') + way.get(name, ''), w, h, shot)
             img.paste(Image.open(shot).resize((tw, th), Image.LANCZOS), (x, y))
         y += max(dh, ph) + 8
-    img.crop((0, 0, width, y + pad - 8)).save(os.path.join(folder, 'sheet.png'))
+    img.crop((0, 0, width, y + pad - 8)).save(os.path.join(folder, 'sheet.jpg'), quality=86, optimize=True)
 
 
 for name in sys.argv[1:]:
@@ -109,4 +112,4 @@ for name in sys.argv[1:]:
     spec = os.path.join(folder, 'src', 'sheet.json')
     if os.path.exists(spec):
         sheet(folder, json.load(open(spec)))
-        print('%s/sheet.png' % name)
+        print('%s/sheet.jpg' % name)
