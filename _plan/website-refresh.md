@@ -650,5 +650,5 @@ From the app repo's `tech-website` skill:
 2. Settle the sample household (D).
 3. ~~Mock up the landing page, one section at a time.~~ Done 2026-12-29: all five sections are under *Approved mockups*. Left on the landing page: the header and footer, which of sections 4 and 5 comes last, and the fixes held for the end.
 4. Mock up the Learn pages, one page at a time. Same.
-5. Copy pass with Abby once the sections are fixed.
+5. ~~Copy pass with Abby once the sections are fixed.~~ Done 2026-12-31: every page but the legal texts, at 7th grade or lower (`_tests/reading.test.mjs`).
 6. Build, only what has an approved mockup.

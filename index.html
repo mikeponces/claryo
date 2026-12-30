@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claryo: Paycheck System | Plan your paycheck. Secure your future.</title>
-<meta name="description" content="Plan your paycheck. Secure your financial future — in the right order.">
+<meta name="description" content="Your family counts on your income. Claryo helps you plan each paycheck before it arrives, then shows you what to work on next.">
 <link rel="canonical" href="https://claryoapp.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://claryoapp.com/">
 <meta property="og:site_name" content="Claryo">
 <meta property="og:title" content="Claryo: Paycheck System | Plan your paycheck. Secure your future.">
-<meta property="og:description" content="Plan your paycheck. Secure your financial future — in the right order.">
+<meta property="og:description" content="Your family counts on your income. Claryo helps you plan each paycheck before it arrives, then shows you what to work on next.">
 <meta property="og:image" content="https://claryoapp.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,7 +22,7 @@
   "@type": "SoftwareApplication",
   "name": "Claryo: Paycheck System",
   "alternateName": "Claryo",
-  "description": "Plan your paycheck. Secure your financial future — in the right order.",
+  "description": "Your family counts on your income. Claryo helps you plan each paycheck before it arrives, then shows you what to work on next.",
   "url": "https://claryoapp.com/",
   "operatingSystem": "iOS, Android",
   "applicationCategory": "FinanceApplication",
@@ -149,9 +149,11 @@
   h2 { margin: 0; font-weight: 800; font-size: 2.75rem; line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
   .sub { margin-top: 16px; font-size: 1.125rem; color: var(--body); max-width: 29em; }
   .panel { background: var(--card); box-shadow: var(--shadow); }
-  /* A pillar's block, as the logo and the app's navigation draw it. White ink on all four, as the app has it. */
+  /* A pillar's block. Only purple takes white ink here: at this size white on the other three is 1.7 to 3.5:1. The opening's
+     big blocks keep the app's own white (2026-12-31). */
   .blk { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 7px; color: #fff; font-weight: 700; font-size: 0.8125rem; line-height: 1; }
   .budget { background: var(--purple); } .cashflow { background: var(--teal); } .protection { background: var(--peri); } .growth { background: var(--amber); }
+  .blk.cashflow, .blk.protection, .blk.growth { color: #1B1830; }
   .tick { flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--green); color: #fff; display: inline-grid; place-items: center; font-size: 11px; font-weight: 800; font-style: normal; }
   @media (max-width: 720px) { section { padding: 36px 0; } h2 { font-size: 2rem; } .sub { font-size: 1.03125rem; } }
 
@@ -458,7 +460,7 @@
       <div class="words">
         <p class="eyebrow">The breadwinner's paycheck system</p>
         <h1>Plan your paycheck. Secure your future.</h1>
-        <p class="lead">Have a plan before payday arrives. Then build these pillars in order: cash flow, protection, growth.</p>
+        <p class="lead">Your family counts on your income. Claryo helps you plan each paycheck before it arrives, then shows you what to work on next.</p>
         <a class="notify" data-launch href="mailto:hello@claryoapp.com?subject=Tell%20me%20when%20Claryo%20launches&amp;body=My%20phone%3A%20iPhone%20%2F%20Android%20(delete%20one)"><span class="nchip"><svg aria-hidden="true"><use href="#g-envelope"/></svg></span><span class="nw"><b>Email me when Claryo launches</b><span>One email on launch day, nothing else.</span></span><svg class="ncar" aria-hidden="true"><use href="#g-right"/></svg></a>
         <!-- Store badges hidden until both listings are in production (founder, 2026-11-15).
              Uncomment to restore; each badge becomes an <a> once its listing is live.
@@ -494,11 +496,11 @@
           <button type="button" class="home on" aria-pressed="true" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.500v-5.500h-5V20H5a1 1 0 0 1-1-1z"/></svg></button>
         </div>
         <div class="says">
-          <p>The orchard. How many days of the month your portfolio already pays for.</p>
-          <p>Three rings round the house. What gets through is what isn't covered yet.</p>
-          <p>Income comes in as a waterfall. Each stream is as wide as its share.</p>
-          <p>The month as land. Every payday is a pool that fills as you move the money.</p>
-          <p class="on">Your household, and the six steps in the order that matters.</p>
+          <p>Your investments can pay you. See how many days of the month they pay for.</p>
+          <p>See which risks your insurance would stop, and which ones could still get in.</p>
+          <p>See where a month's pay goes. The wider the stream, the more money it carries.</p>
+          <p>See your whole month. Each payday is a pool that fills as you carry out your plan.</p>
+          <p class="on">Your family, and the six steps to take, in order.</p>
         </div>
       </div>
     </div>
@@ -510,7 +512,7 @@
     <section class="who" aria-labelledby="who">
       <div>
         <h2 id="who">Built for breadwinners</h2>
-        <p class="sub">You carry financial responsibility for a household, on one income or two. With a paycheck system, you settle two things ahead of time: what each paycheck does before it arrives, and where the next peso goes. The six steps below are the order.</p>
+        <p class="sub">If a family lives on your pay, you're a breadwinner. With a paycheck system, you decide where your pay goes before it arrives. You also know what to work on next. Here are the six steps, in order.</p>
       </div>
       <figure class="scene">
         <div class="pic">
@@ -537,14 +539,14 @@
     <section aria-labelledby="pages">
       <div class="centred">
         <h2 id="pages">A page for every question</h2>
-        <p class="sub">Every place drawn on a tab opens its own page. Here are five of them.</p>
+        <p class="sub">Here are five of them. Pick one to see how it works.</p>
       </div>
       <div class="row5">
         <a class="pg" href="learn/paycheck/"><span class="blk budget">Budget</span><span class="q">Where will this paycheck go?</span><span class="scr"><img src="assets/scene/page-plan.webp" width="780" height="1688" loading="lazy" alt="A paycheck's plan: a gate and its five flows, to Save, Repay, Spend, Earmark and Invest"></span></a>
         <a class="pg" href="learn/emergency-fund/"><span class="blk cashflow">Cash Flow</span><span class="q">Is our emergency fund big enough?</span><span class="scr"><img src="assets/scene/page-emergency-fund.webp" width="780" height="1688" loading="lazy" alt="The Emergency Fund page: a pool with a gauge marked in months of expenses"></span></a>
-        <a class="pg" href="learn/life-coverage/"><span class="blk protection">Protection</span><span class="q">How long is my family covered?</span><span class="scr"><img src="assets/scene/page-life-coverage.webp" width="780" height="1688" loading="lazy" alt="The life coverage page: the years the coverage funds, as a stone wall round the house"></span></a>
+        <a class="pg" href="learn/life-coverage/"><span class="blk protection">Protection</span><span class="q">How long could my family live without my pay?</span><span class="scr"><img src="assets/scene/page-life-coverage.webp" width="780" height="1688" loading="lazy" alt="The life coverage page: the years the coverage funds, as a stone wall round the house"></span></a>
         <a class="pg" href="learn/projected-wealth/"><span class="blk growth">Growth</span><span class="q">What could my investments grow to?</span><span class="scr"><img src="assets/scene/page-projected-wealth.webp" width="780" height="1688" loading="lazy" alt="The projected wealth page: four trees, ten years apart"></span></a>
-        <a class="pg" href="learn/investment-portfolio/"><span class="blk growth">Growth</span><span class="q">What is my portfolio made of?</span><span class="scr"><img src="assets/scene/page-portfolio.webp" width="780" height="1688" loading="lazy" alt="The investment portfolio page: a core and its satellites"></span></a>
+        <a class="pg" href="learn/investment-portfolio/"><span class="blk growth">Growth</span><span class="q">What am I invested in?</span><span class="scr"><img src="assets/scene/page-portfolio.webp" width="780" height="1688" loading="lazy" alt="The investment portfolio page: a core and its satellites"></span></a>
       </div>
     </section>
 
@@ -560,7 +562,7 @@
         <div class="pair" style="--c:var(--purple); --t:#E7E4F0; --tn:#2F3051">
           <p class="worry">Payday was Friday. Where did it go?</p>
           <div class="num"><b>100%</b><span>planned</span></div>
-          <p class="shows"><span class="blk budget">Budget</span>Claryo shows how much of each paycheck you gave a job.</p>
+          <p class="shows"><span class="blk budget">Budget</span>Claryo shows how much of your paycheck has a job.</p>
         </div>
         <div class="pair" style="--c:var(--teal); --t:#DFF2F0; --tn:#244250">
           <p class="worry">If I lost my job, how long do we have?</p>
@@ -570,22 +572,22 @@
         <div class="pair" style="--c:var(--peri); --t:#E7E9F6; --tn:#2F3658">
           <p class="worry">Would they be all right without me?</p>
           <div class="num"><b>12</b><span>of 15 years</span></div>
-          <p class="shows"><span class="blk protection">Protection</span>Claryo counts the years your life coverage supports them.</p>
+          <p class="shows"><span class="blk protection">Protection</span>Claryo counts the years your family would have money.</p>
         </div>
         <div class="pair" style="--c:var(--amber); --t:#FFF2DF; --tn:#4F4239">
           <p class="worry">Will I ever get to stop working?</p>
           <div class="num"><b>6</b><span>of 30 days</span></div>
-          <p class="shows"><span class="blk growth">Growth</span>Claryo counts the days a month your assets pay the bills.</p>
+          <p class="shows"><span class="blk growth">Growth</span>Claryo counts the days of each month your investments pay for.</p>
         </div>
       </div>
 
       <div class="band panel">
         <figure class="scene cast">
           <div class="pic">
-            <img src="assets/scene/at-home.webp" width="780" height="400" loading="lazy" alt="The household at home on the couch with a book: Nana, May, Mike, Tim, Rose and their dog Biscuit">
-            <video muted loop playsinline preload="none" width="780" height="400" data-src="assets/scene/at-home.mp4" aria-hidden="true" tabindex="-1"></video>
+            <img src="assets/scene/at-home.webp" width="840" height="478" loading="lazy" alt="The household at home on the couch with a book: Nana, May, Mike, Tim, Rose and their dog Biscuit">
+            <video muted loop playsinline preload="none" width="840" height="478" data-src="assets/scene/at-home.mp4" aria-hidden="true" tabindex="-1"></video>
           </div>
-          <div class="names" aria-hidden="true"><span style="left:18%">Nana</span><span style="left:30.300%">May</span><span style="left:42.600%">Mike</span><span style="left:55%">Tim</span><span style="left:67.400%">Rose</span><span style="left:83.500%">Biscuit</span></div>
+          <div class="names" aria-hidden="true"><span style="left:20.700%">Nana</span><span style="left:32.400%">May</span><span style="left:44%">Mike</span><span style="left:55.700%">Tim</span><span style="left:67.400%">Rose</span><span style="left:82.700%">Biscuit</span></div>
         </figure>
         <div class="dl">
           <h3>Start with your next paycheck</h3>
@@ -618,7 +620,7 @@
             <div class="cost">
               <div class="price"><b>₱999</b><span>paid once</span></div>
               <div>
-                <p>You pay once, when you download it. There's no free version or trial. Outside the Philippines, the App Store or Google Play shows your country's price.</p>
+                <p>You pay once, when you download it. There's no free version or trial. Outside the Philippines, your app store shows the price where you live.</p>
                 <ul class="facts">
                   <li><i class="tick" aria-hidden="true">✓</i>No subscription</li>
                   <li><i class="tick" aria-hidden="true">✓</i>No in-app purchases</li>
@@ -630,41 +632,41 @@
           </div>
         </details>
         <details>
-          <summary>How is Claryo different from a budgeting or expense-tracking app?</summary>
+          <summary>How is Claryo different from other budget apps?</summary>
           <div class="a">
-            <p>Most apps record each purchase after it happens. In Claryo, you plan each paycheck before it arrives and track your balances once a month, which keeps the bigger picture in view. You direct your money instead of letting it direct you.</p>
-            <p>Claryo also goes past the budget. It has three pillars, built in order: Cash Flow (your emergency fund and debt), Protection (life, health and medical insurance) and Growth (your investments and the income they pay). Together they show whether all your household's financial bases are covered.</p>
+            <p>Most apps record what you spent after the money is gone. In Claryo, you plan each paycheck before it arrives. Then you update your balances once a month, so you can see how you're doing.</p>
+            <p>Claryo also helps with what comes after a budget. There are three parts, and you build them in order. Cash Flow is your emergency fund and your debt. Protection is your life, health and medical insurance. Growth is your investments and the money they pay you.</p>
           </div>
         </details>
         <details>
           <summary>If Claryo is for breadwinners, can I use it if I'm single or have no dependents?</summary>
           <div class="a">
-            <p>Yes. To us, a breadwinner is anyone who takes responsibility for their household's financial future, and a household can be just you. If you put in the effort, think long-term and want to keep improving, Claryo is for you.</p>
+            <p>Yes. A breadwinner is anyone who takes care of a household's money, and a household can be just you. If you think long-term and you're willing to do the work, Claryo is for you.</p>
           </div>
         </details>
         <details>
-          <summary>Can I use Claryo if my income is irregular?</summary>
+          <summary>Can I use Claryo if my income changes from month to month?</summary>
           <div class="a">
-            <p>Yes. We recommend a fixed payday schedule even when your income is irregular, because the same paycheck on the same days makes your plan consistent and predictable. An employer sets an employee's salary. If you're self-employed, you set your own.</p>
-            <p>Estimate what you'll earn this year and pay yourself the same amount each payday, sized to that estimate. When a month falls short, withdraw the difference from your emergency fund. When a large payment comes in, replenish the fund.</p>
+            <p>Yes. Pay yourself the same amount on the same days, even if your income changes. It makes planning easier. A boss sets a worker's salary. If you work for yourself, you set your own.</p>
+            <p>Start by guessing what you'll earn this year. Split that into equal paychecks. In a slow month, take what's missing from your emergency fund. When a big payment comes in, fill the fund back up.</p>
           </div>
         </details>
         <details>
           <summary>Do I need to know a lot about finance to use it?</summary>
           <div class="a">
-            <p>No. Claryo tracks the few numbers that matter most to your household, in order: plan your paycheck first, then build Cash Flow, Protection and Growth one at a time, moving on as your understanding grows. Each tab also has a short tutorial. You don't need to know a lot today, but you will learn as you go.</p>
+            <p>No. You start with one paycheck. Then you work on Cash Flow, Protection and Growth, one at a time. Claryo shows you only the few numbers that matter most. Every tab but Home has a short lesson, so you learn as you go.</p>
           </div>
         </details>
         <details>
           <summary>Is my financial data safe?</summary>
           <div class="a">
-            <p>Claryo never asks for bank logins, account or card numbers, or government IDs. There are no ads and no tracking, and your data is never sold. What you enter is stored on Supabase servers, encrypted in transit and at rest, and each account can read only its own data.</p>
+            <p>Claryo never asks for your bank login, or for card, account or government ID numbers. It has no ads and no tracking, and we never sell your data. What you enter is encrypted, or scrambled, on its way to our servers and while it's stored there. A company called Supabase runs those servers. Each account can read only its own data.</p>
           </div>
         </details>
         <details>
           <summary>How do I get help, report a bug or suggest a feature?</summary>
           <div class="a">
-            <p>Email us at <a href="mailto:hello@claryoapp.com">hello@claryoapp.com</a>, or post on the feedback board in Settings › Support, where you can also vote on other people's posts. Other users can see board posts, but not who wrote them.</p>
+            <p>Email us at <a href="mailto:hello@claryoapp.com">hello@claryoapp.com</a>. You can also use the feedback board in the app, under Settings › Support. Post your own idea there, or vote on someone else's. Other users can see your post, but not who wrote it.</p>
           </div>
         </details>
       </div>
@@ -689,7 +691,6 @@
       <nav aria-labelledby="f-claryo">
         <h2 id="f-claryo">Claryo</h2>
         <ul>
-          <li><a href="beta/">Beta</a></li>
           <li><a href="support/">Support</a></li>
           <li><a href="privacy/">Privacy Policy</a></li>
           <li><a href="terms/">Terms of Use</a></li>

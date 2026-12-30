@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Learn
-description: Lessons on the questions a household's money raises, from a paycheck and debt to life coverage and investing. Change a setting and the app's own drawing answers.
+description: Short lessons on money for families, from your first paycheck plan to debt, insurance and investing.
 doc: false
 style: |
   /* A lesson's tile: its drawing over its name, as an option tile in the app holds a drawing
@@ -23,7 +23,8 @@ style: |
   @media (max-width: 559px) {
     .tiles { grid-template-columns: 1fr; gap: 12px; }
     .tile { flex-direction: row; align-items: stretch; }
-    .tile img { flex: none; width: 116px; height: auto; min-height: 100%; aspect-ratio: auto; }
+    .tile { align-items: center; }
+    .tile img { flex: none; width: 132px; height: 99px; aspect-ratio: auto; margin: 8px 0 8px 8px; border-radius: 15px; }
     .tile .x { padding: 12px 14px 13px; }
     .tile .t { margin-top: 7px; font-size: 1.0625rem; }
     .tile .g { display: none; }
@@ -31,7 +32,7 @@ style: |
   @media (prefers-reduced-motion: no-preference) { .tile { transition: border-color 150ms cubic-bezier(0.215, 0.61, 0.355, 1); } }
 ---
 <h1>Learn</h1>
-<p class="lead">Each lesson takes one question a household's money raises. Change a setting and the app's own drawing answers.</p>
+<p class="lead">Short lessons on the money questions every family has. Change a setting, and the picture shows you what happens.</p>
 
 {%- comment %}The lessons (front matter `play: true`), in their `order`.{% endcomment %}
 {%- assign plays = site.pages | where: "play", true | sort: "order" %}

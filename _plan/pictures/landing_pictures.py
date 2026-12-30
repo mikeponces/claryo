@@ -6,13 +6,15 @@ the five pages, and the household's two scenes, each a still and an eight-second
 The three folders are what the app's picture tests wrote: website_screens_test, website_learn_test and
 website_mocks_test (README.md here says how to run them, and how to draw them at night). By day the
 pictures go to assets/scene/; with --night to the same names under assets/scene/night/, where
-assets/js/theme.js looks for them. Needs Pillow, and ffmpeg for the films.
+assets/js/theme.js looks for them. --only=<name> writes that one picture or film, so its folder needs
+only its own. Needs Pillow, and ffmpeg for the films.
 """
 import os, subprocess, sys, tempfile
 from PIL import Image
 
 NIGHT = '--night' in sys.argv
-SCREENS, LEARN, MOCKS = [a for a in sys.argv[1:] if a != '--night'][:3]
+ONLY = [a[7:] for a in sys.argv if a.startswith('--only=')]
+SCREENS, LEARN, MOCKS = [a for a in sys.argv[1:] if not a.startswith('--')][:3]
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 OUT = os.path.join(ROOT, 'assets', 'scene', *(['night'] if NIGHT else []))
 PHONE = (0, 0, 780, 1688)   # a bare phone at 2x
@@ -31,21 +33,34 @@ STILLS = {
     'page-portfolio': (MOCKS, 'portfolio-0'),         # the core picked
 }
 # name on the site: (the test's folder of 96 whole-phone frames, the scene's rows in a frame, frames
-# at the end that ease back into the first). The walk loops by itself: eight seconds is a whole number
-# of everyone's paces. The couch has no fixed beat.
+# at the end that ease back into the first, columns of sky added at each side). The walk loops by
+# itself: eight seconds is a whole number of everyone's paces. The couch has no fixed beat. Its rows run
+# from under Home's own line to over the name tags, so nobody's hair is cut, and its sides are widened
+# because the lamp and the dog's tail reach the picture's edge, where the page fades it (2026-12-31).
 FILMS = {
-    'walking': ('film-walking', (250, 724), 0),
-    'at-home': ('film-at-home', (330, 730), 16),
+    'walking': ('film-walking', (250, 724), 0, 0),
+    'at-home': ('film-at-home', (246, 724), 16, 30),
 }
+
+def widen(im, side):
+    """[im] with [side] columns more at each side: its own edge column, which is sky, carried out."""
+    if not side: return im
+    out = Image.new('RGB', (im.width + 2 * side, im.height))
+    out.paste(im.crop((0, 0, 1, im.height)).resize((side, im.height)), (0, 0))
+    out.paste(im.crop((im.width - 1, 0, im.width, im.height)).resize((side, im.height)), (im.width + side, 0))
+    out.paste(im, (side, 0))
+    return out
 
 os.makedirs(OUT, exist_ok=True)
 for name, (folder, src) in STILLS.items():
+    if ONLY and name not in ONLY: continue
     im = Image.open(os.path.join(folder, src + '.png')).convert('RGB').crop(PHONE)
     im.save(os.path.join(OUT, name + '.webp'), quality=86, method=6)
 
-for name, (folder, (top, foot), ease) in FILMS.items():
+for name, (folder, (top, foot), ease, side) in FILMS.items():
+    if ONLY and name not in ONLY: continue
     frames = sorted(f for f in os.listdir(os.path.join(SCREENS, folder)) if f.endswith('.png'))
-    scene = lambda f: Image.open(os.path.join(SCREENS, folder, f)).convert('RGB').crop((0, top, 780, foot))
+    scene = lambda f: widen(Image.open(os.path.join(SCREENS, folder, f)).convert('RGB').crop((0, top, 780, foot)), side)
     first = scene(frames[0])
     first.save(os.path.join(OUT, name + '.webp'), quality=86, method=6)
     with tempfile.TemporaryDirectory() as cut:

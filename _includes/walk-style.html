@@ -6,11 +6,14 @@
   .c-home { --pill: var(--tag); --pill-ink: var(--on-tag); } .c-budget { --pill: #7B6BAE; } .c-cash { --pill: #4DB6AC; --pill-ink: #1B1830; } .c-protect { --pill: #7986CB; --pill-ink: #1B1830; } .c-growth { --pill: #FFB74D; --pill-ink: #1B1830; }
   main { max-width: none; padding-top: 28px; }
   .walk .pill { display: inline-flex; align-items: center; height: 28px; padding: 0 11px; border-radius: 8px; background: var(--pill); color: var(--pill-ink, #fff); font-weight: 700; font-size: 0.875rem; line-height: 1; margin: 0 0 14px; }
-  .bench { margin-top: 8px; display: grid; grid-template-columns: 1fr; row-gap: 20px; align-items: center; }
+  .bench { margin-top: 8px; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 20px; align-items: center; }
   .stage { position: relative; width: 320px; max-width: 100%; margin: 0 auto; aspect-ratio: var(--ratio); border-radius: 30px; overflow: hidden; background: var(--sky);
            box-shadow: 0 0 0 1px rgba(27, 24, 48, 0.08), 0 24px 48px -18px rgba(27, 24, 48, 0.3); }
   .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
   .shot.on { opacity: 1; }
+  /* A picture the frame cuts mid-list fades into the sky there (FADES in _plan/pictures/walk_pages.py). */
+  .cut-foot { -webkit-mask-image: linear-gradient(#000 86%, transparent 99%); mask-image: linear-gradient(#000 86%, transparent 99%); }
+  .cut-both { -webkit-mask-image: linear-gradient(transparent 1%, #000 8%, #000 86%, transparent 99%); mask-image: linear-gradient(transparent 1%, #000 8%, #000 86%, transparent 99%); }
   @media (prefers-reduced-motion: no-preference) { .shot { transition: opacity 300ms var(--inout); } }
   .steps { list-style: none; margin: 0; padding: 0; }
   .st h2 { margin: 0; font-weight: 800; font-size: 1.5rem; letter-spacing: -0.025em; line-height: 1.1; }
@@ -54,7 +57,8 @@
     .stage { width: auto; margin: 0; }
     .st h2 { font-size: 1.875rem; }
     .st p { font-size: 1.125rem; }
-    .lever { grid-template-columns: 1fr auto; column-gap: 16px; }
     .seg button { padding: 8px 14px; font-size: 0.90625rem; }
   }
+  /* A setting's name beside its buttons only where both have room. */
+  @media (min-width: 1000px) { .lever { grid-template-columns: fit-content(11em) minmax(0, 1fr); column-gap: 16px; } .seg { justify-self: end; } }
 </style>

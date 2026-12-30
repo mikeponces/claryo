@@ -1,9 +1,9 @@
 ---
 layout: walk
 title: What Counts as Income
-description: "A paycheck and a payment from the portfolio are income. A withdrawal is money the household already had. Step through one of each."
-lead: "A paycheck and a payment from the portfolio are income. A withdrawal is money the household already had. Step through one of each."
-closing: "In Claryo, you name the kind when you add the money."
+description: "A paycheck is income. So is money your investments pay you. Taking money out of savings is not, because it was already yours."
+lead: "A paycheck is income. So is money your investments pay you. Taking money out of savings is not, because it was already yours."
+closing: "In Claryo, you pick the kind when you add the money."
 pillar: budget
 pill: Budget
 ratio: 780 / 1230
@@ -14,54 +14,54 @@ play: true
 ---
 {%- comment %}Written by _plan/pictures/walk_pages.py from its spec. Change the words there and run it again.{% endcomment %}
   <div class="stage" data-keys="g">
-    <img class="shot on" data-s="0" src="{{ '/assets/scene/income/p-0.webp' | relative_url }}" width="780" height="1230" data-own="The month" alt="The Budget tab: December, with five days when money comes in">
-    <img class="shot" data-s="1" data-src="{{ '/assets/scene/income/p-1.webp' | relative_url }}" width="780" height="1230" data-own="A paycheck" alt="A paycheck's page: Employment, ₱60,000">
-    <img class="shot" data-s="2" data-src="{{ '/assets/scene/income/p-2.webp' | relative_url }}" width="780" height="1230" data-own="Portfolio income" alt="A payment's page: Portfolio Income, ₱8,000">
-    <img class="shot" data-s="3" data-src="{{ '/assets/scene/income/p-3.webp' | relative_url }}" width="780" height="1230" data-own="A withdrawal" alt="A withdrawal's page: ₱40,000, all of it to Spend">
-    <img class="shot" data-s="4" data-src="{{ '/assets/scene/income/p-4.webp' | relative_url }}" width="780" height="1230" data-own="The month's summary" alt="The month's summary: ₱136,800 income, the withdrawal left out">
-    <img class="shot" data-s="5" data-src="{{ '/assets/scene/income/p-5.webp' | relative_url }}" width="780" height="1230" data-own="A withdrawal from investments" alt="The Growth tab after a withdrawal from investments: 13.4% invested">
-    <img class="shot" data-s="6" data-src="{{ '/assets/scene/income/p-6.webp' | relative_url }}" width="780" height="1230" data-own="A withdrawal from the fund" alt="The Growth tab after a withdrawal from the emergency fund: 15.8% invested">
+    <img class="shot cut-foot on" data-s="0" src="{{ '/assets/scene/income/p-0.webp' | relative_url }}" width="780" height="1230" data-own="The month" alt="The Budget tab: December, with five days when money comes in">
+    <img class="shot cut-foot" data-s="1" data-src="{{ '/assets/scene/income/p-1.webp' | relative_url }}" width="780" height="1230" data-own="A paycheck" alt="A paycheck's page: Employment, ₱60,000">
+    <img class="shot cut-foot" data-s="2" data-src="{{ '/assets/scene/income/p-2.webp' | relative_url }}" width="780" height="1230" data-own="Portfolio income" alt="A payment's page: Portfolio Income, ₱8,000">
+    <img class="shot cut-foot" data-s="3" data-src="{{ '/assets/scene/income/p-3.webp' | relative_url }}" width="780" height="1230" data-own="A withdrawal" alt="A withdrawal's page: ₱40,000, all of it to Spend">
+    <img class="shot cut-foot" data-s="4" data-src="{{ '/assets/scene/income/p-4.webp' | relative_url }}" width="780" height="1230" data-own="The month's summary" alt="The month's summary: ₱136,800 income, the withdrawal left out">
+    <img class="shot cut-foot" data-s="5" data-src="{{ '/assets/scene/income/p-5.webp' | relative_url }}" width="780" height="1230" data-own="A withdrawal from investments" alt="The Growth tab after a withdrawal from investments: 13.4% invested">
+    <img class="shot cut-foot" data-s="6" data-src="{{ '/assets/scene/income/p-6.webp' | relative_url }}" width="780" height="1230" data-own="A withdrawal from the fund" alt="The Growth tab after a withdrawal from the emergency fund: 15.8% invested">
   </div>
   <div class="side">
     <ol class="steps" aria-live="polite">
       <li class="st on" data-s="0">
         <h2>Start with the month</h2>
-        <p>December has five days when money comes in. The office blocks on the 14th and 29th are paychecks, and the crates on the 5th, 10th and 20th are payments from the portfolio.</p>
+        <p>Money comes in on five days this December. The office blocks mark two paychecks, on the 14th and 29th. The crates mark three payments from investments.</p>
         <noscript><img src="{{ '/assets/scene/income/p-0.webp' | relative_url }}" width="780" height="1230" loading="lazy" alt="The Budget tab: December, with five days when money comes in"></noscript>
       </li>
       <li class="st" data-s="1">
         <h2>A paycheck is income</h2>
-        <p>Employment is money from work. Mike plans its ₱60,000 across the five jobs before it arrives.</p>
+        <p>A paycheck is money you earn by working. Mike gets ₱60,000 and plans where all of it goes before it arrives.</p>
         <noscript><img src="{{ '/assets/scene/income/p-1.webp' | relative_url }}" width="780" height="1230" loading="lazy" alt="A paycheck's page: Employment, ₱60,000"></noscript>
       </li>
       <li class="st" data-s="2">
         <h2>Portfolio income is income too</h2>
-        <p>Portfolio income is what investments pay: interest, dividends and rent. On the 5th it pays ₱8,000, marked with a crate of oranges, and Mike plans all of it to Save.</p>
+        <p>This is what your investments pay you, like interest, rent or dividends. A dividend is a share of a company's profit. Mike gets ₱8,000 on the 5th and saves it all.</p>
         <noscript><img src="{{ '/assets/scene/income/p-2.webp' | relative_url }}" width="780" height="1230" loading="lazy" alt="A payment's page: Portfolio Income, ₱8,000"></noscript>
       </li>
       <li class="st" data-s="3">
         <h2>A withdrawal is not income</h2>
-        <p>On the 22nd Mike adds a withdrawal of ₱40,000 for housing, marked with a bucket of water. A withdrawal can go only to Spend or Repay, and this one goes to Spend.</p>
+        <p>A withdrawal is money you take out of your own savings or investments. Mike takes out ₱40,000 for housing. It was already his, so it isn't new money.</p>
         <noscript><img src="{{ '/assets/scene/income/p-3.webp' | relative_url }}" width="780" height="1230" loading="lazy" alt="A withdrawal's page: ₱40,000, all of it to Spend"></noscript>
       </li>
       <li class="st" data-s="4">
         <h2>The month's income leaves it out</h2>
-        <p>The summary still reads ₱136,800 of income, from 2 paychecks and 3 payments. The ₱40,000 is money the household already had, so it is not counted again.</p>
+        <p>Mike's family made ₱136,800 this month. Adding the ₱40,000 would make the month look better than it was, so the app leaves it out.</p>
         <noscript><img src="{{ '/assets/scene/income/p-4.webp' | relative_url }}" width="780" height="1230" loading="lazy" alt="The month's summary: ₱136,800 income, the withdrawal left out"></noscript>
       </li>
       <li class="st" data-s="5">
         <h2>Withdraw from investments</h2>
-        <p>Mike took the ₱40,000 out of his investments, so the app sets it against what he invested. Growth reads Invested 13.4%, red under its 15% target. It read 15.8% before.</p>
+        <p>Mike took the ₱40,000 out of his investments. So the app takes it off what he invested. He drops from 15.8% to 13.4%, below the 15% goal, and the number turns red.</p>
         <noscript><img src="{{ '/assets/scene/income/p-5.webp' | relative_url }}" width="780" height="1230" loading="lazy" alt="The Growth tab after a withdrawal from investments: 13.4% invested"></noscript>
       </li>
       <li class="st" data-s="6">
         <h2>Withdraw from the emergency fund</h2>
-        <p>A withdrawal of ₱30,000 from the emergency fund leaves Growth at Invested 15.8%. The app sets that one against what was saved, and what was invested is untouched.</p>
+        <p>This time Mike takes ₱30,000 from the emergency fund. The app takes it off what he saved. What he invested stays at 15.8%.</p>
         <noscript><img src="{{ '/assets/scene/income/p-6.webp' | relative_url }}" width="780" height="1230" loading="lazy" alt="The Growth tab after a withdrawal from the emergency fund: 15.8% invested"></noscript>
       </li>
       <li class="st own" hidden>
         <h2></h2>
-        <p>You set this one yourself. Change a lever, or go back to the walk.</p>
+        <p>You picked this one. Change another setting, or go back to the steps.</p>
       </li>
     </ol>
     <div class="walknav" hidden><button type="button" class="prev">Back</button><button type="button" class="next">Next</button><span class="stepno"></span></div>

@@ -1,9 +1,9 @@
 ---
 layout: walk
 title: Which Risks Get Through
-description: "Three kinds of coverage ring a household. Add medical, critical illness and life coverage and see which of seven risks each one keeps out."
-lead: "Three kinds of coverage stand round a household as three rings. Add each one and see which risks it keeps out."
-closing: "In Claryo, this drawing is built from your own household's policies."
+description: "What could go wrong for a family that counts on Mike's pay? Add three kinds of insurance, one at a time, and see which problems each one stops."
+lead: "What could go wrong for a family that counts on Mike's pay? Add three kinds of insurance, one at a time, and see which problems each one stops."
+closing: "In Claryo, the picture shows your own family's insurance."
 pillar: protect
 pill: Protection
 ratio: 780 / 1140
@@ -31,32 +31,32 @@ play: true
     <ol class="steps" aria-live="polite">
       <li class="st on" data-s="0-0-0">
         <h2>Start with no coverage</h2>
-        <p>Seven risks stand round the house, awake, and an awake risk gets through. Savings alone would fund 2.4 of the 15 years Mike wants funded.</p>
+        <p>Coverage is how much your insurance would pay. Mike has none, so all seven risks can reach his family. If he died, their savings would last about 2 years.</p>
         <noscript><img src="{{ '/assets/scene/protection/p-0-0-0.webp' | relative_url }}" width="780" height="1140" loading="lazy" alt="The Protection tab for Mike with no life coverage, critical illness coverage not held and medical coverage not held"></noscript>
       </li>
       <li class="st" data-s="0-0-1">
         <h2>Add medical coverage</h2>
-        <p>The fence goes up. It pays hospital bills up to ₱1,000,000 a year, so Flu and Accident fall asleep. Five risks still get through.</p>
+        <p>This helps pay the hospital. Mike's pays up to ₱1,000,000 a year. The fence goes up, and Flu and Accident go to sleep. Five risks can still get in.</p>
         <noscript><img src="{{ '/assets/scene/protection/p-0-0-1.webp' | relative_url }}" width="780" height="1140" loading="lazy" alt="The Protection tab for Mike with no life coverage, critical illness coverage not held and medical coverage held"></noscript>
       </li>
       <li class="st" data-s="0-1-1">
         <h2>Add critical illness coverage</h2>
-        <p>The hedge grows, labelled Health. Its lump sum funds 6.1 months off work once the hospital bill is paid, so Critical illness and Long recovery fall asleep.</p>
+        <p>This pays Mike one large sum if he gets very sick. After the hospital bill, his family could live on the rest for about 6 months. Three risks can still get in.</p>
         <noscript><img src="{{ '/assets/scene/protection/p-0-1-1.webp' | relative_url }}" width="780" height="1140" loading="lazy" alt="The Protection tab for Mike with no life coverage, critical illness coverage held and medical coverage held"></noscript>
       </li>
       <li class="st" data-s="1-1-1">
         <h2>Add life coverage</h2>
-        <p>The stone wall goes up, but 12 of the 15 years are funded, so the wall has a gap. Lost income, Debts and Estate costs all get through it.</p>
+        <p>This pays Mike's family if he dies. With savings, they would have money for 12 years. He wants 15, so the stone wall has a gap. Three risks can still get in.</p>
         <noscript><img src="{{ '/assets/scene/protection/p-1-1-1.webp' | relative_url }}" width="780" height="1140" loading="lazy" alt="The Protection tab for Mike with life coverage short of the goal, critical illness coverage held and medical coverage held"></noscript>
       </li>
       <li class="st" data-s="2-1-1">
         <h2>Raise life coverage to the goal</h2>
-        <p>The wall closes and every risk is asleep. The app now says: Mike has secured 16.4 years for the family, and 6.1 months if seriously ill.</p>
+        <p>Mike adds more life coverage, and the wall closes. His family would now have money for about 16 years. None of the seven risks can get in.</p>
         <noscript><img src="{{ '/assets/scene/protection/p-2-1-1.webp' | relative_url }}" width="780" height="1140" loading="lazy" alt="The Protection tab for Mike with life coverage that meets the goal, critical illness coverage held and medical coverage held"></noscript>
       </li>
       <li class="st own" hidden>
         <h2></h2>
-        <p>You set this one yourself. Change a lever, or go back to the walk.</p>
+        <p>You picked this one. Change another setting, or go back to the steps.</p>
       </li>
     </ol>
     <div class="walknav" hidden><button type="button" class="prev">Back</button><button type="button" class="next">Next</button><span class="stepno"></span></div>
@@ -64,16 +64,16 @@ play: true
       <p class="over">Change the coverage yourself</p>
       <div class="lever">
         <b id="lv-m">Medical coverage</b>
-        <div class="seg" role="group" aria-labelledby="lv-m"><button type="button" data-k="m" data-v="0" aria-pressed="false">None</button><button type="button" data-k="m" data-v="1" aria-pressed="false">Held</button></div>
+        <div class="seg" role="group" aria-labelledby="lv-m"><button type="button" data-k="m" data-v="0" aria-pressed="false">No</button><button type="button" data-k="m" data-v="1" aria-pressed="false">Yes</button></div>
       </div>
       <div class="lever">
         <b id="lv-h">Critical illness coverage</b>
-        <div class="seg" role="group" aria-labelledby="lv-h"><button type="button" data-k="h" data-v="0" aria-pressed="false">None</button><button type="button" data-k="h" data-v="1" aria-pressed="false">Held</button></div>
+        <div class="seg" role="group" aria-labelledby="lv-h"><button type="button" data-k="h" data-v="0" aria-pressed="false">No</button><button type="button" data-k="h" data-v="1" aria-pressed="false">Yes</button></div>
       </div>
       <div class="lever">
         <b id="lv-l">Life coverage</b>
         <div class="seg" role="group" aria-labelledby="lv-l"><button type="button" data-k="l" data-v="0" aria-pressed="false">None</button><button type="button" data-k="l" data-v="1" aria-pressed="false">Short of the goal</button><button type="button" data-k="l" data-v="2" aria-pressed="false">Meets the goal</button></div>
       </div>
-      <p class="note">With critical illness coverage and no medical coverage, the hospital bill takes this household's whole lump sum, so the app reads 0.0 months off work and Long recovery gets through.</p>
+      <p class="note">Try critical illness coverage without medical coverage. The hospital bill uses it all up, so nothing is left for time off work.</p>
     </div>
   </div>
