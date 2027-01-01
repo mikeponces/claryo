@@ -10,7 +10,7 @@ So a picture is always retaken twice: once by day, once at night.
 |---|---|
 | The picture tests | `~/.cache/claryo-pictures/app/test/report_pictures/website_*.dart`, in a copy of the app, so a run in the app repo is never held up. `website_kit.dart` holds the household, the fonts and the two switches below |
 | `peso_fonts.py` | Copies of the app's Figtree with a peso sign, which the tests need |
-| `landing_pictures.py` | The landing page's pictures: the phone's five screens, the five pages, the household's two stills and films, and with `--ipad=` the four iPad pictures |
+| `landing_pictures.py` | The landing page's pictures: the phone's five screens, the five pages, the household's two stills and films, and with `--ipad=` the six iPad pictures |
 | `website_ipad_test.dart` | A spare of the copy's `test/report_pictures/website_ipad_test.dart`, kept here because the copy is a cache. Change both together |
 | `walk_pages.py` | The Learn pages and their pictures. The lessons' words live in it |
 | `cut_households.py` | The family cut out of Home, for the link preview (`assets/scene/family.webp`, day only) |
@@ -32,7 +32,7 @@ Check first that no other `flutter test` is going. Run one test at a time.
 4. Night: the same two commands with `--night` and the night folders. They write pictures only, under `assets/scene/night/`.
 5. `node --test _tests/night.test.mjs`
 
-**The iPad pictures** (the landing page's *See more at once on an iPad*; 2027-01-01). Four screens on an iPad Air 11-inch on its side, 1180 by 820 points: Life Coverage with year 3 lit, Income, Earmarks, and Cash Flow with its Spend card open.
+**The iPad pictures** (the landing page's *Also on iPad*; 2027-01-01). Six screens on an iPad Air 11-inch, 1180 by 820 points. Three tabs stand upright: Cash Flow, Protection and Growth. A page behind each lies on its side: Expenses, Life Coverage with year 3 lit, and the Investment Portfolio with the dividend shares open.
 
 1. In the copy, by day into one folder, then with `--dart-define=WEBSITE_DARK=true` into a second:
 
@@ -40,7 +40,7 @@ Check first that no other `flutter test` is going. Run one test at a time.
    flutter test --dart-define=REPORT_PICTURES=<folder> --dart-define=WEBSITE_FONTS=<fonts> --dart-define=WEBSITE_TODAY=2026-12-29T21:00:00 test/report_pictures/website_ipad_test.dart
    ```
 
-2. `python3 -I _plan/pictures/landing_pictures.py --ipad=<day folder>`, then the same with `--night` and the night folder. They write `assets/scene/ipad-*.webp` and their night twins: the large one 1888 wide, the three small 944. `index.html` states those sizes.
+2. `python3 -I _plan/pictures/landing_pictures.py --ipad=<day folder>`, then the same with `--night` and the night folder. They write `assets/scene/ipad-*.webp` and their night twins at their own points: 820 by 1180 upright, 1180 by 820 on its side. `index.html` states those sizes.
 3. `node --test _tests/night.test.mjs`
 
 `--dart-define=IPAD_YEAR=<n>` lights another year on Life's wall (0 lights none). A year past the fifth scrolls the settings out of the picture.
@@ -53,7 +53,10 @@ Check first that no other `flutter test` is going. Run one test at a time.
 
 Every picture is the same household, so a figure shown twice must agree. The Investment Portfolio's core (₱2,450,000) and Speculation (₱300,000) add up to the ₱2,750,000 that Projected Wealth starts from; the app counts neither the flat nor the valuables there. The holdings are `_portfolio` in the copy's `website_mocks_test.dart` (2026-12-31; before that the page showed a different household's ₱4,500,000).
 
-The iPad pictures are this household too. Earmarks shows the Learn page's four earmarks, ₱122,640 set aside. On the Income picture the shares pay every third month (₱18,000) and the bonds twice a year (₱16,800), which add up to the same year's total as the monthly payouts in the other pictures: the usual month is still ₱136,800 and each stream's share is the same, and *Month by month* has a shape.
+The iPad pictures are this household too.
+
+- **Expenses:** each paycheck of a calendar month spends a little over or under its ₱40,000 (`_swing`). The twelve add up to nothing, each kind keeps its share, and the index fund takes the other side. So the usual month is still ₱80,000, the shares are the same, and *Month by month* has a shape.
+- **Investment Portfolio:** the Learn page's holdings as real accounts (`_holdings`): a core of ₱2,450,000, Valuables ₱250,000 and Speculation ₱300,000. The dividend shares are open in the right pane, with three ₱20,000 additions that come to their ₱500,000 and the household's own payouts (₱5,500 a month, as Growth says).
 
 ## Bringing the copy up to date
 

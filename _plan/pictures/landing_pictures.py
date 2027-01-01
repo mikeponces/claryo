@@ -8,7 +8,7 @@ The three folders are what the app's picture tests wrote: website_screens_test, 
 website_mocks_test (README.md here says how to run them, and how to draw them at night). By day the
 pictures go to assets/scene/; with --night to the same names under assets/scene/night/, where
 assets/js/theme.js looks for them. --only=<name> writes that one picture or film, so its folder needs
-only its own. --ipad=<folder> writes the four iPad pictures from what website_ipad_test wrote, and
+only its own. --ipad=<folder> writes the six iPad pictures from what website_ipad_test wrote, and
 with no other folder given writes only those. Needs Pillow, and ffmpeg for the films.
 """
 import os, subprocess, sys, tempfile
@@ -47,14 +47,17 @@ FILMS = {
     'at-home': ('film-at-home', (246, 724), 16, 30),
 }
 
-# name on the site: (the test's picture, its width on the site in pixels). An iPad on its side is
-# drawn at 2360x1640; the large one is shown up to 960 wide and the three small up to 380, so each is
-# kept at about twice that. index.html states these sizes, so change both together.
+# name on the site: (the test's picture, its width on the site in pixels). An iPad is drawn at 2x
+# (1640x2360 upright, 2360x1640 on its side) and shown up to 435 wide upright and 625 on its side, so
+# each is kept at its own points, about twice that. index.html states these sizes, so change both
+# together.
 IPADS = {
-    'ipad-life': ('ipad-life', 1888),
-    'ipad-income': ('ipad-income', 944),
-    'ipad-earmarks': ('ipad-earmarks', 944),
-    'ipad-cash-flow': ('ipad-cash-flow', 944),
+    'ipad-cash-flow-up': ('ipad-cash-flow-up', 820),
+    'ipad-protection-up': ('ipad-protection-up', 820),
+    'ipad-growth-up': ('ipad-growth-up', 820),
+    'ipad-expenses': ('ipad-expenses', 1180),
+    'ipad-life': ('ipad-life', 1180),
+    'ipad-portfolio': ('ipad-portfolio', 1180),
 }
 
 def widen(im, side):

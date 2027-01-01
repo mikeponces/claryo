@@ -330,28 +330,38 @@
     .row5 { margin: 34px 0 0; padding: 0; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 22px; overflow: visible; }
   }
 
-  /* ── 3b. On an iPad: one on its side, large, then three smaller. Nothing here turns by itself. ── */
-  /* An iPad's body round the app's own picture, drawn as the iPhone's is. Its bezel is a share of its
-     width on every side, and the dot is its camera, on the long edge. */
+  /* ── 3b. On an iPad: one standing, one on its side, the same iPad turned. Three pairs, a tab and a
+        page behind it, turning together (founder, 2027-01-01). ── */
+  /* An iPad's body round the app's own picture, drawn as the iPhone's is. Its bezel is the same on
+     every side, and the dot is its camera, on the long edge. */
   .ipad { position: relative; padding: 2.4%; border-radius: 4.4% / 6.2%; background: linear-gradient(140deg, #4A4A50, #1A1A1D 38%, #2C2C31 70%, #3E3E44);
           box-shadow: 0 0 0 1px #0B0B0D, inset 0 0 0 1.5px rgba(255, 255, 255, 0.22), 0 30px 50px -22px rgba(27, 24, 48, 0.45); }
   .ipad::before { content: ""; position: absolute; top: 1.7%; left: 50%; width: 0.7%; aspect-ratio: 1; border-radius: 50%; background: #08080A; transform: translate(-50%, -50%); }
-  .ipad .glass { display: block; aspect-ratio: 1180 / 820; border-radius: 2% / 2.9%; overflow: hidden; background: #000; }
-  .ipad img { width: 100%; height: 100%; object-fit: cover; }
-  .trio figure { margin: 0; }
-  /* The large one is capped by the window's height too, so the heading and the whole iPad fit one screen
-     (0.7096 is the body's height over its width; 300px is the header, the heading and the air round them). */
-  .pad-big { margin: 22px auto 0; max-width: 960px; max-width: min(960px, max(300px, calc((100vh - 300px) / 0.7096))); }
-  .pad figcaption { margin-top: 14px; }
-  .pad h3 { margin: 0; font-weight: 800; font-size: 1.125rem; line-height: 1.22; letter-spacing: -0.02em; }
-  .pad figcaption p { margin-top: 4px; font-size: 1rem; line-height: 1.4; color: var(--body); text-wrap: pretty; }
-  .trio { margin-top: 32px; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
-  .trio .ipad { box-shadow: 0 0 0 1px #0B0B0D, inset 0 0 0 1px rgba(255, 255, 255, 0.22), 0 18px 30px -16px rgba(27, 24, 48, 0.4); }
+  .ipad .glass { display: block; position: relative; aspect-ratio: 1180 / 820; border-radius: 2% / 2.9%; overflow: hidden; background: #000; }
+  .up .ipad { padding: 3.45%; border-radius: 6.2% / 4.4%; }
+  .up .ipad::before { top: 50%; left: 1.72%; width: 1%; }
+  .up .ipad .glass { aspect-ratio: 820 / 1180; border-radius: 2.9% / 2%; }
+  /* The two are one iPad at one scale: 40 to 56.4 is its short side to its long one, bezel included.
+     The row is capped by the window's height too, so the heading and both iPads fit one screen
+     (0.564 is the standing body's height over the row's width; 320px is the header, the heading,
+     the names and the dots). */
+  .pads { margin: 24px auto 0; max-width: 1100px; max-width: min(1100px, max(300px, calc((100vh - 320px) / 0.564)));
+          display: flex; justify-content: space-between; align-items: center; }
+  .pads figure { margin: 0; } .pads .up { width: 40%; } .pads .flat { width: 56.4%; }
+  .pads figcaption { margin-top: 12px; display: grid; text-align: center; }
+  .pads figcaption p { grid-area: 1 / 1; margin: 0; font-weight: 800; font-size: 0.9375rem; line-height: 1.22; letter-spacing: -0.02em; color: var(--ink); opacity: 0; }
+  .pads figcaption p.on { opacity: 1; }
+  /* One dot a pair, in its pillar's colour, filled when it is the pair shown. Only a script can turn
+     the pair, so without one there are no dots. */
+  .pips { display: none; margin-top: 14px; justify-content: center; gap: 2px; }
+  .js .pips { display: flex; }
+  .pips button { width: 32px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+  .pips button::before { content: ""; width: 12px; height: 12px; box-sizing: border-box; border-radius: 50%; border: 2.5px solid currentColor; }
+  .pips button[aria-pressed="true"]::before { background: currentColor; }
   @media (min-width: 721px) {
-    .pad-big { margin-top: 34px; }
-    .pad-big figcaption { margin-top: 20px; text-align: center; }
-    .trio { margin-top: 44px; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 28px; }
+    .pads { margin-top: 36px; } .pads figcaption { margin-top: 18px; } .pads figcaption p { font-size: 1.125rem; } .pips { margin-top: 18px; }
   }
+  @media (prefers-reduced-motion: no-preference) { .motion .pads figcaption p { transition: opacity 300ms var(--inout); } }
 
   /* ── 4. What changes: the worry, the figure, what Claryo shows. Then the household at the download. ── */
   .two { margin: 22px auto 0; max-width: 1040px; border-radius: 26px; padding: 4px 18px 6px; }
@@ -573,43 +583,35 @@
       </div>
     </section>
 
-    <!-- 3b. On an iPad (run 15, item 13): the app's own pictures of four screens on an iPad Air 11-inch on its
-         side, the page's one household, drawn by website_ipad_test.dart (_plan/pictures/README.md).
-         No loop and no carousel: the opening's phone is the page's one picture that turns. -->
-    <section class="pad" aria-labelledby="ipad">
+    <!-- 3b. On an iPad: the app's own pictures on an iPad Air 11-inch, the page's one household, drawn by
+         website_ipad_test.dart (_plan/pictures/README.md). One stands and one lies on its side; each
+         pair is a tab and a page behind it. A sanctioned loop, as the opening's phone is. -->
+    <section class="pad" id="pads" aria-labelledby="ipad">
       <div class="centred">
-        <h2 id="ipad">See more at once on an iPad</h2>
-        <p class="sub">Claryo works on an iPad too, upright or on its side. On its side, each picture sits next to its numbers.</p>
+        <h2 id="ipad">Also on iPad</h2>
       </div>
-      <figure class="pad-big">
-        <div class="ipad"><span class="glass"><img src="assets/scene/ipad-life.webp" width="1888" height="1312" loading="lazy" decoding="async" alt="The life coverage page on an iPad on its side: the family and their house inside a wall of numbered years on the left, the scenario settings and a year-by-year table on the right"></span></div>
-        <figcaption>
-          <h3>Life Coverage</h3>
-          <p>Change a setting and watch how many years your family would have money.</p>
-        </figcaption>
-      </figure>
-      <div class="trio">
-        <figure>
-          <div class="ipad"><span class="glass"><img src="assets/scene/ipad-income.webp" width="944" height="656" loading="lazy" decoding="async" alt="The Income page on an iPad on its side: streams from each income source joining into a waterfall on the left, what is counted and a month-by-month chart on the right"></span></div>
-          <figcaption>
-            <h3>Income</h3>
-            <p>See where your income comes from, and how it changed month by month.</p>
-          </figcaption>
+      <div class="pads">
+        <figure class="up">
+          <div class="ipad"><span class="glass">
+            <img class="shot on" src="assets/scene/ipad-cash-flow-up.webp" width="820" height="1180" loading="lazy" decoding="async" alt="The Cash Flow tab on an iPad standing upright: the drawing of a month’s money under the logo’s blocks, its figures on labels">
+            <img class="shot" src="assets/scene/ipad-protection-up.webp" width="820" height="1180" loading="lazy" decoding="async" alt="The Protection tab on an iPad standing upright: the family and their house inside three rings, the risks outside">
+            <img class="shot" src="assets/scene/ipad-growth-up.webp" width="820" height="1180" loading="lazy" decoding="async" alt="The Growth tab on an iPad standing upright: an orchard, and what the portfolio pays a month">
+          </span></div>
+          <figcaption><p class="on">Cash Flow</p><p>Protection</p><p>Growth</p></figcaption>
         </figure>
-        <figure>
-          <div class="ipad"><span class="glass"><img src="assets/scene/ipad-earmarks.webp" width="944" height="656" loading="lazy" decoding="async" alt="The Earmarks page on an iPad on its side: a flagged plot for each earmark on the left, the list of earmarks with amounts and due dates on the right"></span></div>
-          <figcaption>
-            <h3>Earmarks</h3>
-            <p>See how much you've set aside for each thing, and when you'll need it.</p>
-          </figcaption>
+        <figure class="flat">
+          <div class="ipad"><span class="glass">
+            <img class="shot on" src="assets/scene/ipad-expenses.webp" width="1180" height="820" loading="lazy" decoding="async" alt="The Expenses page on an iPad on its side: a building for each kind of spending on the left, what is counted and a month-by-month chart on the right">
+            <img class="shot" src="assets/scene/ipad-life.webp" width="1180" height="820" loading="lazy" decoding="async" alt="The life coverage page on an iPad on its side: the family and their house inside a wall of numbered years on the left, the scenario settings and a year-by-year table on the right">
+            <img class="shot" src="assets/scene/ipad-portfolio.webp" width="1180" height="820" loading="lazy" decoding="async" alt="The Investment Portfolio page on an iPad on its side: the core and its two satellites on the left, one holding open on the right with its history">
+          </span></div>
+          <figcaption><p class="on">Expenses</p><p>Life Coverage</p><p>Investment Portfolio</p></figcaption>
         </figure>
-        <figure>
-          <div class="ipad"><span class="glass"><img src="assets/scene/ipad-cash-flow.webp" width="944" height="656" loading="lazy" decoding="async" alt="The Cash Flow tab on an iPad on its side: the drawing of a month's money in the middle, and the Spend card open beside it with its categories"></span></div>
-          <figcaption>
-            <h3>Cash Flow</h3>
-            <p>Tap a label to see its details. The picture stays in view.</p>
-          </figcaption>
-        </figure>
+      </div>
+      <div class="pips" role="group" aria-label="Which pictures are shown">
+        <button type="button" aria-pressed="true" aria-label="Cash Flow and Expenses" style="color:var(--teal)"></button>
+        <button type="button" aria-pressed="false" aria-label="Protection and Life Coverage" style="color:var(--peri)"></button>
+        <button type="button" aria-pressed="false" aria-label="Growth and Investment Portfolio" style="color:var(--amber)"></button>
       </div>
     </section>
 
@@ -796,6 +798,31 @@
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; play(); }).observe(root);
   document.addEventListener('visibilitychange', play);
   play();
+})();
+</script>
+<script>
+// The two iPads: a sanctioned loop of real screens, a tab and a page behind it, 5s a pair, paused off
+// screen and in a hidden window. A dot shows its pair at once. Without the motion class nothing turns
+// by itself and nothing fades.
+(function () {
+  var root = document.getElementById('pads');
+  if (!root) return;
+  var dots = root.querySelectorAll('.pips button'), n = dots.length, at = 0, timer = null, seen = false;
+  var sets = [root.querySelectorAll('.up .shot'), root.querySelectorAll('.flat .shot'), root.querySelectorAll('.up figcaption p'), root.querySelectorAll('.flat figcaption p')];
+  var motion = document.documentElement.classList.contains('motion');
+  function show(k) {
+    at = k;
+    for (var s = 0; s < sets.length; s++) for (var i = 0; i < sets[s].length; i++) sets[s][i].classList.toggle('on', i === k);
+    for (var d = 0; d < n; d++) dots[d].setAttribute('aria-pressed', d === k ? 'true' : 'false');
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function play() {
+    stop();
+    if (motion && seen && !document.hidden) timer = setInterval(function () { show((at + 1) % n); }, 5000);
+  }
+  for (var j = 0; j < n; j++) (function (k) { dots[k].addEventListener('click', function () { show(k); play(); }); })(j);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; play(); }).observe(root);
+  document.addEventListener('visibilitychange', play);
 })();
 </script>
 <script>
