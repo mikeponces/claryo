@@ -380,6 +380,7 @@
   .band { position: relative; margin: 60px auto 0; max-width: 1040px; border-radius: 26px; background: linear-gradient(#B9D6E8, #E4EEF2 70%, #F1F6F6); display: grid; grid-template-columns: 1fr; padding: 0 16px; }
   [data-theme="dark"] .band { background: linear-gradient(#0F1B35, #12213D 70%, #15264A); }   /* Home's sky at night, as its picture has it */
   .cast { width: 100%; max-width: 340px; margin: 14px auto 0; padding-bottom: 4px; }
+  .end .band { margin-top: 0; }   /* its own section now: the section padding is the gap */
   .dl { padding: 12px 4px 24px; }
   .dl h3 { margin: 0; font-weight: 800; font-size: 1.5625rem; letter-spacing: -0.025em; line-height: 1.1; }
   .dl p { margin: 10px 0 18px; font-size: 1.0625rem; line-height: 1.45; }
@@ -583,7 +584,39 @@
       </div>
     </section>
 
-    <!-- 3b. On an iPad: the app's own pictures on an iPad Air 11-inch, the page's one household, drawn by
+    <!-- 4. What changes, then the download (approved mockup 4: B2's table, P3's figures, B3's download).
+         One household's figures here and in Home's card above. The household sits at home, the app's third picture of them. -->
+    <section aria-labelledby="change">
+      <div class="centred">
+        <h2 id="change">Know your household is covered</h2>
+        <p class="sub">Four worries our system puts to rest.</p>
+      </div>
+      <div class="two panel">
+        <div class="keys" aria-hidden="true"><div>At 2 a.m.</div><div></div><div>With our system</div></div>
+        <div class="pair" style="--c:var(--purple); --t:#E7E4F0; --tn:#2F3051">
+          <p class="worry">Payday was Friday. Where did it go?</p>
+          <div class="num"><b>100%</b><span>planned</span></div>
+          <p class="shows"><span class="blk budget">Budget</span>Claryo shows how much of your paycheck has a job.</p>
+        </div>
+        <div class="pair" style="--c:var(--teal); --t:#DFF2F0; --tn:#244250">
+          <p class="worry">If I lost my job, how long do we have?</p>
+          <div class="num"><b>4.2</b><span>months</span></div>
+          <p class="shows"><span class="blk cashflow">Cash Flow</span>Claryo counts the months your emergency fund would last.</p>
+        </div>
+        <div class="pair" style="--c:var(--peri); --t:#E7E9F6; --tn:#2F3658">
+          <p class="worry">Would they be all right without me?</p>
+          <div class="num"><b>12</b><span>of 15 years</span></div>
+          <p class="shows"><span class="blk protection">Protection</span>Claryo counts the years your family would have money.</p>
+        </div>
+        <div class="pair" style="--c:var(--amber); --t:#FFF2DF; --tn:#4F4239">
+          <p class="worry">Will I ever get to stop working?</p>
+          <div class="num"><b>6</b><span>of 30 days</span></div>
+          <p class="shows"><span class="blk growth">Growth</span>Claryo counts the days of each month your investments pay for.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4b. On an iPad: the app's own pictures on an iPad Air 11-inch, the page's one household, drawn by
          website_ipad_test.dart (_plan/pictures/README.md). One stands and one lies on its side; each
          pair is a tab and a page behind it. A sanctioned loop, as the opening's phone is. -->
     <section class="pad" id="pads" aria-labelledby="ipad">
@@ -615,37 +648,8 @@
       </div>
     </section>
 
-    <!-- 4. What changes, then the download (approved mockup 4: B2's table, P3's figures, B3's download).
-         One household's figures here and in Home's card above. The household sits at home, the app's third picture of them. -->
-    <section aria-labelledby="change">
-      <div class="centred">
-        <h2 id="change">Know your household is covered</h2>
-        <p class="sub">Four worries our system puts to rest.</p>
-      </div>
-      <div class="two panel">
-        <div class="keys" aria-hidden="true"><div>At 2 a.m.</div><div></div><div>With our system</div></div>
-        <div class="pair" style="--c:var(--purple); --t:#E7E4F0; --tn:#2F3051">
-          <p class="worry">Payday was Friday. Where did it go?</p>
-          <div class="num"><b>100%</b><span>planned</span></div>
-          <p class="shows"><span class="blk budget">Budget</span>Claryo shows how much of your paycheck has a job.</p>
-        </div>
-        <div class="pair" style="--c:var(--teal); --t:#DFF2F0; --tn:#244250">
-          <p class="worry">If I lost my job, how long do we have?</p>
-          <div class="num"><b>4.2</b><span>months</span></div>
-          <p class="shows"><span class="blk cashflow">Cash Flow</span>Claryo counts the months your emergency fund would last.</p>
-        </div>
-        <div class="pair" style="--c:var(--peri); --t:#E7E9F6; --tn:#2F3658">
-          <p class="worry">Would they be all right without me?</p>
-          <div class="num"><b>12</b><span>of 15 years</span></div>
-          <p class="shows"><span class="blk protection">Protection</span>Claryo counts the years your family would have money.</p>
-        </div>
-        <div class="pair" style="--c:var(--amber); --t:#FFF2DF; --tn:#4F4239">
-          <p class="worry">Will I ever get to stop working?</p>
-          <div class="num"><b>6</b><span>of 30 days</span></div>
-          <p class="shows"><span class="blk growth">Growth</span>Claryo counts the days of each month your investments pay for.</p>
-        </div>
-      </div>
-
+    <!-- 4c. The download closes the pitch, under the iPads (founder, 2027-01-01). -->
+    <section class="end" aria-labelledby="start">
       <div class="band panel">
         <figure class="scene cast">
           <div class="pic">
@@ -655,7 +659,7 @@
           <div class="names" aria-hidden="true"><span style="left:20.700%">Nana</span><span style="left:32.400%">May</span><span style="left:44%">Mike</span><span style="left:55.700%">Tim</span><span style="left:67.400%">Rose</span><span style="left:82.700%">Biscuit</span></div>
         </figure>
         <div class="dl">
-          <h3>Start with your next paycheck</h3>
+          <h3 id="start">Start with your next paycheck</h3>
           <p><b>₱999, paid once.</b> No subscription, no in-app purchases, every feature open.</p>
           <a class="notify" data-launch href="mailto:hello@claryoapp.com?subject=Tell%20me%20when%20Claryo%20launches&amp;body=My%20phone%3A%20iPhone%20%2F%20Android%20(delete%20one)"><span class="nchip"><svg aria-hidden="true"><use href="#g-envelope"/></svg></span><span class="nw"><b>Email me when Claryo launches</b><span>One email on launch day, nothing else.</span></span><svg class="ncar" aria-hidden="true"><use href="#g-right"/></svg></a>
           <!-- Store badges hidden until both listings are in production (founder, 2026-11-15).
