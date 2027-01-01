@@ -2,19 +2,24 @@
 the five pages, and the household's two scenes, each a still and an eight-second film.
 
     python3 -I _plan/pictures/landing_pictures.py [--night] <screens folder> <learn folder> <mocks folder>
+    python3 -I _plan/pictures/landing_pictures.py [--night] --ipad=<ipad folder>
 
 The three folders are what the app's picture tests wrote: website_screens_test, website_learn_test and
 website_mocks_test (README.md here says how to run them, and how to draw them at night). By day the
 pictures go to assets/scene/; with --night to the same names under assets/scene/night/, where
 assets/js/theme.js looks for them. --only=<name> writes that one picture or film, so its folder needs
-only its own. Needs Pillow, and ffmpeg for the films.
+only its own. --ipad=<folder> writes the four iPad pictures from what website_ipad_test wrote, and
+with no other folder given writes only those. Needs Pillow, and ffmpeg for the films.
 """
 import os, subprocess, sys, tempfile
 from PIL import Image
 
 NIGHT = '--night' in sys.argv
 ONLY = [a[7:] for a in sys.argv if a.startswith('--only=')]
-SCREENS, LEARN, MOCKS = [a for a in sys.argv[1:] if not a.startswith('--')][:3]
+IPAD = next((a[7:] for a in sys.argv if a.startswith('--ipad=')), None)
+FOLDERS = [a for a in sys.argv[1:] if not a.startswith('--')][:3]
+if not FOLDERS and IPAD: FOLDERS = [None] * 3   # the iPad set alone
+SCREENS, LEARN, MOCKS = FOLDERS
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 OUT = os.path.join(ROOT, 'assets', 'scene', *(['night'] if NIGHT else []))
 PHONE = (0, 0, 780, 1688)   # a bare phone at 2x
@@ -42,6 +47,16 @@ FILMS = {
     'at-home': ('film-at-home', (246, 724), 16, 30),
 }
 
+# name on the site: (the test's picture, its width on the site in pixels). An iPad on its side is
+# drawn at 2360x1640; the large one is shown up to 960 wide and the three small up to 380, so each is
+# kept at about twice that. index.html states these sizes, so change both together.
+IPADS = {
+    'ipad-life': ('ipad-life', 1888),
+    'ipad-income': ('ipad-income', 944),
+    'ipad-earmarks': ('ipad-earmarks', 944),
+    'ipad-cash-flow': ('ipad-cash-flow', 944),
+}
+
 def widen(im, side):
     """[im] with [side] columns more at each side: its own edge column, which is sky, carried out."""
     if not side: return im
@@ -52,13 +67,19 @@ def widen(im, side):
     return out
 
 os.makedirs(OUT, exist_ok=True)
+for name, (src, width) in IPADS.items():
+    if not IPAD or (ONLY and name not in ONLY): continue
+    im = Image.open(os.path.join(IPAD, src + '.png')).convert('RGB')
+    im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+    im.save(os.path.join(OUT, name + '.webp'), quality=84, method=6)
+
 for name, (folder, src) in STILLS.items():
-    if ONLY and name not in ONLY: continue
+    if folder is None or (ONLY and name not in ONLY): continue
     im = Image.open(os.path.join(folder, src + '.png')).convert('RGB').crop(PHONE)
     im.save(os.path.join(OUT, name + '.webp'), quality=86, method=6)
 
 for name, (folder, (top, foot), ease, side) in FILMS.items():
-    if ONLY and name not in ONLY: continue
+    if SCREENS is None or (ONLY and name not in ONLY): continue
     frames = sorted(f for f in os.listdir(os.path.join(SCREENS, folder)) if f.endswith('.png'))
     scene = lambda f: widen(Image.open(os.path.join(SCREENS, folder, f)).convert('RGB').crop((0, top, 780, foot)), side)
     first = scene(frames[0])

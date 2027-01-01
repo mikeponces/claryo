@@ -330,6 +330,29 @@
     .row5 { margin: 34px 0 0; padding: 0; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 22px; overflow: visible; }
   }
 
+  /* ── 3b. On an iPad: one on its side, large, then three smaller. Nothing here turns by itself. ── */
+  /* An iPad's body round the app's own picture, drawn as the iPhone's is. Its bezel is a share of its
+     width on every side, and the dot is its camera, on the long edge. */
+  .ipad { position: relative; padding: 2.4%; border-radius: 4.4% / 6.2%; background: linear-gradient(140deg, #4A4A50, #1A1A1D 38%, #2C2C31 70%, #3E3E44);
+          box-shadow: 0 0 0 1px #0B0B0D, inset 0 0 0 1.5px rgba(255, 255, 255, 0.22), 0 30px 50px -22px rgba(27, 24, 48, 0.45); }
+  .ipad::before { content: ""; position: absolute; top: 1.7%; left: 50%; width: 0.7%; aspect-ratio: 1; border-radius: 50%; background: #08080A; transform: translate(-50%, -50%); }
+  .ipad .glass { display: block; aspect-ratio: 1180 / 820; border-radius: 2% / 2.9%; overflow: hidden; background: #000; }
+  .ipad img { width: 100%; height: 100%; object-fit: cover; }
+  .trio figure { margin: 0; }
+  /* The large one is capped by the window's height too, so the heading and the whole iPad fit one screen
+     (0.7096 is the body's height over its width; 300px is the header, the heading and the air round them). */
+  .pad-big { margin: 22px auto 0; max-width: 960px; max-width: min(960px, max(300px, calc((100vh - 300px) / 0.7096))); }
+  .pad figcaption { margin-top: 14px; }
+  .pad h3 { margin: 0; font-weight: 800; font-size: 1.125rem; line-height: 1.22; letter-spacing: -0.02em; }
+  .pad figcaption p { margin-top: 4px; font-size: 1rem; line-height: 1.4; color: var(--body); text-wrap: pretty; }
+  .trio { margin-top: 32px; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+  .trio .ipad { box-shadow: 0 0 0 1px #0B0B0D, inset 0 0 0 1px rgba(255, 255, 255, 0.22), 0 18px 30px -16px rgba(27, 24, 48, 0.4); }
+  @media (min-width: 721px) {
+    .pad-big { margin-top: 34px; }
+    .pad-big figcaption { margin-top: 20px; text-align: center; }
+    .trio { margin-top: 44px; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 28px; }
+  }
+
   /* ── 4. What changes: the worry, the figure, what Claryo shows. Then the household at the download. ── */
   .two { margin: 22px auto 0; max-width: 1040px; border-radius: 26px; padding: 4px 18px 6px; }
   .keys { display: none; }
@@ -547,6 +570,46 @@
         <a class="pg" href="learn/life-coverage/"><span class="blk protection">Protection</span><span class="q">How long could my family live without my pay?</span><span class="scr"><img src="assets/scene/page-life-coverage.webp" width="780" height="1688" loading="lazy" alt="The life coverage page: the years the coverage funds, as a stone wall round the house"></span></a>
         <a class="pg" href="learn/projected-wealth/"><span class="blk growth">Growth</span><span class="q">What could my investments grow to?</span><span class="scr"><img src="assets/scene/page-projected-wealth.webp" width="780" height="1688" loading="lazy" alt="The projected wealth page: four trees, ten years apart"></span></a>
         <a class="pg" href="learn/investment-portfolio/"><span class="blk growth">Growth</span><span class="q">What am I invested in?</span><span class="scr"><img src="assets/scene/page-portfolio.webp" width="780" height="1688" loading="lazy" alt="The investment portfolio page: a core and its satellites"></span></a>
+      </div>
+    </section>
+
+    <!-- 3b. On an iPad (run 15, item 13): the app's own pictures of four screens on an iPad Air 11-inch on its
+         side, the page's one household, drawn by website_ipad_test.dart (_plan/pictures/README.md).
+         No loop and no carousel: the opening's phone is the page's one picture that turns. -->
+    <section class="pad" aria-labelledby="ipad">
+      <div class="centred">
+        <h2 id="ipad">See more at once on an iPad</h2>
+        <p class="sub">Claryo works on an iPad too, upright or on its side. On its side, each picture sits next to its numbers.</p>
+      </div>
+      <figure class="pad-big">
+        <div class="ipad"><span class="glass"><img src="assets/scene/ipad-life.webp" width="1888" height="1312" loading="lazy" decoding="async" alt="The life coverage page on an iPad on its side: the family and their house inside a wall of numbered years on the left, the scenario settings and a year-by-year table on the right"></span></div>
+        <figcaption>
+          <h3>Life Coverage</h3>
+          <p>Change a setting and watch how many years your family would have money.</p>
+        </figcaption>
+      </figure>
+      <div class="trio">
+        <figure>
+          <div class="ipad"><span class="glass"><img src="assets/scene/ipad-income.webp" width="944" height="656" loading="lazy" decoding="async" alt="The Income page on an iPad on its side: streams from each income source joining into a waterfall on the left, what is counted and a month-by-month chart on the right"></span></div>
+          <figcaption>
+            <h3>Income</h3>
+            <p>See where your income comes from, and how it changed month by month.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="ipad"><span class="glass"><img src="assets/scene/ipad-earmarks.webp" width="944" height="656" loading="lazy" decoding="async" alt="The Earmarks page on an iPad on its side: a flagged plot for each earmark on the left, the list of earmarks with amounts and due dates on the right"></span></div>
+          <figcaption>
+            <h3>Earmarks</h3>
+            <p>See how much you've set aside for each thing, and when you'll need it.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="ipad"><span class="glass"><img src="assets/scene/ipad-cash-flow.webp" width="944" height="656" loading="lazy" decoding="async" alt="The Cash Flow tab on an iPad on its side: the drawing of a month's money in the middle, and the Spend card open beside it with its categories"></span></div>
+          <figcaption>
+            <h3>Cash Flow</h3>
+            <p>Tap a label to see its details. The picture stays in view.</p>
+          </figcaption>
+        </figure>
       </div>
     </section>
 

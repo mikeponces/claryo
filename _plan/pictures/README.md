@@ -10,7 +10,8 @@ So a picture is always retaken twice: once by day, once at night.
 |---|---|
 | The picture tests | `~/.cache/claryo-pictures/app/test/report_pictures/website_*.dart`, in a copy of the app, so a run in the app repo is never held up. `website_kit.dart` holds the household, the fonts and the two switches below |
 | `peso_fonts.py` | Copies of the app's Figtree with a peso sign, which the tests need |
-| `landing_pictures.py` | The landing page's pictures: the phone's five screens, the five pages, the household's two stills and films |
+| `landing_pictures.py` | The landing page's pictures: the phone's five screens, the five pages, the household's two stills and films, and with `--ipad=` the four iPad pictures |
+| `website_ipad_test.dart` | A spare of the copy's `test/report_pictures/website_ipad_test.dart`, kept here because the copy is a cache. Change both together |
 | `walk_pages.py` | The Learn pages and their pictures. The lessons' words live in it |
 | `cut_households.py` | The family cut out of Home, for the link preview (`assets/scene/family.webp`, day only) |
 | `landing-desktop.jpg`, `landing-phone.jpg` | The landing page as built on 2026-12-29, for the record |
@@ -31,6 +32,19 @@ Check first that no other `flutter test` is going. Run one test at a time.
 4. Night: the same two commands with `--night` and the night folders. They write pictures only, under `assets/scene/night/`.
 5. `node --test _tests/night.test.mjs`
 
+**The iPad pictures** (the landing page's *See more at once on an iPad*; 2027-01-01). Four screens on an iPad Air 11-inch on its side, 1180 by 820 points: Life Coverage with year 3 lit, Income, Earmarks, and Cash Flow with its Spend card open.
+
+1. In the copy, by day into one folder, then with `--dart-define=WEBSITE_DARK=true` into a second:
+
+   ```bash
+   flutter test --dart-define=REPORT_PICTURES=<folder> --dart-define=WEBSITE_FONTS=<fonts> --dart-define=WEBSITE_TODAY=2026-12-29T21:00:00 test/report_pictures/website_ipad_test.dart
+   ```
+
+2. `python3 -I _plan/pictures/landing_pictures.py --ipad=<day folder>`, then the same with `--night` and the night folder. They write `assets/scene/ipad-*.webp` and their night twins: the large one 1888 wide, the three small 944. `index.html` states those sizes.
+3. `node --test _tests/night.test.mjs`
+
+`--dart-define=IPAD_YEAR=<n>` lights another year on Life's wall (0 lights none). A year past the fifth scrolls the settings out of the picture.
+
 **One picture only:** add `--plain-name "<the test's name>"` to the Flutter command, and `--only=<name>` (`landing_pictures.py`) or `--only=<slug>` (`walk_pages.py`) to the script, so a folder needs only its own pictures.
 
 **Words or tiles only:** `walk_pages.py` with no folders writes the lessons' words and cuts the tiles again from the pictures already here, and once more with `--night` for the night tiles. No Flutter run is needed. No tile's top or foot may cut a row, a label or a head (`COVERS`), and a lesson picture that ends mid-list is named in `FADES`.
@@ -38,6 +52,14 @@ Check first that no other `flutter test` is going. Run one test at a time.
 ## One household, one set of sums
 
 Every picture is the same household, so a figure shown twice must agree. The Investment Portfolio's core (₱2,450,000) and Speculation (₱300,000) add up to the ₱2,750,000 that Projected Wealth starts from; the app counts neither the flat nor the valuables there. The holdings are `_portfolio` in the copy's `website_mocks_test.dart` (2026-12-31; before that the page showed a different household's ₱4,500,000).
+
+The iPad pictures are this household too. Earmarks shows the Learn page's four earmarks, ₱122,640 set aside. On the Income picture the shares pay every third month (₱18,000) and the bonds twice a year (₱16,800), which add up to the same year's total as the monthly payouts in the other pictures: the usual month is still ₱136,800 and each stream's share is the same, and *Month by month* has a shape.
+
+## Bringing the copy up to date
+
+The copy is the app's `lib`, `test`, `assets`, `pubspec.*`, `analysis_options.yaml` and `dart_test.yaml`, with this folder's `website_*` tests in `test/report_pictures/`. To bring it up to the app as it stands: save the copy's `test/report_pictures/website_*` aside, remove the copy's `lib` and `assets`, `cp -c -Rp` the app's `lib`, `assets` and `test` in, copy the four loose files, and put the saved `website_*` back (the app repo holds older ones under the same names). When `pubspec.lock` is unchanged the copy's `.dart_tool` still holds; otherwise run `flutter pub get` there. Never copy a file that holds a token.
+
+Last done on 2027-01-01, from the app's working tree on `e87b5aad` with run 15's uncommitted work. The copy as it was before (the app of 2026-12-29) is kept beside it at `~/.cache/claryo-pictures/app-before-run15`. After the update all seven `website_*` files still pass `flutter analyze`; only `website_ipad_test` has been run on the new copy.
 
 ## The two switches
 
