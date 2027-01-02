@@ -7,7 +7,7 @@
 url: "https://claryoapp.com"
 baseurl: ""
 title: "Claryo"
-description: "Your family counts on your income. Claryo helps you plan each paycheck before it arrives, then shows you what to work on next."
+description: "Your family counts on your income. Claryo helps you plan each paycheck before it arrives. Then it shows you where your family stands, and what to work on next."
 
 defaults:
   - scope:
